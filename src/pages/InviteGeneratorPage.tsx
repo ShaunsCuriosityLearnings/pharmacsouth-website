@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
-import { Copy, Check, QrCode, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import QRCode from 'qrcode';
+import { Copy, Check, QrCode, ArrowUpRight, Share2 } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import { VERIFIED_EXHIBITORS_FOR_INVITES, EVENT_DETAILS } from '../data/pharmacData';
 import { buildTrackingUrl } from '../utils/attribution';
 
 const InviteGeneratorPage: React.FC = () => {
   const [selectedSlug, setSelectedSlug] = useState(
-    VERIFIED_EXHIBITORS_FOR_INVITES[0]?.slug || 'akums-drugs'
+    VERIFIED_EXHIBITORS_FOR_INVITES[0]?.slug || 'akums'
   );
   const [customCompany, setCustomCompany] = useState('');
   const [copied, setCopied] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
   const selectedExhibitor = VERIFIED_EXHIBITORS_FOR_INVITES.find((e) => e.slug === selectedSlug);
   const slugToUse = customCompany.trim()
@@ -20,6 +22,8 @@ const InviteGeneratorPage: React.FC = () => {
         .replace(/^-|-$/g, '')
     : selectedSlug;
 
+  const activeHostName = customCompany.trim() || selectedExhibitor?.name || 'Official Exhibitor';
+
   const baseOrigin =
     typeof window !== 'undefined' ? window.location.origin : 'https://pharmacsouth.com';
   const generatedLink = buildTrackingUrl({
@@ -28,9 +32,24 @@ const InviteGeneratorPage: React.FC = () => {
     campaign: 'pharmacsouth2027',
     baseUrl: `${baseOrigin}/visit/${slugToUse}`,
   });
-  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(
-    generatedLink
-  )}`;
+
+  useEffect(() => {
+    let cancelled = false;
+    QRCode.toDataURL(generatedLink, {
+      width: 240,
+      margin: 2,
+      color: { dark: '#0B1F3A', light: '#FFFFFF' },
+    })
+      .then((url) => {
+        if (!cancelled) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (!cancelled) setQrDataUrl('');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [generatedLink]);
 
   const handleCopy = async () => {
     try {
@@ -42,47 +61,53 @@ const InviteGeneratorPage: React.FC = () => {
     }
   };
 
+  const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
+    `${activeHostName} cordially invites you to PHARMAC SOUTH 2027 (${EVENT_DETAILS.dates} at ${EVENT_DETAILS.venue}). Claim your complimentary VIP Trade Visitor Pass here: ${generatedLink}`
+  )}`;
+
   return (
-    <>
+    <div className="bg-white text-slate-900 min-h-screen">
       <SEO
         title="Exhibitor Visitor Invite Generator | PHARMAC SOUTH 2027"
-        description="Generate personalized visitor registration links and QR codes for your clients and pharma buyer network at PHARMAC SOUTH 2027."
+        description="Generate personalized visitor registration links and scannable QR codes for your clients and pharma buyer network at PHARMAC SOUTH 2027."
         canonical="https://pharmacsouth.com/invitegenerator"
       />
 
-      <section className="bg-pharma-navy text-white py-14 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-400">
-            Exhibitor Marketing Toolkit
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold">
+      <section className="bg-pharma-navy text-white py-14 sm:py-18 border-b border-white/10">
+        <div className="editorial-container space-y-3 text-left">
+          <p className="editorial-kicker-light">Exhibitor Marketing Toolkit</p>
+          <h1 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight">
             Personalized Visitor Invitation Generator
           </h1>
-          <p className="text-base text-slate-300 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
             Generate a tracked invitation link and scannable QR code to invite your customers and
             procurement contacts to {EVENT_DETAILS.brandName} ({EVENT_DETAILS.dates}).
           </p>
         </div>
       </section>
 
-      <section className="bg-pharma-ice section-pad">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-md p-6 sm:p-8 space-y-6">
+      <section className="bg-pharma-warm section-pad">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start text-left">
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-6">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+              <label
+                htmlFor="listed-exhibitor-select"
+                className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2"
+              >
                 Select Listed Exhibitor / Partner
               </label>
               <select
+                id="listed-exhibitor-select"
                 value={selectedSlug}
                 onChange={(e) => {
                   setSelectedSlug(e.target.value);
                   setCustomCompany('');
                 }}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded focus:outline-none focus:border-pharma-teal"
+                className="w-full h-11 px-3.5 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
               >
                 {VERIFIED_EXHIBITORS_FOR_INVITES.map((ex) => (
                   <option key={ex.slug} value={ex.slug}>
-                    {ex.name} {ex.stall ? `(${ex.stall})` : ''}
+                    {ex.name} — {ex.sector}
                   </option>
                 ))}
               </select>
@@ -97,70 +122,93 @@ const InviteGeneratorPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+              <label
+                htmlFor="custom-company-input"
+                className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2"
+              >
                 Custom Exhibitor Company Name
               </label>
               <input
+                id="custom-company-input"
                 type="text"
                 value={customCompany}
                 onChange={(e) => setCustomCompany(e.target.value)}
-                placeholder="e.g. MedTech Formulations Pvt Ltd"
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded focus:outline-none focus:border-pharma-teal"
+                placeholder="e.g. MedTech Cleanroom Systems Pvt Ltd"
+                className="w-full h-11 px-3.5 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
               />
             </div>
 
-            <div className="bg-pharma-ice border border-slate-200 rounded p-4 space-y-2">
-              <p className="text-xs font-semibold text-slate-600">Generated Invitation URL</p>
-              <div className="flex items-center gap-2">
+            <div className="bg-pharma-ice border border-slate-200 rounded-sm p-5 space-y-3">
+              <p className="text-xs font-semibold text-pharma-navy">Generated Invitation URL</p>
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   readOnly
                   value={generatedLink}
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded text-slate-800 font-mono"
+                  aria-label="Generated Invitation URL"
+                  className="w-full h-10 px-3 text-xs bg-white border border-slate-300 rounded-sm text-slate-800"
                 />
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="px-3.5 py-2 bg-pharma-navy hover:bg-slate-800 text-white text-xs font-semibold rounded inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                  className="h-10 px-4 bg-pharma-navy hover:bg-pharma-deep text-white text-xs font-semibold rounded-sm inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? 'Copied' : 'Copy'}
+                  {copied ? (
+                    <Check className="w-3.5 h-3.5 text-amber-300" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              <div className="pt-1">
+
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200">
                 <a
                   href={`/visit/${slugToUse}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-teal hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-cobalt hover:text-pharma-navy"
                 >
-                  Preview Invitation Landing Page
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Preview Invitation Landing Page</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href={whatsappShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-8 px-3 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white text-xs font-semibold rounded-sm inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Share via WhatsApp</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-md p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pharma-teal">
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-sm p-7 sm:p-8 flex flex-col items-center text-center space-y-4">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-pharma-cobalt">
               <QrCode className="w-4 h-4" />
-              Scannable Invitation QR
+              <span>Scannable Invitation QR</span>
             </div>
-            <img
-              src={qrImageUrl}
-              alt="Exhibitor Invitation QR Code"
-              className="w-52 h-52 border border-slate-200 p-2 rounded bg-white"
-            />
+
+            {qrDataUrl && (
+              <img
+                src={qrDataUrl}
+                alt={`QR Invitation for ${activeHostName}`}
+                className="w-52 h-52 border border-slate-200 p-2 rounded-sm bg-white"
+              />
+            )}
+
             <div className="space-y-1">
-              <p className="text-sm font-bold text-pharma-navy">
-                {customCompany.trim() || selectedExhibitor?.name}
-              </p>
-              <p className="text-xs text-slate-500">
-                Share this QR code on email signatures, LinkedIn posts, or WhatsApp invites.
+              <p className="text-base font-bold text-pharma-navy font-heading">{activeHostName}</p>
+              <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
+                Share this QR code on email signatures, LinkedIn posts, or WhatsApp buyer
+                broadcasts.
               </p>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

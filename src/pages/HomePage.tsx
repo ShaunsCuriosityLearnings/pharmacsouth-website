@@ -1,27 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Calendar,
-  MapPin,
-  Clock,
-  ArrowRight,
-  FileText,
-  Check,
-  Building2,
-  Award,
-  ExternalLink,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
-import FaqAccordion from '../components/common/FaqAccordion';
+import { ExhibitorLogoMarquee } from '../components/common/ExhibitorLogoMarquee';
+import { ExhibitorPavilionShowcase } from '../components/common/ExhibitorPavilionShowcase';
+import { TestimonialsCarousel } from '../components/common/TestimonialsCarousel';
+import { TrackRecordAlbums } from '../components/common/TrackRecordAlbums';
 import {
   EVENT_DETAILS,
   KEY_METRICS,
-  EXHIBITOR_PROFILE_CATEGORIES,
-  VISITOR_PROFILE_GROUPS,
-  SPONSORSHIP_TIERS,
-  PAST_EDITIONS,
-  VERIFIED_TESTIMONIALS,
-  FAQS,
+  BLOG_ARTICLES,
 } from '../data/pharmacData';
 import { trackCtaClick } from '../config/analytics';
 import { ModalTab } from '../components/forms/RegistrationModal';
@@ -30,52 +18,41 @@ interface HomePageProps {
   onOpenModal: (tab: ModalTab) => void;
 }
 
-const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
-  const pillars = [
-    {
-      index: '01',
-      title: 'Revised Schedule M Compliance',
-      detail:
-        'Connect directly with cleanroom engineers, HVAC specialists, water system providers, and validation consultants supporting South India’s GMP upgrades.',
-    },
-    {
-      index: '02',
-      title: 'CDMO & Contract Manufacturing',
-      detail:
-        'Meet WHO-GMP, EU-GMP, and PICS-accredited formulation, sterile injectable, and API outsourcing partners across Tamil Nadu, Karnataka, Telangana, and Andhra Pradesh.',
-    },
-    {
-      index: '03',
-      title: 'Nutraceuticals & Allied Packaging',
-      detail:
-        'Explore high-speed blister, cartoning, track-and-trace serialization, herbal extract, and functional dosage solutions under one roof.',
-    },
-  ];
+const HERO_SCENES = [
+  {
+    src: '/assets/images/7-1.webp',
+    alt: 'Senior pharmaceutical executives and delegates at Pharmac South',
+  },
+  {
+    src: '/assets/images/pavilion-02.jpg',
+    alt: 'Sterile pharmaceutical filling and cleanroom engineering lines',
+  },
+  {
+    src: '/assets/images/10-1.webp',
+    alt: 'IDMA TNPKSB Conference of Knowledge & Innovation at Chennai Trade Centre',
+  },
+  {
+    src: '/assets/images/1-1.webp',
+    alt: 'Pharmac South entrance arch at Chennai Trade Centre',
+  },
+];
 
-  const galleryPreview = [
-    {
-      src: '/assets/images/2-1.webp',
-      caption: 'Hall 3 Entrance & Registration Plaza — Chennai Trade Centre',
-    },
-    {
-      src: '/assets/images/5-rosdt6bdhlruczy8b6huzipzshj5eb18f2snv0rrd4.webp',
-      caption: 'IDMA TNPKSB Conference of Knowledge & Innovation',
-    },
-    {
-      src: '/assets/images/3-1.webp',
-      caption: 'Machinery & Cleanroom Technology Exhibition Floor',
-    },
-    {
-      src: '/assets/images/6-1.webp',
-      caption: 'B2B Buyer-Seller Meetings & Technical Demonstrations',
-    },
-  ];
+const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
+  const [activeScene, setActiveScene] = useState(0);
+
+  useEffect(() => {
+    const bgTimer = setInterval(() => {
+      setActiveScene((prev) => (prev + 1) % HERO_SCENES.length);
+    }, 6000);
+    return () => clearInterval(bgTimer);
+  }, []);
 
   const eventSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: `${EVENT_DETAILS.brandName} — ${EVENT_DETAILS.editionLabel}`,
+    '@type': 'ExhibitionEvent',
+    name: `${EVENT_DETAILS.brandName} 2027`,
     startDate: EVENT_DETAILS.startDateISO,
+    endDate: '2027-07-10T18:00:00+05:30',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     location: {
@@ -90,556 +67,294 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
     },
   };
 
+  const featuredBriefings = BLOG_ARTICLES.slice(0, 3);
+
   return (
-    <>
+    <div className="bg-white text-slate-900">
       <SEO
-        title="PHARMAC SOUTH 2027 | South India’s Premier Pharmaceutical & Nutraceutical Exhibition"
-        description="13th Edition of PHARMAC SOUTH (08–09 July 2027) at Chennai Trade Centre. Co-hosted with IDMA TNPKSB. Connect with 200+ pharma machinery, CDMO, formulation, and packaging exhibitors."
+        title="Pharmac South 2027 | South India's Premier Pharma, Nutraceutical & CDMO Exhibition"
+        description="Join 200+ exhibitors and 10,000+ B2B visitors at Pharmac South 2027 (09 – 10 July 2027) at Hall 3A & 3B, Chennai Trade Centre. Organized by Orbit Exhibitions & IDMA (TNPKSB)."
         canonical="https://pharmacsouth.com/"
+        type="event"
         schema={eventSchema}
       />
 
-      {/* 1. HERO SECTION */}
-      <section className="bg-pharma-navy text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-widest text-teal-400">
-                <span>{EVENT_DETAILS.editionLabel}</span>
-                <span className="text-white/30">&bull;</span>
-                <span>Co-Hosted with {EVENT_DETAILS.associationPartner}</span>
-              </div>
+      {/* 1. FULL-WIDTH EDITORIAL HERO (Edge-to-Edge Image + Generous Content Spacing) */}
+      <section className="relative w-full bg-pharma-deep text-white overflow-hidden min-h-[520px] sm:min-h-[600px] lg:min-h-[660px] flex flex-col justify-end">
+        {HERO_SCENES.map((scene, idx) => (
+          <img
+            key={scene.src}
+            src={scene.src}
+            alt={scene.alt}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+              idx === activeScene ? 'opacity-80' : 'opacity-0'
+            }`}
+          />
+        ))}
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
-                South India&apos;s Premier Pharmaceutical &amp; Nutraceutical Manufacturing Exhibition
-              </h1>
+        {/* Bottom-Left Scrim Keeping Top/Right Photography Clear */}
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#061224]/92 via-[#061224]/45 to-[#061224]/15"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#061224]/80 via-[#061224]/30 to-transparent"
+          aria-hidden="true"
+        />
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Where formulation leaders, plant engineering teams, Schedule M solution providers,
-                and CDMOs convene in Chennai for two days of high-intent technical sourcing and
-                regulatory dialogue.
-              </p>
+        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-24 pt-28 sm:pt-36 pb-16 sm:pb-20 lg:pb-22 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+          <div className="max-w-2xl space-y-5 sm:space-y-6 text-left">
+            <p className="text-xs sm:text-sm font-medium text-amber-300 tracking-wide">
+              12th Edition &middot; {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
+            </p>
 
-              {/* Event Metadata Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 pb-2 border-y border-white/15 text-sm">
-                <div className="flex items-start gap-2.5">
-                  <Calendar className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400">Dates</p>
-                    <p className="font-semibold text-white">{EVENT_DETAILS.dates}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400">Venue</p>
-                    <p className="font-semibold text-white">Hall 3A &amp; 3B, CTC Chennai</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400">Timings</p>
-                    <p className="font-semibold text-white">{EVENT_DETAILS.timings}</p>
-                  </div>
-                </div>
-              </div>
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold font-heading leading-[1.08] tracking-tight text-white">
+              South India&apos;s Premier Pharmaceutical &amp; CDMO Exhibition
+            </h1>
 
-              {/* Primary CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackCtaClick('hero_book_stall', '/');
-                    onOpenModal('exhibitor');
-                  }}
-                  className="px-6 py-3.5 bg-pharma-teal-bright hover:bg-teal-600 text-white font-semibold text-sm rounded inline-flex items-center gap-2 transition-colors"
-                >
-                  Book an Exhibition Stall
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackCtaClick('hero_visitor_pass', '/');
-                    onOpenModal('visitor');
-                  }}
-                  className="px-6 py-3.5 bg-transparent hover:bg-white/10 text-white border border-white/30 font-semibold text-sm rounded transition-colors"
-                >
-                  Register as a Visitor
-                </button>
-                <a
-                  href={EVENT_DETAILS.pdfs.brochure}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-300 hover:text-teal-200 px-2 py-2 transition-colors"
-                >
-                  <FileText className="w-4 h-4" />
-                  Brochure (PDF)
-                </a>
-              </div>
-            </div>
+            <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+              Uniting pharmaceutical machinery OEMs, cleanroom engineering, analytical
+              instrumentation, APIs, and contract manufacturers — organized by{' '}
+              <span className="text-white font-medium">{EVENT_DETAILS.organizer}</span> &amp;{' '}
+              <span className="text-white font-medium">{EVENT_DETAILS.associationPartner}</span>.
+            </p>
 
-            {/* Right Visual Frame */}
-            <div className="lg:col-span-5">
-              <figure className="border border-white/15 rounded-md overflow-hidden bg-[#08172B]">
-                <img
-                  src="/assets/images/1-1.webp"
-                  alt="PHARMAC SOUTH exhibition entrance at Chennai Trade Centre"
-                  className="w-full h-64 sm:h-80 lg:h-[360px] object-cover"
-                />
-                <figcaption className="px-4 py-3 text-xs text-slate-300 flex items-center justify-between border-t border-white/10">
-                  <span>Chennai Trade Centre, Nandambakkam</span>
-                  <span className="text-teal-400 font-medium">Organized by Orbit Exhibitions</span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. KEY EXHIBITION METRICS */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-            {KEY_METRICS.map((metric) => (
-              <div key={metric.label} className="py-8 px-4 sm:px-6 first:pl-0">
-                <p className="text-3xl sm:text-4xl font-extrabold text-pharma-navy tracking-tight">
-                  {metric.value}
-                </p>
-                <p className="text-sm font-bold text-pharma-teal mt-1">{metric.label}</p>
-                <p className="text-xs text-slate-500 mt-1">{metric.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. STRATEGIC FOCUS & INDUSTRY PILLARS */}
-      <section className="bg-white section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-2">
-                2027 Strategic Mandate
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy leading-tight">
-                Focused on South India&apos;s Industrial &amp; Regulatory Priorities
-              </h2>
-            </div>
-            <div className="lg:col-span-7 flex items-end">
-              <p className="text-base text-slate-600 leading-relaxed">
-                With Chennai, Hosur, Puducherry, Hyderabad, Visakhapatnam, and Bengaluru forming
-                one of Asia&apos;s fastest-scaling formulation and med-tech corridors, PHARMAC SOUTH
-                bridges equipment suppliers, contract manufacturers, and quality-assurance buyers.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-slate-200 pt-10">
-            {pillars.map((p) => (
-              <div key={p.index} className="space-y-3">
-                <span className="text-xs font-bold tracking-widest text-pharma-teal font-mono">
-                  {p.index}
-                </span>
-                <h3 className="text-lg font-bold text-pharma-navy">{p.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{p.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. DUAL TRACK: EXHIBITORS VS VISITORS */}
-      <section className="bg-pharma-ice section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Exhibitor Track */}
-            <div className="bg-white border border-slate-200 rounded-md p-8 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-pharma-teal">
-                  For Suppliers &amp; CDMOs
-                </span>
-                <h2 className="text-2xl font-bold text-pharma-navy">
-                  Exhibit Before Southern Pharma Decision-Makers
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Demonstrate operating machinery, formulation capabilities, cleanroom systems, and
-                  lab analytical hardware to plant heads, QA/QC directors, and procurement leads.
-                </p>
-                <ul className="space-y-2 pt-2">
-                  {EXHIBITOR_PROFILE_CATEGORIES[0].items.slice(0, 6).map((cat) => (
-                    <li key={cat} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <Check className="w-4 h-4 text-pharma-teal shrink-0 mt-0.5" />
-                      <span>{cat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                <div className="text-xs text-slate-600">
-                  Shell Space <strong className="text-pharma-navy">₹11,500/sqm</strong> &middot; Bare
-                  Space <strong className="text-pharma-navy">₹11,000/sqm</strong>
-                </div>
-                <Link
-                  to="/for-exhibitors"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-pharma-teal hover:text-pharma-navy transition-colors"
-                >
-                  Explore Exhibitor Packages
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Visitor Track */}
-            <div className="bg-white border border-slate-200 rounded-md p-8 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-pharma-cobalt">
-                  For Pharma &amp; Nutra Buyers
-                </span>
-                <h2 className="text-2xl font-bold text-pharma-navy">
-                  Source Machinery, Ingredients &amp; Regulatory Insights
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Trade entry is complimentary for verified industry professionals. Evaluate
-                  side-by-side vendor benchmarks and attend technical sessions without travel
-                  outside South India.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  {VISITOR_PROFILE_GROUPS.map((group) => (
-                    <div key={group.title} className="border-l-2 border-pharma-teal pl-3">
-                      <p className="text-sm font-semibold text-pharma-navy">{group.title}</p>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        {group.roles.slice(0, 2).join(', ')}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-xs text-slate-600">
-                  Complimentary entry for trade &amp; industry professionals
-                </span>
-                <Link
-                  to="/for-visitors"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-pharma-cobalt hover:text-pharma-navy transition-colors"
-                >
-                  Visitor Information &amp; Pass
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. CONFERENCE OF KNOWLEDGE & INNOVATION */}
-      <section className="bg-white section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6">
-              <figure className="border border-slate-200 rounded-md overflow-hidden">
-                <img
-                  src="/assets/images/5-rosdt6bdhlruczy8b6huzipzshj5eb18f2snv0rrd4.webp"
-                  alt="IDMA TNPKSB Conference of Knowledge & Innovation stage"
-                  className="w-full h-72 sm:h-80 object-cover"
-                />
-                <figcaption className="px-4 py-2.5 bg-pharma-ice text-xs text-slate-600 border-t border-slate-200">
-                  Inaugural &amp; Technical Conference Sessions co-hosted with IDMA TNPKSB
-                </figcaption>
-              </figure>
-            </div>
-            <div className="lg:col-span-6 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-pharma-teal">
-                Technical Knowledge Track
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy">
-                Conference of Knowledge &amp; Innovation
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Curated in collaboration with the{' '}
-                <strong className="text-pharma-navy">{EVENT_DETAILS.associationPartner}</strong>,
-                eight structured technical seminars bring regulators, quality directors, and plant
-                engineers together on Revised Schedule M readiness, export dossier quality, and
-                cleanroom automation.
-              </p>
-              <div className="flex flex-wrap gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('visitor')}
-                  className="px-5 py-2.5 bg-pharma-navy hover:bg-slate-800 text-white text-sm font-semibold rounded transition-colors"
-                >
-                  Register for Expo &amp; Seminars
-                </button>
-                <Link
-                  to="/about-us"
-                  className="px-5 py-2.5 border border-slate-300 hover:border-pharma-navy text-pharma-navy text-sm font-semibold rounded transition-colors"
-                >
-                  About IDMA Partnership
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. SPONSORSHIP & MSME REIMBURSEMENT PREVIEW */}
-      <section className="bg-pharma-navy text-white section-pad">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-teal-400 mb-2">
-                Brand Visibility &amp; Government Support
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold">
-                Sponsorship Tiers &amp; MSME Participation
-              </h2>
-            </div>
-            <Link
-              to="/sponsorships"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-300 hover:text-teal-200 shrink-0"
-            >
-              View Full Sponsorship Matrix
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            {SPONSORSHIP_TIERS.map((tier) => (
-              <div
-                key={tier.id}
-                className="bg-white/5 border border-white/15 rounded-md p-6 flex flex-col justify-between space-y-4"
+            <div className="flex flex-wrap items-center gap-4 pt-3">
+              <button
+                type="button"
+                onClick={() => {
+                  trackCtaClick('hero_exhibitor', '/');
+                  onOpenModal('exhibitor');
+                }}
+                className="pl-5 pr-2 py-2 rounded-full bg-white hover:bg-slate-100 text-pharma-navy font-semibold text-xs sm:text-sm inline-flex items-center gap-3 shadow-sm transition-colors"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <Award className="w-5 h-5 text-teal-400" />
-                    <span className="text-xs text-slate-300 font-medium">{tier.stallSize}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-white">{tier.name}</h3>
-                  <p className="text-xl font-extrabold text-teal-300 mt-1">{tier.priceDisplay}</p>
-                  <p className="text-xs text-slate-300 mt-2">
-                    Directory Ad: {tier.directoryAd} &middot; {tier.emailPromotions}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('sponsorship')}
-                  className="w-full py-2 text-xs font-semibold border border-white/25 hover:border-teal-400 rounded text-white transition-colors"
-                >
-                  Enquire Tier
-                </button>
-              </div>
-            ))}
+                <span>Book Exhibitor Stall</span>
+                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-pharma-deep text-white flex items-center justify-center">
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  trackCtaClick('hero_visitor', '/');
+                  onOpenModal('visitor');
+                }}
+                className="py-2 px-3 text-xs sm:text-sm font-semibold text-white hover:text-amber-300 inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Register as Visitor</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <a
+                href={EVENT_DETAILS.pdfs.postShowReport2026}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-medium text-slate-200 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5 text-amber-300" />
+                <span>2026 Post-Show Report</span>
+              </a>
+            </div>
           </div>
 
-          <div className="border border-white/15 bg-white/5 rounded-md p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <p className="text-sm font-bold text-white">
-                Registered Indian Micro &amp; Small Enterprises: Check PMS Scheme Eligibility
-              </p>
-              <p className="text-xs text-slate-300 max-w-3xl">
-                Eligible Udyam-registered MSMEs may apply for stall rental reimbursement under the
-                Ministry of MSME Procurement &amp; Marketing Support (PMS) Scheme (subject to scheme
-                norms and prior approval).
-              </p>
-            </div>
-            <Link
-              to="/msme-reimbursement"
-              className="px-5 py-2.5 bg-pharma-teal-bright hover:bg-teal-600 text-white text-xs font-semibold uppercase tracking-wider rounded shrink-0 transition-colors"
-            >
-              MSME Reimbursement Guide
-            </Link>
+          {/* Bottom-Right Scene Switcher */}
+          <div className="flex items-center gap-1.5 shrink-0 self-end">
+            {HERO_SCENES.map((scene, idx) => (
+              <button
+                key={scene.src}
+                type="button"
+                onClick={() => setActiveScene(idx)}
+                aria-label={`Show hero scene ${idx + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  idx === activeScene ? 'w-7 bg-white' : 'w-2 bg-white/45 hover:bg-white/80'
+                }`}
+              />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 7. HERITAGE TIMELINE & VERIFIED TESTIMONIALS */}
-      <section className="bg-white section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          {/* Timeline */}
-          <div>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-2">
-                  Proven Track Record Since 2014
+      {/* 2. LIFTED FLOATING SCALE METRICS BAR */}
+      <section className="relative z-20 -mt-8 sm:-mt-10 pb-4 bg-transparent">
+        <div className="px-4 sm:px-8 lg:px-16">
+          <div className="max-w-6xl mx-auto bg-white rounded-xl sm:rounded-2xl border border-slate-200/75 shadow-[0_20px_50px_-14px_rgba(11,31,58,0.16),0_8px_20px_-8px_rgba(11,31,58,0.08)] grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 text-center">
+            {KEY_METRICS.map((m) => (
+              <div key={m.label} className="py-3.5 sm:py-4 px-3 sm:px-5 flex flex-col items-center justify-center">
+                <p className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading tabular-nums leading-none">
+                  {m.value}
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy">
-                  Twelve Editions Across South India
-                </h2>
+                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-pharma-cobalt mt-1.5">
+                  {m.label}
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">{m.detail}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ExhibitorLogoMarquee onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
+
+      {/* 3. THE PURPOSE (Asymmetric Editorial Spread on Warm Stone) */}
+      <section className="section-pad bg-pharma-warm border-b border-slate-200">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start text-left">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="editorial-kicker">The Chennai Mandate</span>
+            <figure className="space-y-2 pt-1">
+              <div className="aspect-[4/3] overflow-hidden bg-slate-200 rounded-sm">
+                <img
+                  src="/assets/images/pavilion-05.jpg"
+                  alt="Pharmaceutical water purification and cleanroom engineering showcase"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="text-xs text-slate-500">
+                Validated plant engineering, WFI systems &amp; cleanroom infrastructure.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="lg:col-span-7 space-y-8">
+            <h2 className="text-2xl sm:text-[1.85rem] font-serif text-pharma-navy leading-[1.35]">
+              Pharmac South connects pharmaceutical, nutraceutical, and contract manufacturing
+              leaders across South India with validated plant machinery, cleanroom systems, and
+              formulation partners under one roof.
+            </h2>
+
+            <div className="border-t border-slate-300/80 pt-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-pharma-navy font-heading">
+                  Revised Schedule M &amp; Plant Upgrades
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Evaluate WHO-GMP aligned machinery, HVAC, water systems, and QA/QC
+                  instrumentation across Tamil Nadu, Telangana, Karnataka, Andhra Pradesh, and
+                  Kerala.
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-pharma-navy font-heading">
+                  IDMA (TNPKSB) Knowledge Seminars
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  8 focused technical sessions addressing regulatory compliance, CDMO scale-up, and
+                  nutraceutical innovation alongside the exhibition floor.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 pt-1">
               <Link
-                to="/media-coverage"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-pharma-teal hover:underline"
+                to="/about-us"
+                className="text-sm font-semibold text-pharma-navy hover:text-pharma-crimson inline-flex items-center gap-1.5 transition-colors"
               >
-                Post-Show Reports &amp; Press
+                <span>About Us &amp; Founder&apos;s Story</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-slate-200 pt-8">
-              {PAST_EDITIONS.slice(-4).map((ed) => (
-                <div key={ed.year} className="space-y-2">
-                  <span className="text-xs font-bold text-pharma-teal uppercase tracking-wider">
-                    {ed.year}
-                  </span>
-                  <h3 className="text-base font-bold text-pharma-navy">{ed.dates}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{ed.note}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Authentic Industry Testimonials */}
-          <div className="border-t border-slate-200 pt-12">
-            <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-6">
-              Industry Perspectives
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {VERIFIED_TESTIMONIALS.slice(0, 3).map((t) => (
-                <blockquote
-                  key={t.company}
-                  className="border-l-2 border-slate-300 pl-5 flex flex-col justify-between space-y-4"
-                >
-                  <p className="text-sm text-slate-700 leading-relaxed italic">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <footer>
-                    <p className="text-sm font-bold text-pharma-navy">{t.company}</p>
-                    <p className="text-xs text-slate-500">Verified Past Exhibitor</p>
-                  </footer>
-                </blockquote>
-              ))}
+              <Link
+                to="/collaborate"
+                className="text-sm font-medium text-pharma-cobalt hover:underline underline-offset-4"
+              >
+                Explore Sponsorships
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8. EVENT GALLERY PREVIEW */}
-      <section className="bg-pharma-ice section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-2">
-                Exhibition Floor
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy">
-                Snapshots from Recent Editions
+      {/* 4. EXHIBITION SECTORS (Interactive 10-Pavilion Specification) */}
+      <ExhibitorPavilionShowcase onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
+
+      {/* 5. CREDIBILITY: EXHIBITOR VOICES & 2014–2026 LEGACY */}
+      <TestimonialsCarousel onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
+      <TrackRecordAlbums />
+
+      {/* 6. INDUSTRY BRIEFINGS & QUIET CLOSING INVITATION */}
+      <section className="section-pad bg-pharma-ice border-b border-slate-200">
+        <div className="editorial-container space-y-8 text-left">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="editorial-kicker">Industry Insights</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
+                Briefings &amp; Press Coverage
               </h2>
             </div>
             <Link
-              to="/gallery"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-pharma-teal hover:underline"
+              to="/blogs"
+              className="text-xs sm:text-sm font-semibold text-pharma-cobalt hover:text-pharma-navy inline-flex items-center gap-1 transition-colors"
             >
-              View Complete Gallery
-              <ArrowRight className="w-4 h-4" />
+              <span>All Articles ({BLOG_ARTICLES.length})</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {galleryPreview.map((item) => (
-              <figure
-                key={item.src}
-                className="bg-white border border-slate-200 rounded-md overflow-hidden"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-slate-300/80 pt-8">
+            {featuredBriefings.map((post) => (
+              <Link
+                key={post.slug}
+                to={`/blogs/${post.slug}`}
+                className="group flex flex-col justify-between space-y-4"
               >
-                <img
-                  src={item.src}
-                  alt={item.caption}
-                  loading="lazy"
-                  className="w-full h-48 object-cover"
-                />
-                <figcaption className="p-3 text-xs text-slate-600">{item.caption}</figcaption>
-              </figure>
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold text-pharma-cobalt">{post.category}</p>
+                  <h3 className="text-base sm:text-lg font-bold text-pharma-navy group-hover:text-pharma-crimson font-heading leading-snug transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                    {post.summary}
+                  </p>
+                </div>
+                <div className="text-xs text-slate-500 flex items-center justify-between pt-2">
+                  <span>{post.date}</span>
+                  <span className="font-semibold text-pharma-navy group-hover:text-pharma-crimson transition-colors">
+                    Read &rarr;
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. VENUE & FREQUENTLY ASKED QUESTIONS */}
-      <section className="bg-white section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Venue Card */}
-            <div className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal">
-                Exhibition Venue
-              </p>
-              <h2 className="text-2xl font-bold text-pharma-navy">{EVENT_DETAILS.venue}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed">{EVENT_DETAILS.venueAddress}</p>
-              <div className="bg-pharma-ice border border-slate-200 rounded-md p-5 space-y-3 text-sm">
-                <div className="flex items-start gap-3">
-                  <Building2 className="w-4 h-4 text-pharma-teal shrink-0 mt-1" />
-                  <div>
-                    <p className="font-semibold text-pharma-navy">Air-Conditioned Pillarless Halls</p>
-                    <p className="text-xs text-slate-600">
-                      Equipped with heavy-machinery loading bays, compressed air lines, and dedicated
-                      seminar rooms.
-                    </p>
-                  </div>
-                </div>
-                <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold">
-                  <a
-                    href={EVENT_DETAILS.venueMapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-pharma-teal hover:underline"
-                  >
-                    Open Google Maps
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <Link to="/for-visitors" className="text-pharma-navy hover:underline">
-                    Travel &amp; Access Guide
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* FAQs */}
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal">
-                  Quick Reference
-                </p>
-                <h2 className="text-2xl font-bold text-pharma-navy mt-1">
-                  Frequently Asked Questions
-                </h2>
-              </div>
-              <FaqAccordion items={FAQS.slice(0, 5)} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. FINAL CONVERSION BAND */}
-      <section className="bg-pharma-ice py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy">
-              Reserve Your Place at PHARMAC SOUTH 2027
+      {/* Quiet Dual-Path Closing Band */}
+      <section className="bg-pharma-navy text-white py-14 sm:py-18">
+        <div className="editorial-container flex flex-col lg:flex-row lg:items-center justify-between gap-8 text-left">
+          <div className="space-y-2 max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+              {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading leading-tight">
+              Plan Your Participation at Pharmac South 2027
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              Speak with the Orbit Exhibitions team regarding prime corner stalls, sponsorship
-              packages, or group visitor passes.
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Reserve exhibition space in Hall 3A &amp; 3B or pre-register for complimentary B2B
+              trade admission.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => onOpenModal('exhibitor')}
-              className="px-6 py-3 bg-pharma-teal-bright hover:bg-teal-600 text-white text-sm font-semibold rounded transition-colors"
+              className="h-11 px-6 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white text-xs sm:text-sm font-semibold rounded-sm inline-flex items-center gap-2 transition-colors"
             >
-              Book Exhibition Stall
+              <span>Book Exhibitor Stall</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={() => onOpenModal('visitor')}
-              className="px-6 py-3 bg-white hover:bg-slate-50 text-pharma-navy border border-slate-300 text-sm font-semibold rounded transition-colors"
+              className="h-11 px-6 bg-white text-pharma-navy hover:bg-slate-100 text-xs sm:text-sm font-semibold rounded-sm transition-colors"
             >
-              Visitor Pass Enquiry
+              Claim Free Visitor Pass
             </button>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Calendar, MapPin } from 'lucide-react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { Menu, X, Download, ArrowUpRight } from 'lucide-react';
 import { EVENT_DETAILS } from '../../data/pharmacData';
 import { trackCtaClick } from '../../config/analytics';
 
@@ -8,15 +8,23 @@ interface NavbarProps {
   onOpenModal: (tab: 'exhibitor' | 'visitor' | 'sponsorship' | 'contact') => void;
 }
 
+const NAV_LINKS = [
+  { label: 'Home', to: '/', end: true },
+  { label: 'About', to: '/about-us', end: false },
+  { label: 'Exhibitors', to: '/for-exhibitors', end: false },
+  { label: 'Visitors', to: '/for-visitors', end: false },
+  { label: 'Collaborate', to: '/collaborate', end: false },
+  { label: 'Media', to: '/media', end: false },
+  { label: 'Insights', to: '/blogs', end: false },
+];
+
 const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setMobileOpen(false);
-    setOpenDropdown(null);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -24,41 +32,6 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const navGroups = [
-    {
-      label: 'About',
-      items: [
-        { label: 'About PHARMAC SOUTH', to: '/about-us' },
-        { label: "Founder's Story", to: '/founders-story' },
-        { label: 'Contact Us', to: '/contact-us' },
-      ],
-    },
-    {
-      label: 'Exhibitors',
-      items: [
-        { label: 'For Exhibitors', to: '/for-exhibitors' },
-        { label: 'Sponsorships', to: '/sponsorships' },
-        { label: 'MSME Reimbursement', to: '/msme-reimbursement' },
-        { label: 'Invite Generator', to: '/invitegenerator' },
-      ],
-    },
-    {
-      label: 'Visitors',
-      items: [
-        { label: 'For Visitors', to: '/for-visitors' },
-        { label: 'Exhibitor Invite Hub', to: '/visit' },
-      ],
-    },
-    {
-      label: 'Media & Insights',
-      items: [
-        { label: 'Media Coverage', to: '/media-coverage' },
-        { label: 'Event Gallery', to: '/gallery' },
-        { label: 'Industry Blogs', to: '/blogs' },
-      ],
-    },
-  ];
 
   const handleBookStall = () => {
     trackCtaClick('navbar_book_stall', location.pathname);
@@ -73,189 +46,172 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-shadow duration-200 ${
-        scrolled ? 'shadow-md' : ''
+        scrolled ? 'shadow-[0_6px_24px_-12px_rgba(11,31,58,0.14)]' : ''
       }`}
     >
-      {/* Top Event Strip */}
-      <div className="bg-[#08172B] text-slate-300 border-b border-white/10 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 truncate">
-            <span className="inline-flex items-center gap-1.5 font-medium text-white shrink-0">
-              <Calendar className="w-3.5 h-3.5 text-teal-400" />
-              {EVENT_DETAILS.dates}
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 truncate">
-              <MapPin className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-              <span className="truncate">{EVENT_DETAILS.venue}</span>
+      {/* Subtle Top Event Bar */}
+      <div className="bg-pharma-navy text-slate-300 text-xs">
+        <div className="w-full px-4 sm:px-6 lg:px-10 h-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 truncate">
+            <span className="font-semibold text-white shrink-0">{EVENT_DETAILS.dates}</span>
+            <span className="text-slate-500 hidden sm:inline">&middot;</span>
+            <span className="hidden sm:inline truncate text-slate-300">
+              {EVENT_DETAILS.venue}
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-4 shrink-0">
-            <span className="text-slate-400">
-              Co-hosted with <strong className="text-slate-200 font-medium">IDMA TNPKSB</strong>
-            </span>
+
+          <div className="hidden md:flex items-center gap-4 shrink-0 text-slate-300">
+            <span>Orbit Exhibitions &times; IDMA (TNPKSB)</span>
+            <span className="text-slate-600">|</span>
             <a
-              href={EVENT_DETAILS.pdfs.brochure}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-teal-300 hover:text-teal-200 font-medium transition-colors"
+              href={`mailto:${EVENT_DETAILS.email}`}
+              className="hover:text-white transition-colors"
             >
-              Download Brochure (PDF)
+              {EVENT_DETAILS.email}
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar (Deep Pharma Navy so pharmac_south_logo.webp is crisp) */}
-      <div className="bg-pharma-navy text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-6">
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
+      {/* Main Navigation */}
+      <div className="bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div className="w-full px-4 sm:px-6 lg:px-10 h-[72px] sm:h-[78px] flex items-center justify-between gap-6">
+          <Link
+            to="/"
+            className="flex items-center shrink-0 py-1.5"
+            aria-label="Pharmac South 2027 Home"
+          >
             <img
-              src="/assets/images/pharmac_south_logo.webp"
-              alt="PHARMAC SOUTH"
-              className="h-9 sm:h-10 w-auto object-contain"
+              src="/assets/images/pharmac_south_logo_light.webp"
+              alt="Pharmac South — 12th Edition"
+              className="h-10 sm:h-11 md:h-12 w-auto object-contain"
             />
-            <span className="hidden xl:inline-block border-l border-white/20 pl-3 text-[11px] uppercase tracking-wider text-slate-300 leading-tight">
-              {EVENT_DETAILS.editionLabel}
-              <br />
-              Chennai, India
-            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            <Link
-              to="/"
-              className={`px-3 py-2 text-sm font-medium rounded transition-colors ${
-                location.pathname === '/'
-                  ? 'text-teal-300 bg-white/5'
-                  : 'text-slate-200 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              Home
-            </Link>
-
-            {navGroups.map((group) => (
-              <div
-                key={group.label}
-                className="relative"
-                onMouseEnter={() => setOpenDropdown(group.label)}
-                onMouseLeave={() => setOpenDropdown(null)}
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center h-full gap-1">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `relative h-full px-3.5 flex items-center text-[13.5px] transition-colors whitespace-nowrap ${
+                    isActive
+                      ? 'text-pharma-navy font-semibold after:content-[""] after:absolute after:bottom-0 after:inset-x-3.5 after:h-[2px] after:bg-pharma-crimson'
+                      : 'text-slate-600 font-medium hover:text-pharma-navy'
+                  }`
+                }
               >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenDropdown(openDropdown === group.label ? null : group.label)
-                  }
-                  className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 rounded transition-colors"
-                >
-                  {group.label}
-                  <ChevronDown className="w-3.5 h-3.5 opacity-75" />
-                </button>
-
-                {openDropdown === group.label && (
-                  <div className="absolute left-0 top-full pt-1.5 w-56 z-50">
-                    <div className="bg-white text-slate-900 rounded-md shadow-xl border border-slate-200 py-1.5">
-                      {group.items.map((item) => (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          className={`block px-4 py-2 text-sm transition-colors ${
-                            location.pathname === item.to
-                              ? 'bg-pharma-ice text-pharma-teal font-semibold'
-                              : 'text-slate-700 hover:bg-slate-50 hover:text-pharma-navy'
-                          }`}
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+                {item.label}
+              </NavLink>
             ))}
           </nav>
 
-          {/* Desktop CTAs */}
+          {/* Restrained Action Cluster */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <a
+              href={EVENT_DETAILS.pdfs.brochure}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2 py-1.5 text-xs font-medium text-slate-600 hover:text-pharma-navy inline-flex items-center gap-1.5 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-pharma-cobalt" />
+              <span>Brochure</span>
+            </a>
+
             <button
               type="button"
               onClick={handleVisitorPass}
-              className="px-4 py-2 text-sm font-medium text-white border border-white/25 hover:border-white/50 hover:bg-white/5 rounded transition-colors"
+              className="h-9 px-3.5 text-xs font-semibold text-pharma-navy border border-slate-300 hover:border-pharma-navy rounded-sm bg-white transition-colors"
             >
               Visitor Pass
             </button>
+
             <button
               type="button"
               onClick={handleBookStall}
-              className="px-4 py-2 text-sm font-semibold bg-pharma-teal-bright hover:bg-teal-600 text-white rounded transition-colors"
+              className="h-9 px-4 text-xs font-semibold text-white bg-pharma-crimson hover:bg-pharma-crimson-dark rounded-sm inline-flex items-center gap-1.5 transition-colors"
             >
-              Book a Stall
+              <span>Book Stall</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden p-2 rounded text-slate-200 hover:text-white hover:bg-white/10"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile Controls */}
+          <div className="flex lg:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={handleBookStall}
+              className="h-8 px-3 text-xs font-semibold text-white bg-pharma-crimson rounded-sm"
+            >
+              Book Stall
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              className="w-9 h-9 flex items-center justify-center text-pharma-navy border border-slate-300 rounded-sm bg-white"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-pharma-navy border-b border-white/10 text-white max-h-[calc(100vh-100px)] overflow-y-auto">
-          <div className="px-4 py-4 space-y-4">
-            <Link
-              to="/"
-              className="block py-2 text-sm font-semibold text-white border-b border-white/10"
-            >
-              Home
-            </Link>
+        <div className="lg:hidden bg-white border-b border-slate-300 shadow-lg">
+          <div className="max-w-[92rem] mx-auto px-4 sm:px-6 py-5 space-y-4">
+            <nav aria-label="Mobile navigation" className="divide-y divide-slate-100">
+              {NAV_LINKS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `block py-3 text-sm transition-colors ${
+                      isActive
+                        ? 'text-pharma-crimson font-semibold'
+                        : 'text-pharma-navy font-medium hover:text-pharma-cobalt'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
 
-            {navGroups.map((group) => (
-              <div key={group.label} className="space-y-1.5 border-b border-white/10 pb-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-teal-400">
-                  {group.label}
-                </p>
-                <div className="grid grid-cols-1 gap-1 pl-2">
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      className="block py-1.5 text-sm text-slate-200 hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-
-            <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="pt-3 border-t border-slate-200 grid grid-cols-2 gap-2.5">
               <button
                 type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  handleVisitorPass();
-                }}
-                className="w-full py-2.5 text-sm font-medium border border-white/30 rounded text-white"
+                onClick={handleVisitorPass}
+                className="h-10 text-xs font-semibold text-pharma-navy border border-slate-300 rounded-sm bg-white"
               >
-                Visitor Pass
+                Free Visitor Pass
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  handleBookStall();
-                }}
-                className="w-full py-2.5 text-sm font-semibold bg-pharma-teal-bright rounded text-white"
+                onClick={handleBookStall}
+                className="h-10 text-xs font-semibold text-white bg-pharma-crimson rounded-sm"
               >
-                Book a Stall
+                Book Stall
               </button>
+            </div>
+
+            <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
+              <a
+                href={EVENT_DETAILS.pdfs.brochure}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-pharma-cobalt"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Brochure (PDF)</span>
+              </a>
+              <Link to="/contact-us" className="font-medium text-slate-600 hover:text-pharma-navy">
+                Contact Desk
+              </Link>
             </div>
           </div>
         </div>

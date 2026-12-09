@@ -1,12 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FileText } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import {
   EVENT_DETAILS,
   IDMA_MILESTONES,
   INDIAN_PHARMA_ACCOMPLISHMENTS,
-  PAST_EDITIONS,
 } from '../data/pharmacData';
 import { ModalTab } from '../components/forms/RegistrationModal';
 
@@ -16,165 +15,217 @@ interface AboutUsPageProps {
 
 const AboutUsPage: React.FC<AboutUsPageProps> = ({ onOpenModal }) => {
   return (
-    <>
+    <div className="bg-white text-slate-900">
       <SEO
-        title="About PHARMAC SOUTH | Orbit Exhibitions & IDMA TNPKSB"
-        description="Learn about PHARMAC SOUTH (13th Edition, July 2027), organized by Orbit Exhibitions Pvt. Ltd. in collaboration with IDMA Tamil Nadu, Puducherry & Kerala State Board."
+        title="About Us & Founder's Story | PHARMAC SOUTH 2027"
+        description="Learn about Pharmac South 2027, Founder Mr. Rupen Vikamsey, Orbit Exhibitions Pvt. Ltd., and the Indian Drug Manufacturers' Association (IDMA TNPKSB)."
         canonical="https://pharmacsouth.com/about-us"
       />
 
-      {/* Page Header */}
-      <section className="bg-pharma-navy text-white py-14 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-400">
-            About the Exhibition
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold max-w-3xl leading-tight">
-            Twelve Years Connecting South India&apos;s Pharmaceutical Ecosystem
-          </h1>
-          <p className="text-base text-slate-300 max-w-2xl leading-relaxed">
-            PHARMAC SOUTH is an annual B2B pharmaceutical, nutraceutical, machinery, and contract
-            manufacturing exhibition organized by {EVENT_DETAILS.organizer} in association with{' '}
-            {EVENT_DETAILS.associationPartner}.
-          </p>
-        </div>
-      </section>
-
-      {/* Organizers & IDMA Partnership */}
-      <section className="bg-white section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-6 space-y-5">
-            <h2 className="text-2xl font-bold text-pharma-navy">
-              Organized by Orbit Exhibitions Pvt. Ltd.
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Headquartered in Mumbai and active in industrial trade delegations and technical
-              exhibitions for over three decades, Orbit Exhibitions launched PHARMAC SOUTH in 2014
-              to address a focused industry need: creating a dedicated regional forum for
-              South India&apos;s expanding pharmaceutical formulation and bulk-drug manufacturing
-              base.
-            </p>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Today, the exhibition rotates around key southern manufacturing corridors and anchors
-              its flagship July edition at the Chennai Trade Centre, drawing plant engineers,
-              quality assurance professionals, procurement directors, and CDMO partners from Tamil
-              Nadu, Puducherry, Karnataka, Kerala, Telangana, and Andhra Pradesh.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-4">
-              <Link
-                to="/founders-story"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-pharma-teal hover:underline"
-              >
-                Read the Founder&apos;s Story
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={EVENT_DETAILS.pdfs.postShowReport2026}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-pharma-navy hover:underline"
-              >
-                <FileText className="w-4 h-4" />
-                2026 Post-Show Report (PDF)
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 bg-pharma-ice border border-slate-200 rounded-md p-6 sm:p-8 space-y-4">
-            <h3 className="text-lg font-bold text-pharma-navy">
-              IDMA TNPKSB Technical Collaboration
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Co-hosted with the{' '}
+      {/* 1. CENTERED MONOGRAPH HEADER */}
+      <section className="py-14 sm:py-20 border-b border-slate-200 bg-white">
+        <div className="editorial-container">
+          <div className="max-w-3xl space-y-5 text-left">
+            <span className="editorial-kicker">
+              About Pharmac South &middot; {EVENT_DETAILS.dates}
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-pharma-navy font-heading leading-[1.12]">
+              Twelve Years of Convening South India&apos;s Pharmaceutical &amp; CDMO Ecosystem
+            </h1>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              Organized by <strong className="text-pharma-navy">{EVENT_DETAILS.organizer}</strong>{' '}
+              in association with{' '}
               <strong className="text-pharma-navy">{EVENT_DETAILS.associationPartner}</strong>,
-              PHARMAC SOUTH integrates an exhibition floor with the annual{' '}
-              <em>Conference of Knowledge &amp; Innovation</em>—giving exhibitors and visitors direct
-              access to regulatory policy discussions and Schedule M compliance workshops.
+              Pharmac South anchors Chennai as the annual commercial and technical forum for drug,
+              nutraceutical, and plant machinery manufacturers.
             </p>
-            <ul className="space-y-3 pt-2">
-              {IDMA_MILESTONES.map((milestone) => (
-                <li key={milestone.year} className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-pharma-teal shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-pharma-navy">
-                      {milestone.year} — {milestone.title}:
-                    </strong>{' '}
-                    {milestone.description}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <p className="text-xs sm:text-sm text-slate-500 pt-1">
+              {EVENT_DETAILS.venue} &middot; {EVENT_DETAILS.venueAddress}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Indian Pharmaceutical Industry Context */}
-      <section className="bg-pharma-ice section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-2">
-              Sector Fundamentals
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy">
-              India&apos;s Pharmaceutical Manufacturing Footprint
-            </h2>
-          </div>
+      {/* 2. PANORAMIC PLENARY PHOTOGRAPH + WHO WE ARE ESSAY */}
+      <section className="section-pad bg-white border-b border-slate-200">
+        <div className="editorial-container space-y-12">
+          <figure className="space-y-2.5 text-left">
+            <div className="aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-slate-100 rounded-sm">
+              <img
+                src="/assets/images/7-1.webp"
+                alt="Pharmaceutical industry delegates at IDMA TNPKSB seminar in Chennai"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="text-xs text-slate-500">
+              Senior pharmaceutical executives, plant heads, and QA directors at Chennai Trade
+              Centre.
+            </figcaption>
+          </figure>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {INDIAN_PHARMA_ACCOMPLISHMENTS.map((item) => (
-              <div
-                key={item.label}
-                className="bg-white border border-slate-200 rounded-md p-6 space-y-2"
-              >
-                <p className="text-xs font-bold uppercase tracking-wider text-pharma-teal">
-                  {item.label}
-                </p>
-                <h3 className="text-2xl font-extrabold text-pharma-navy">{item.value}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Edition History */}
-      <section className="bg-white section-pad">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-2">
-                Chronology
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy">
-                Edition Journey (2014 – 2027)
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 text-left items-start">
+            <div className="lg:col-span-4 space-y-4">
+              <h2 className="text-2xl font-bold text-pharma-navy font-heading leading-snug">
+                A Focused Regional Platform for Contract Manufacturing &amp; Plant Engineering
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onOpenModal('exhibitor')}
-              className="px-5 py-2.5 bg-pharma-teal-bright hover:bg-teal-600 text-white text-sm font-semibold rounded transition-colors"
-            >
-              Join the 2027 Edition
-            </button>
+
+            <div className="lg:col-span-8 space-y-5 text-base text-slate-700 leading-[1.75] max-w-prose">
+              <p>
+                <strong>PHARMAC SOUTH</strong> brings together OEMs, formulators, and technical
+                specialists across Pharmaceutical Machinery, Analytical Instrumentation, Cleanroom
+                &amp; HVAC Engineering, Standardized Herbal &amp; Nutraceuticals, and Contract
+                Manufacturing (CDMO).
+              </p>
+              <p>
+                Co-hosted alongside the IDMA (TNPKSB){' '}
+                <em>Conference of Knowledge &amp; Innovation</em>, the exhibition connects 200+
+                exhibitors with 10,000+ trade visitors across Tamil Nadu, Telangana, Karnataka,
+                Andhra Pradesh, and Kerala—supporting both Revised Schedule M modernization and
+                export growth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. FOUNDER'S STORY (Warm Stone Editorial Spread) */}
+      <section
+        id="founders-story"
+        className="section-pad bg-pharma-warm border-b border-slate-200 scroll-mt-24"
+      >
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start text-left">
+          <div className="lg:col-span-7 space-y-6">
+            <span className="editorial-kicker">Founder&apos;s Story</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading leading-tight">
+              Pioneering a Commercial Platform Built on Measurable Value
+            </h2>
+
+            <blockquote className="text-lg sm:text-xl font-serif italic text-pharma-navy leading-relaxed border-l-2 border-pharma-crimson pl-5 py-1">
+              &ldquo;Pharmac South was envisioned to bring validated pharmaceutical technologies,
+              cleanroom systems, and contract manufacturing partnerships directly to South India&apos;s
+              manufacturing leadership—delivering tangible commercial ROI for both emerging MSMEs
+              and established industry leaders.&rdquo;
+            </blockquote>
+
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-prose">
+              Under the leadership of founder <strong>{EVENT_DETAILS.founderName}</strong>,{' '}
+              {EVENT_DETAILS.organizer} grew Pharmac South from its 2014 inaugural edition into a
+              trusted regional institution backed by returning exhibitors and state pharmaceutical
+              associations.
+            </p>
+
+            <div className="pt-2">
+              <p className="text-sm font-bold text-pharma-navy">{EVENT_DETAILS.founderName}</p>
+              <p className="text-xs text-slate-600">{EVENT_DETAILS.founderTitle}</p>
+            </div>
           </div>
 
-          <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
-            {PAST_EDITIONS.map((ed) => (
-              <div
-                key={ed.year}
-                className="py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
-              >
-                <div className="md:col-span-2 text-sm font-bold text-pharma-teal">{ed.year}</div>
-                <div className="md:col-span-5 text-base font-bold text-pharma-navy">
-                  {ed.dates}
-                </div>
-                <div className="md:col-span-5 text-sm text-slate-600">{ed.note}</div>
+          <div className="lg:col-span-5 space-y-8 border-t lg:border-t-0 lg:border-l border-slate-300/80 pt-8 lg:pt-0 lg:pl-10">
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-pharma-cobalt">
+                Our Vision
+              </p>
+              <h3 className="text-lg font-bold text-pharma-navy font-heading">
+                Vision for Excellence
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Elevate the exhibition industry through professionalism and serve as a catalyst for
+                SME and pharma growth, offering international exposure in South India.
+              </p>
+            </div>
+
+            <div className="space-y-2 pt-6 border-t border-slate-300/80">
+              <p className="text-xs font-semibold uppercase tracking-wider text-pharma-cobalt">
+                Our Mission
+              </p>
+              <h3 className="text-lg font-bold text-pharma-navy font-heading">
+                Mission for Growth
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Organize a premier exhibition that fosters networking, business promotion, and
+                innovation across Southern India&apos;s pharmaceutical corridor and beyond.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. IDMA LEGACY TIMELINE */}
+      <section className="section-pad bg-white border-b border-slate-200">
+        <div className="editorial-container space-y-10 text-left">
+          <div className="max-w-2xl space-y-2">
+            <span className="editorial-kicker">Association Partner</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
+              {EVENT_DETAILS.associationPartner}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {IDMA_MILESTONES.map((m) => (
+              <div key={m.year} className="border-t border-slate-300 pt-5 space-y-2">
+                <span className="text-2xl font-bold text-pharma-crimson font-heading block tabular-nums">
+                  {m.year}
+                </span>
+                <h3 className="text-base font-bold text-pharma-navy font-heading">{m.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{m.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
-    </>
+
+      {/* 5. INDIAN PHARMA ACCOMPLISHMENTS (Open Typographic Stats) */}
+      <section className="section-pad bg-pharma-ice">
+        <div className="editorial-container space-y-10 text-left">
+          <div className="max-w-2xl space-y-2">
+            <span className="editorial-kicker">Industry Context</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
+              Indian Pharmaceutical Industry Accomplishments
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 border-t border-slate-300 pt-8">
+            {INDIAN_PHARMA_ACCOMPLISHMENTS.map((acc) => (
+              <div key={acc.label} className="space-y-1.5">
+                <p className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading tabular-nums">
+                  {acc.value}
+                </p>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-pharma-cobalt">
+                  {acc.label}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{acc.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Quiet Closing Action Strip */}
+          <div className="pt-8 border-t border-slate-300 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-pharma-navy">{EVENT_DETAILS.organizer}</p>
+              <p className="text-xs text-slate-600">{EVENT_DETAILS.organizerAddress}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <Link
+                to="/for-exhibitors"
+                className="h-10 px-5 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white text-xs font-semibold rounded-sm inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Exhibitor Prospectus</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => onOpenModal('visitor')}
+                className="text-xs sm:text-sm font-semibold text-pharma-navy hover:text-pharma-cobalt inline-flex items-center gap-1 transition-colors"
+              >
+                <span>Register as Visitor</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
 

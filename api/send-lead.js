@@ -24,12 +24,24 @@ export async function processLeadEmail(payload) {
     sponsorshipPackage = '',
     heardFrom = '',
     message = '',
+    utmSource = '',
+    utmMedium = '',
+    utmCampaign = '',
+    utmContent = '',
+    landingPage = '',
+    invitingExhibitor = '',
     utm_source = '',
     utm_medium = '',
     utm_campaign = '',
     utm_content = '',
     landing_url = '',
   } = payload || {};
+
+  const finalUtmSource = utmSource || utm_source;
+  const finalUtmMedium = utmMedium || utm_medium;
+  const finalUtmCampaign = utmCampaign || utm_campaign;
+  const finalUtmContent = utmContent || utm_content;
+  const finalLandingUrl = landingPage || landing_url;
 
   if (!email || !firstName) {
     return { success: false, error: 'Missing required lead fields (firstName, email).' };
@@ -73,9 +85,10 @@ export async function processLeadEmail(payload) {
         ['Sponsorship Package', sponsorshipPackage],
         ['Source', heardFrom],
         ['Message', message],
-        ['UTM Source / Medium / Campaign', `${utm_source} / ${utm_medium} / ${utm_campaign}`],
-        ['UTM Content', utm_content],
-        ['Landing URL', landing_url],
+        ['Inviting Exhibitor', invitingExhibitor],
+        ['UTM Source / Medium / Campaign', `${finalUtmSource} / ${finalUtmMedium} / ${finalUtmCampaign}`],
+        ['UTM Content', finalUtmContent],
+        ['Landing URL', finalLandingUrl],
       ].filter(([, val]) => Boolean(val && String(val).trim() !== '/ /'));
 
       const htmlBody = `

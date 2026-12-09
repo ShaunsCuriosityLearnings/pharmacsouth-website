@@ -1,9 +1,15 @@
 import React from 'react';
-import { MapPin, Clock, Calendar, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { Calendar, MapPin, ArrowUpRight, Check, Compass } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import InlineRegistrationForm from '../components/common/InlineRegistrationForm';
 import FaqAccordion from '../components/common/FaqAccordion';
-import { EVENT_DETAILS, VISITOR_PROFILE_GROUPS, FAQS } from '../data/pharmacData';
+import {
+  EVENT_DETAILS,
+  VISITOR_BENEFITS,
+  VISITOR_PROFILE_GROUPS,
+  VISITOR_ROLE_CARDS,
+  FAQS,
+} from '../data/pharmacData';
 import { ModalTab } from '../components/forms/RegistrationModal';
 
 interface VisitorPageProps {
@@ -11,163 +17,202 @@ interface VisitorPageProps {
 }
 
 const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
-  const travelOptions = [
-    {
-      mode: 'Chennai International Airport (MAA)',
-      detail: 'Approx. 7 km / 15–20 mins via GST Road & Mount Poonamallee High Road.',
-    },
-    {
-      mode: 'Chennai Metro Rail',
-      detail: 'Nearest interchange stations: Guindy Metro and Alandur Metro (~3.5–4.5 km).',
-    },
-    {
-      mode: 'Railway Connectivity',
-      detail: 'Guindy Railway Station (~4 km) and MGR Chennai Central (~16 km).',
-    },
-  ];
-
   return (
-    <>
+    <div className="bg-white text-slate-900 min-h-screen">
       <SEO
-        title="For Visitors | Trade Registration, Venue & Schedule | PHARMAC SOUTH 2027"
-        description="Complimentary trade visitor registration for PHARMAC SOUTH 2027 (08–09 July 2027, Chennai Trade Centre). Explore visitor profiles, seminar access, and venue travel guide."
+        title="Visitor Registration & Free Pass | PHARMAC SOUTH 2027"
+        description="Pre-register for your complimentary B2B trade visitor pass to Pharmac South 2027 (09 – 10 July 2027, Chennai Trade Centre). Explore 200+ pharma, nutra & CDMO exhibitors."
         canonical="https://pharmacsouth.com/for-visitors"
       />
 
-      <section className="bg-pharma-navy text-white py-14 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-teal-400">
-              Trade Visitor Information
+      {/* 1. OPEN EDITORIAL VISITOR HEADER */}
+      <section className="bg-pharma-warm border-b border-slate-200 py-14 sm:py-20">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5 text-left">
+            <p className="editorial-kicker">
+              Complimentary Trade Entry &middot; {EVENT_DETAILS.dates}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold">
-              Visit PHARMAC SOUTH 2027 in Chennai
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-pharma-navy font-heading leading-[1.12]">
+              Explore Pharma, Nutraceutical &amp; CDMO Innovations in Chennai
             </h1>
-            <p className="text-base text-slate-300">
-              Entry is complimentary for verified pharmaceutical, nutraceutical, biotechnology,
-              regulatory, and healthcare manufacturing professionals.
+            <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+              Connect with 200+ pharmaceutical machinery, cleanroom, analytical lab, API, and
+              contract manufacturing exhibitors across 5,000 sqm at {EVENT_DETAILS.venue}.
             </p>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#visitor-pass-form"
+                className="h-11 px-6 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white font-semibold text-xs sm:text-sm rounded-sm inline-flex items-center gap-2 transition-colors"
+              >
+                <span>Claim Free Visitor Pass</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#visitor-profile"
+                className="text-xs sm:text-sm font-semibold text-pharma-navy hover:text-pharma-cobalt underline underline-offset-4 transition-colors"
+              >
+                Who Attends
+              </a>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenModal('visitor')}
-            className="px-6 py-3 bg-pharma-teal-bright hover:bg-teal-600 text-white text-sm font-semibold rounded shrink-0 transition-colors"
-          >
-            Register for Visitor Pass
-          </button>
+
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4 text-left">
+            <figure className="space-y-1.5">
+              <div className="aspect-[4/3] overflow-hidden bg-slate-200 rounded-sm">
+                <img
+                  src="/assets/images/7-1.webp"
+                  alt="Trade Visitors at Pharmac South"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="text-xs text-slate-600">10,000+ B2B Visitors</figcaption>
+            </figure>
+            <figure className="space-y-1.5">
+              <div className="aspect-[4/3] overflow-hidden bg-slate-200 rounded-sm">
+                <img
+                  src="/assets/images/10-1.webp"
+                  alt="IDMA TNPKSB Knowledge Seminars"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="text-xs text-slate-600">8 IDMA Knowledge Seminars</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      {/* Event Logistics Strip */}
-      <section className="bg-pharma-ice border-b border-slate-200 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-          <div className="flex items-start gap-3">
-            <Calendar className="w-5 h-5 text-pharma-teal shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold text-pharma-navy">Exhibition Dates</p>
-              <p className="text-slate-600">{EVENT_DETAILS.dates}</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Clock className="w-5 h-5 text-pharma-teal shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold text-pharma-navy">Visiting Hours</p>
-              <p className="text-slate-600">{EVENT_DETAILS.timings} (Both Days)</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <MapPin className="w-5 h-5 text-pharma-teal shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold text-pharma-navy">{EVENT_DETAILS.venue}</p>
-              <p className="text-slate-600">{EVENT_DETAILS.venueAddress}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Visitor Profiles */}
-      <section className="bg-white section-pad border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-2">
-              Who Attends
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy">
-              Target Buyer &amp; Delegate Profiles
+      {/* 2. WHY VISIT */}
+      <section className="section-pad bg-white border-b border-slate-200">
+        <div className="editorial-container space-y-10 text-left">
+          <div className="max-w-2xl space-y-2">
+            <span className="editorial-kicker">Why Visit</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
+              Why Attend Pharmac South 2027?
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {VISITOR_PROFILE_GROUPS.map((group) => (
-              <div
-                key={group.title}
-                className="bg-pharma-ice border border-slate-200 rounded-md p-6 space-y-3"
-              >
-                <h3 className="text-base font-bold text-pharma-navy">{group.title}</h3>
-                <ul className="space-y-2 text-xs text-slate-600">
-                  {group.roles.map((role) => (
-                    <li key={role} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-pharma-teal shrink-0 mt-0.5" />
-                      <span>{role}</span>
-                    </li>
-                  ))}
-                </ul>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {VISITOR_BENEFITS.map((item) => (
+              <div key={item.num} className="border-t border-slate-300 pt-4 space-y-2">
+                <h3 className="text-base font-bold text-pharma-navy font-heading">{item.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Travel & Inline Form */}
-      <section className="bg-pharma-ice section-pad">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-pharma-teal mb-2">
-                Reaching Chennai Trade Centre
-              </p>
-              <h2 className="text-2xl font-bold text-pharma-navy">Venue &amp; Travel Access</h2>
-            </div>
-
-            <div className="space-y-4">
-              {travelOptions.map((item) => (
-                <div
-                  key={item.mode}
-                  className="bg-white border border-slate-200 rounded-md p-4 space-y-1"
-                >
-                  <p className="text-sm font-bold text-pharma-navy">{item.mode}</p>
-                  <p className="text-xs text-slate-600">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-
-            <a
-              href={EVENT_DETAILS.venueMapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-pharma-teal hover:underline"
-            >
-              Open Chennai Trade Centre in Google Maps
-              <ExternalLink className="w-4 h-4" />
-            </a>
-
-            <div className="pt-4">
-              <h3 className="text-lg font-bold text-pharma-navy mb-3">Visitor FAQs</h3>
-              <FaqAccordion items={FAQS.slice(0, 4)} />
-            </div>
+      {/* 3. VISITOR PROFILE & BUYER ROLES */}
+      <section
+        id="visitor-profile"
+        className="section-pad bg-pharma-ice border-b border-slate-200 scroll-mt-24"
+      >
+        <div className="editorial-container space-y-10 text-left">
+          <div className="max-w-2xl space-y-2">
+            <span className="editorial-kicker">Target Attendees</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
+              Visitor&apos;s Profile
+            </h2>
           </div>
 
-          <div className="lg:col-span-7">
-            <InlineRegistrationForm
-              formType="visitor"
-              title="Visitor Pass Pre-Registration"
-              subtitle="Pre-register to receive your badge confirmation ahead of 08 July 2027. Trade ID / business card required at entry."
-              submitLabel="Complete Visitor Registration"
-            />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {VISITOR_PROFILE_GROUPS.map((grp, idx) => (
+              <div
+                key={grp.title}
+                className={`rounded-sm p-6 sm:p-8 space-y-4 ${
+                  idx === 1
+                    ? 'bg-pharma-navy text-white'
+                    : 'bg-white border border-slate-200 text-slate-900'
+                }`}
+              >
+                <h3 className="text-lg font-bold font-heading">{grp.title}</h3>
+                <ul className="space-y-2.5 text-xs sm:text-sm">
+                  {grp.roles.map((r) => (
+                    <li key={r} className="flex items-start gap-2.5">
+                      <Check
+                        className={`w-4 h-4 shrink-0 mt-0.5 ${
+                          idx === 1 ? 'text-amber-300' : 'text-pharma-cobalt'
+                        }`}
+                      />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Clean Typographic Directory of 30 Decision-Maker Roles */}
+          <div className="pt-4 space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-600">
+              Decision-Maker Roles Attending
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-700 border-t border-slate-300 pt-4">
+              {VISITOR_ROLE_CARDS.map((card) => (
+                <span key={card.id} className="font-medium text-pharma-navy">
+                  {card.role}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
-    </>
+
+      {/* 4. VENUE LOGISTICS */}
+      <section className="section-pad bg-white border-b border-slate-200">
+        <div className="editorial-container space-y-8 text-left">
+          <h2 className="text-2xl font-bold text-pharma-navy font-heading">
+            Venue &amp; Visitor Guidelines
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-slate-200 pt-6 text-xs sm:text-sm">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 font-semibold text-pharma-cobalt">
+                <Calendar className="w-4 h-4" />
+                <span>Exhibition Dates &amp; Timings</span>
+              </div>
+              <p className="font-bold text-pharma-navy">{EVENT_DETAILS.dates}</p>
+              <p className="text-slate-600">{EVENT_DETAILS.timings}</p>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 font-semibold text-pharma-cobalt">
+                <MapPin className="w-4 h-4" />
+                <span>Venue Address</span>
+              </div>
+              <p className="font-bold text-pharma-navy">{EVENT_DETAILS.venue}</p>
+              <p className="text-slate-600">{EVENT_DETAILS.venueAddress}</p>
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 font-semibold text-pharma-cobalt">
+                <Compass className="w-4 h-4" />
+                <span>Entry &amp; Directions</span>
+              </div>
+              <p className="font-bold text-pharma-navy">Trade Visitors Only (18+)</p>
+              <a
+                href={EVENT_DETAILS.venueMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pharma-cobalt font-semibold hover:underline inline-block"
+              >
+                Open Chennai Trade Centre on Maps &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. DEDICATED VISITOR PASS REGISTRATION */}
+      <section id="visitor-pass-form" className="section-pad bg-pharma-warm scroll-mt-24">
+        <div className="max-w-2xl mx-auto px-5 sm:px-8">
+          <InlineRegistrationForm formType="visitor" allowSwitch={false} />
+        </div>
+      </section>
+
+      <FaqAccordion
+        items={FAQS}
+        onOpenModal={onOpenModal}
+        title="Visitor Frequently Asked Questions"
+      />
+    </div>
   );
 };
 

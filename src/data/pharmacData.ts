@@ -45,10 +45,10 @@ export interface BlogArticle {
 
 export const EVENT_DETAILS = {
   brandName: 'Pharmac South',
-  editionLabel: 'Upcoming Edition',
+  editionLabel: '09 – 10 July 2027',
   tagline: "South India's Premier Pharmaceutical, Nutraceutical & Contract Manufacturing Exhibition & Conference",
-  dates: '08 – 09 July 2027',
-  startDateISO: '2027-07-08T10:00:00+05:30',
+  dates: '09 – 10 July 2027',
+  startDateISO: '2027-07-09T10:00:00+05:30',
   timings: '10:00 AM – 6:00 PM IST',
   venue: 'Hall 3A & 3B, Chennai Trade Centre (CTC Complex)',
   venueAddress: 'Nandambakkam, Chennai – 600089, Tamil Nadu, India',
@@ -63,7 +63,7 @@ export const EVENT_DETAILS = {
   phone: '+91 9322037955',
   social: {
     linkedin: 'https://www.linkedin.com/company/orbit-exhibitions/',
-    youtube: 'https://www.youtube.com/',
+    youtube: 'https://www.youtube.com/@orbitexhibitions7463',
   },
   pdfs: {
     brochure: '/assets/pdfs/pharmac-south-brochure.pdf',
@@ -322,17 +322,17 @@ export const INDIAN_PHARMA_ACCOMPLISHMENTS = [
 ];
 
 export const PAST_EDITIONS = [
-  { year: '2014', dates: '18th & 19th July, 2014', note: 'Inaugural Edition' },
-  { year: '2015', dates: '3rd & 5th July, 2015', note: '2nd Edition' },
-  { year: '2017', dates: '6th & 7th July, 2017', note: '3rd Edition' },
-  { year: '2018', dates: '06th & 07th July, 2018', note: '4th Edition' },
-  { year: '2019', dates: '28th & 29th June, 2019', note: '5th Edition' },
-  { year: '2020', dates: '12th & 13th June, 2020', note: '6th Edition' },
-  { year: '2022', dates: '08th & 09th July, 2022', note: '7th Edition' },
-  { year: '2023', dates: '14th & 15th July, 2023', note: '8th Edition • 170+ Exhibitors' },
-  { year: '2024', dates: '24th & 25th May, 2024', note: '9th Edition • 147 Exhibitors' },
-  { year: '2025', dates: '04th & 05th July, 2025', note: '10th Anniversary Edition' },
-  { year: '2026', dates: '04th & 05th June, 2026', note: '11th Edition • Post-Show Report Available' },
+  { year: '2014', dates: '18th & 19th July, 2014', note: 'Inaugural Edition', image: '/assets/images/6-1.webp' },
+  { year: '2015', dates: '3rd & 5th July, 2015', note: '2nd Edition', image: '/assets/images/7-1.webp' },
+  { year: '2017', dates: '6th & 7th July, 2017', note: '3rd Edition', image: '/assets/images/pavilion-02.jpg' },
+  { year: '2018', dates: '06th & 07th July, 2018', note: '4th Edition', image: '/assets/images/5-1.webp' },
+  { year: '2019', dates: '28th & 29th June, 2019', note: '5th Edition', image: '/assets/images/pavilion-03.jpg' },
+  { year: '2020', dates: '12th & 13th June, 2020', note: '6th Edition', image: '/assets/images/pavilion-04.jpg' },
+  { year: '2022', dates: '08th & 09th July, 2022', note: '7th Edition', image: '/assets/images/9-1.webp' },
+  { year: '2023', dates: '14th & 15th July, 2023', note: '8th Edition • 170+ Exhibitors', image: '/assets/images/4-1.webp' },
+  { year: '2024', dates: '24th & 25th May, 2024', note: '9th Edition • 147 Exhibitors', image: '/assets/images/pavilion-05.jpg' },
+  { year: '2025', dates: '04th & 05th July, 2025', note: '10th Anniversary Edition', image: '/assets/images/1-1.webp' },
+  { year: '2026', dates: '04th & 05th June, 2026', note: '11th Edition • Post-Show Report Available', image: '/assets/images/10-1.webp' },
 ];
 
 export const VERIFIED_TESTIMONIALS = [
@@ -400,26 +400,42 @@ export const MEDIA_COVERAGE_DATA = {
   },
 };
 
-export const FAQS = [
+export interface FaqItem {
+  q: string;
+  a: string;
+  category: 'General' | 'Exhibitors' | 'Visitors' | 'Venue & Timings';
+}
+
+export const FAQS: FaqItem[] = [
   {
     q: 'Is there on-site parking available at Chennai Trade Centre?',
     a: 'Yes, ample parking space is available at the Chennai Trade Centre for visitors. Charges may apply based on the duration of your stay.',
+    category: 'Venue & Timings',
   },
   {
     q: 'Are food and beverage options available at the venue?',
     a: 'Yes, the Chennai Trade Centre has food courts and vendors offering a variety of dining options during the event.',
+    category: 'Venue & Timings',
   },
   {
     q: 'Can I bring my child to the expo?',
     a: 'No, Pharmac South is strictly a B2B exhibition for industry professionals, and children are not permitted inside the exhibition halls.',
+    category: 'Visitors',
   },
   {
     q: 'What should I carry to the expo?',
     a: 'Bring your entry pass, a government-issued photo ID, and business cards for networking. Comfortable footwear is recommended.',
+    category: 'Visitors',
   },
   {
     q: 'How much does an exhibition stall cost?',
     a: 'Shell Space is INR 11,500/- per sqm and Bare Space is INR 11,000/- per sqm (+ 18% GST). Eligible MSMEs may also apply for reimbursement under the Ministry of MSME PMS Scheme (subject to official government norms).',
+    category: 'Exhibitors',
+  },
+  {
+    q: 'What are the exhibition dates, timings, and venue?',
+    a: 'Pharmac South 2027 takes place on 09 – 10 July 2027 from 10:00 AM to 6:00 PM IST at Hall 3A & 3B, Chennai Trade Centre, Nandambakkam, Chennai – 600089.',
+    category: 'General',
   },
 ];
 
@@ -539,4 +555,460 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     pdfAttachment: '/assets/pdfs/media-coverage-2023.pdf',
   },
+];
+
+export const EXHIBITOR_BENEFITS = [
+  {
+    num: '01',
+    title: 'Reach a Targeted Audience',
+    description:
+      "Showcase your innovations to South India's largest gathering of pharmaceutical, nutraceutical, and healthcare decision-makers.",
+    points: ['Tamil Nadu, Karnataka, Telangana & AP buyers', 'Plant heads & QA/QC directors', 'Direct procurement inquiries'],
+  },
+  {
+    num: '02',
+    title: 'Forge Valuable Connections',
+    description:
+      'Create lasting commercial partnerships with contract manufacturers, API suppliers, CDMO buyers, and regional distributors.',
+    points: ['10,000+ B2B visitors', 'Structured buyer-seller meetings', 'High-intent regional sourcing'],
+  },
+  {
+    num: '03',
+    title: 'Highlight Industry Leadership',
+    description:
+      'Demonstrate validated machinery, Revised Schedule M cleanroom systems, and automated packaging lines through live floor demos.',
+    points: ['Live equipment demonstrations', 'Technical seminar alignment', 'WHO-GMP & Schedule M focus'],
+  },
+  {
+    num: '04',
+    title: 'Maximize Brand Visibility',
+    description:
+      'Position your brand across show directories, pre-event digital campaigns, and 5,000 sqm of dedicated exhibition floor space.',
+    points: ['200+ leading exhibitors', 'Print & digital trade coverage', 'MSME PMS reimbursement eligible'],
+  },
+];
+
+export const VISITOR_BENEFITS = [
+  {
+    num: '01',
+    title: 'Explore the Industry',
+    description:
+      'Discover the entire pharmaceutical and nutraceutical production value chain showcased by 200+ leading manufacturers and OEMs.',
+  },
+  {
+    num: '02',
+    title: 'Expand Your Network',
+    description:
+      'Connect directly with plant engineers, CDMO partners, regulatory specialists, and packaging innovators in Chennai.',
+  },
+  {
+    num: '03',
+    title: 'Build Business Strategies',
+    description:
+      'Evaluate Revised Schedule M upgrades, cleanroom HVAC solutions, and validated machinery side-by-side.',
+  },
+  {
+    num: '04',
+    title: 'Gain Market Insights',
+    description:
+      'Attend 8 impactful seminars at the IDMA (TNPKSB) Conference of Knowledge & Innovation for actionable regulatory takeaways.',
+  },
+];
+
+export interface MediaGalleryItem {
+  id: string;
+  src: string;
+  category: 'Exhibition Floor' | 'Conference' | 'Venue & Entrance';
+  caption: string;
+  edition: string;
+}
+
+export const MEDIA_ITEMS: MediaGalleryItem[] = [
+  {
+    id: 'm-1',
+    src: '/assets/images/10-1.webp',
+    category: 'Conference',
+    caption: 'Keynote address at the IDMA (TNPKSB) Conference of Knowledge & Innovation',
+    edition: 'Conference',
+  },
+  {
+    id: 'm-2',
+    src: '/assets/images/7-1.webp',
+    category: 'Conference',
+    caption: 'Full auditorium of pharmaceutical executives, plant heads, and QA delegates',
+    edition: 'Conference',
+  },
+  {
+    id: 'm-3',
+    src: '/assets/images/pavilion-02.jpg',
+    category: 'Exhibition Floor',
+    caption: 'Sterile injectable and aseptic vial filling isolator lines',
+    edition: 'Stall Floor',
+  },
+  {
+    id: 'm-4',
+    src: '/assets/images/1-1.webp',
+    category: 'Venue & Entrance',
+    caption: 'Main exhibition arch welcoming trade visitors at Chennai Trade Centre',
+    edition: 'Past Editions',
+  },
+  {
+    id: 'm-5',
+    src: '/assets/images/5-1.webp',
+    category: 'Conference',
+    caption: 'Inaugural dais featuring IDMA (TNPKSB), regulatory authorities, and Orbit leadership',
+    edition: 'Conference',
+  },
+  {
+    id: 'm-6',
+    src: '/assets/images/pavilion-04.jpg',
+    category: 'Exhibition Floor',
+    caption: 'Automated pharmaceutical blister and amber-vial vision inspection lines',
+    edition: 'Stall Floor',
+  },
+  {
+    id: 'm-7',
+    src: '/assets/images/6-1.webp',
+    category: 'Conference',
+    caption: 'Ceremonial lamp lighting inaugurating Pharmac South at Chennai Trade Centre',
+    edition: 'Conference',
+  },
+  {
+    id: 'm-8',
+    src: '/assets/images/pavilion-03.jpg',
+    category: 'Exhibition Floor',
+    caption: 'HPLC chromatography, stability testing, and QA/QC analytical instrumentation',
+    edition: 'Stall Floor',
+  },
+  {
+    id: 'm-9',
+    src: '/assets/images/4-1.webp',
+    category: 'Conference',
+    caption: 'Executive B2B roundtable and leadership dialogue in the VIP delegate lounge',
+    edition: 'Conference',
+  },
+  {
+    id: 'm-10',
+    src: '/assets/images/pavilion-05.jpg',
+    category: 'Exhibition Floor',
+    caption: 'Turnkey WFI water purification skids, process vessels, and cleanroom HVAC systems',
+    edition: 'Stall Floor',
+  },
+  {
+    id: 'm-11',
+    src: '/assets/images/9-1.webp',
+    category: 'Conference',
+    caption: 'Industry leaders and state pharmaceutical association dignitaries on the main stage',
+    edition: 'Conference',
+  },
+  {
+    id: 'm-12',
+    src: '/assets/images/3-1.webp',
+    category: 'Venue & Entrance',
+    caption: 'Exhibitor brand hoardings along the Chennai Trade Centre arrival promenade',
+    edition: 'Past Editions',
+  },
+  {
+    id: 'm-13',
+    src: '/assets/images/pavilion-01.jpg',
+    category: 'Exhibition Floor',
+    caption: 'Formulation science, APIs, excipients, and standardized botanical extracts',
+    edition: 'Stall Floor',
+  },
+  {
+    id: 'm-14',
+    src: '/assets/images/2-1.webp',
+    category: 'Venue & Entrance',
+    caption: 'Hall 3 welcome fascia at Chennai Trade Centre Complex, Nandambakkam',
+    edition: 'Past Editions',
+  },
+  {
+    id: 'm-15',
+    src: '/assets/images/pavilion-09.jpg',
+    category: 'Exhibition Floor',
+    caption: 'Cleanroom containment, laminar airflow, and sustainable plant engineering',
+    edition: 'Stall Floor',
+  },
+];
+
+export const MEDIA_VIDEOS = [
+  {
+    id: 'vid-1',
+    title: 'Pharmac South Official Exhibition Highlights',
+    description: 'Walkthrough of the exhibition floor, machinery demonstrations, and B2B buyer meetings at Chennai Trade Centre.',
+    thumbnail: '/assets/images/1-1.webp',
+    url: 'https://www.youtube.com/@orbitexhibitions7463',
+  },
+  {
+    id: 'vid-2',
+    title: 'IDMA (TNPKSB) Conference of Knowledge & Innovation',
+    description: 'Highlights from keynotes, Revised Schedule M sessions, and regulatory panels with industry leaders.',
+    thumbnail: '/assets/images/10-1.webp',
+    url: 'https://www.youtube.com/@orbitexhibitions7463',
+  },
+  {
+    id: 'vid-3',
+    title: 'Exhibitor Testimonials & Floor Experiences',
+    description: 'Hear directly from formulation, packaging, and cleanroom exhibitors on lead quality at Pharmac South.',
+    thumbnail: '/assets/images/7-1.webp',
+    url: 'https://www.youtube.com/@orbitexhibitions7463',
+  },
+];
+
+export interface PartnerLogoItem {
+  id: string;
+  name: string;
+  category: string;
+  logoUrl?: string;
+}
+
+export const EXHIBITOR_LOGO_ROWS: [PartnerLogoItem[], PartnerLogoItem[], PartnerLogoItem[]] = [
+  [
+    { id: 'logo-akums', name: 'Akums Drugs & Pharmaceuticals Ltd', category: 'Contract Manufacturing' },
+    { id: 'logo-tablets', name: 'Tablets India', category: 'Formulations & Nutra' },
+    { id: 'logo-apex', name: 'Apex Laboratories', category: 'Pharmaceutical Formulations' },
+    { id: 'logo-rehoboth', name: 'Rehoboth Enviro Systems', category: 'Cleanroom Engineering' },
+    { id: 'logo-neo', name: 'Neo Science', category: 'Analytical Instruments' },
+    { id: 'logo-rkdewan', name: 'R.K. Dewan & Co.', category: 'Patent & IP Advisory' },
+  ],
+  [
+    { id: 'logo-idma', name: 'IDMA (TNPKSB)', category: 'Association Partner' },
+    { id: 'logo-orbit', name: 'Orbit Exhibitions Pvt. Ltd.', category: 'Organizer' },
+    { id: 'logo-mm', name: 'MM Pharma', category: 'Formulations' },
+    { id: 'logo-ss', name: 'SS Pharma', category: 'Pharma Products' },
+    { id: 'logo-ctc', name: 'Chennai Trade Centre', category: 'Official Venue' },
+    { id: 'logo-hindu', name: 'The Hindu', category: 'Media Partner' },
+  ],
+  [
+    { id: 'logo-api', name: 'Bulk Drugs & APIs', category: 'Exhibition Pavilion' },
+    { id: 'logo-machinery', name: 'Pharma Machinery & Packaging', category: 'Processing & Automation' },
+    { id: 'logo-hvac', name: 'HVAC & Water Systems', category: 'Revised Schedule M' },
+    { id: 'logo-nutra', name: 'Nutraceuticals & Herbal', category: 'Ayush & Supplements' },
+    { id: 'logo-biotech', name: 'Biologics & Lab Equipment', category: 'QA / QC & R&D' },
+    { id: 'logo-msme', name: 'MSME PMS Eligible Exhibitors', category: 'Domestic Manufacturers' },
+  ],
+];
+
+export interface ExhibitorPavilion {
+  id: string;
+  number: string;
+  title: string;
+  motive: string;
+  image?: string;
+  items: string[];
+}
+
+export const EXHIBITOR_PAVILIONS: ExhibitorPavilion[] = [
+  {
+    id: 'pav-ingredients',
+    number: '01',
+    title: 'Pharmaceutical Ingredients & Specialised Materials',
+    motive: 'Core excipients, KSMs, fine chemicals, botanical extracts & formulation inputs.',
+    image: '/assets/images/pavilion-01.jpg',
+    items: [
+      'Excipients, Functional Ingredients & Pharmaceutical Additives',
+      'Key Starting Materials (KSMs)',
+      'Fine Chemicals & Specialty Chemicals',
+      'Fermentation Products & Biochemical Ingredients',
+      'Natural Extracts, Botanical Ingredients & Plant-Based Compounds',
+      'Pharmaceutical Solvents & Reagents',
+      'Drug Delivery Systems & Formulation Technologies',
+    ],
+  },
+  {
+    id: 'pav-manufacturing',
+    number: '02',
+    title: 'Advanced Pharmaceutical Manufacturing',
+    motive: 'Sterile injectables, OSD lines, lyophilisation, granulation & aseptic filling.',
+    image: '/assets/images/pavilion-02.jpg',
+    items: [
+      'Injectable, Sterile & Parenteral Manufacturing Technologies',
+      'Tablet, Capsule & Oral Solid Dosage Manufacturing',
+      'Ophthalmic & Topical Formulation Technologies',
+      'Lyophilisation & Freeze-Drying Technologies',
+      'Process Filtration & Separation Systems',
+      'Fluid Handling, Pumps, Valves & Process Piping',
+      'Mixing, Blending, Granulation & Homogenisation Equipment',
+      'Pharmaceutical Filling, Sealing & Sterilisation Systems',
+    ],
+  },
+  {
+    id: 'pav-quality',
+    number: '03',
+    title: 'Quality, Testing & Validation',
+    motive: 'QA/QC analytics, microbiology, stability chambers, calibration & data integrity.',
+    image: '/assets/images/pavilion-03.jpg',
+    items: [
+      'Quality Assurance & Quality Control Solutions',
+      'Pharmaceutical Testing & Analytical Services',
+      'Microbiology & Sterility Testing',
+      'Stability Testing & Accelerated Testing Systems',
+      'Environmental Monitoring Solutions',
+      'Calibration, Qualification & Validation Services',
+      'GMP Auditing & Quality Management Solutions',
+      'Data Integrity & Laboratory Information Management Systems',
+    ],
+  },
+  {
+    id: 'pav-packaging',
+    number: '04',
+    title: 'Pharmaceutical Packaging & Drug Delivery',
+    motive: 'Primary vials & blisters, tamper-evident closures, serialization & eco-packs.',
+    image: '/assets/images/pavilion-04.jpg',
+    items: [
+      'Primary, Secondary & Tertiary Packaging',
+      'Pharmaceutical Glass, Vials, Ampoules & Containers',
+      'Blister Packaging & Strip Packaging',
+      'Caps, Closures, Rubber Stoppers & Seals',
+      'Sustainable & Eco-Friendly Pharmaceutical Packaging',
+      'Anti-Counterfeiting & Tamper-Evident Packaging',
+      'Serialization, Track & Trace & RFID Solutions',
+      'Medical Packaging & Advanced Drug Delivery Devices',
+    ],
+  },
+  {
+    id: 'pav-engineering',
+    number: '05',
+    title: 'Plant Engineering & Industrial Infrastructure',
+    motive: 'Turnkey EPC plants, WFI water purification, cleanroom utilities & energy systems.',
+    image: '/assets/images/pavilion-05.jpg',
+    items: [
+      'Turnkey Pharmaceutical Plant Solutions',
+      'EPC Contractors & Pharmaceutical Project Consultants',
+      'Process Plant Design & Engineering',
+      'Pharmaceutical Electrical Systems',
+      'Industrial Instrumentation & Process Control',
+      'Compressed Air, Gas & Utility Systems',
+      'Pharmaceutical Water Purification & WFI Systems',
+      'Effluent Treatment & Waste Management',
+      'Energy Efficiency & Sustainable Manufacturing Solutions',
+    ],
+  },
+  {
+    id: 'pav-automation',
+    number: '06',
+    title: 'Automation & Digital Pharmaceutical Technologies',
+    motive: 'Pharma 4.0 robotics, MES, ERP, LIMS, electronic batch records & IIoT.',
+    image: '/assets/images/pavilion-02.jpg',
+    items: [
+      'Pharma 4.0 & Smart Manufacturing',
+      'Industrial Automation, Robotics & Control Systems',
+      'Artificial Intelligence & Machine Learning in Pharma',
+      'Manufacturing Execution Systems (MES)',
+      'Enterprise Resource Planning (ERP) & Pharma Management Software',
+      'Laboratory Information Management Systems (LIMS)',
+      'Electronic Batch Records & Digital Documentation',
+      'Serialization Software & Supply Chain Traceability',
+      'Data Analytics, Cloud Solutions & Industrial IoT',
+    ],
+  },
+  {
+    id: 'pav-biotech',
+    number: '07',
+    title: 'Biotechnology & Advanced Therapeutics',
+    motive: 'Vaccines, biosimilars, single-use bioprocessing, cell & gene therapy systems.',
+    image: '/assets/images/pavilion-03.jpg',
+    items: [
+      'Vaccine Development & Manufacturing',
+      'Biosimilars & Biological Products',
+      'Cell Culture & Fermentation Technologies',
+      'Bioprocess Equipment & Single-Use Technologies',
+      'Gene & Cell Therapy Technologies',
+      'Bioanalytical Instruments & Research Systems',
+      'Biopharmaceutical Purification & Separation',
+      'Nanotechnology & Advanced Drug Formulation',
+    ],
+  },
+  {
+    id: 'pav-logistics',
+    number: '08',
+    title: 'Pharmaceutical Logistics & Supply Chain',
+    motive: 'Cold-chain warehousing, 3PL/4PL, temperature mapping & global sourcing.',
+    image: '/assets/images/4-1.webp',
+    items: [
+      'Pharmaceutical Cold Chain & Temperature-Controlled Logistics',
+      'Refrigerated Storage & Warehousing',
+      'Pharmaceutical 3PL & 4PL Services',
+      'Supply Chain Monitoring & Temperature Mapping',
+      'Pharmaceutical Distribution & Stock Management',
+      'Importers, Exporters & Global Sourcing',
+      'Packaging and Transportation Validation',
+      'Inventory Planning & Procurement Solutions',
+    ],
+  },
+  {
+    id: 'pav-sustainability',
+    number: '09',
+    title: 'Safety, Environment & Sustainability',
+    motive: 'EHS compliance, hazardous handling, clean air, green chemistry & water saving.',
+    image: '/assets/images/pavilion-09.jpg',
+    items: [
+      'Industrial Safety Equipment & PPE',
+      'Environmental Health & Safety (EHS) Solutions',
+      'Hazardous Material Handling',
+      'Pharmaceutical Waste Management',
+      'Clean Air & Pollution Control Technologies',
+      'Occupational Health & Industrial Hygiene',
+      'Green Chemistry & Sustainable Manufacturing',
+      'Water Conservation & Energy Management',
+    ],
+  },
+  {
+    id: 'pav-clinical',
+    number: '10',
+    title: 'Clinical Research & Pharmaceutical Services',
+    motive: 'CRO trials, pharmacovigilance, BA/BE studies, IP transfer & training.',
+    image: '/assets/images/7-1.webp',
+    items: [
+      'Clinical Trial Management & CRO Services',
+      'Clinical Trial Supplies & Logistics',
+      'Pharmacovigilance & Drug Safety',
+      'Medical Writing & Scientific Documentation',
+      'Bioequivalence & Bioavailability Testing',
+      'Drug Discovery & Research Services',
+      'Intellectual Property & Technology Transfer',
+      'Pharmaceutical Training & Professional Development',
+    ],
+  },
+];
+
+export interface VisitorRoleCard {
+  id: string;
+  number: string;
+  role: string;
+  focus: string;
+  image: string;
+}
+
+export const VISITOR_ROLE_CARDS: VisitorRoleCard[] = [
+  { id: 'vr-01', number: '01', role: 'CEO / Managing Director', focus: 'Strategic alliances & CDMO partnerships', image: '/assets/images/4-1.webp' },
+  { id: 'vr-02', number: '02', role: 'Pharmaceutical Business Owner', focus: 'Plant expansion & franchise growth', image: '/assets/images/7-1.webp' },
+  { id: 'vr-03', number: '03', role: 'Plant Head', focus: 'Turnkey lines & WHO-GMP compliance', image: '/assets/images/pavilion-02.jpg' },
+  { id: 'vr-04', number: '04', role: 'Production Manager', focus: 'OSD, sterile & filling equipment', image: '/assets/images/pavilion-05.jpg' },
+  { id: 'vr-05', number: '05', role: 'Pharmaceutical R&D Scientist', focus: 'Novel excipients & delivery systems', image: '/assets/images/pavilion-01.jpg' },
+  { id: 'vr-06', number: '06', role: 'Formulation Scientist', focus: 'APIs, botanicals & bioavailability', image: '/assets/images/pavilion-01.jpg' },
+  { id: 'vr-07', number: '07', role: 'Quality Assurance Manager', focus: 'Revised Schedule M & GMP audits', image: '/assets/images/pavilion-03.jpg' },
+  { id: 'vr-08', number: '08', role: 'Quality Control Manager', focus: 'Analytical HPLC, stability & QC labs', image: '/assets/images/pavilion-03.jpg' },
+  { id: 'vr-09', number: '09', role: 'Regulatory Affairs Manager', focus: 'Dossier compliance & CDSCO standards', image: '/assets/images/7-1.webp' },
+  { id: 'vr-10', number: '10', role: 'Procurement / Purchase Manager', focus: 'Vendor qualification & bulk sourcing', image: '/assets/images/4-1.webp' },
+  { id: 'vr-11', number: '11', role: 'Supply Chain Manager', focus: 'Cold-chain & inventory resilience', image: '/assets/images/pavilion-04.jpg' },
+  { id: 'vr-12', number: '12', role: 'Pharmaceutical Engineer', focus: 'Cleanroom HVAC, WFI & utilities', image: '/assets/images/pavilion-05.jpg' },
+  { id: 'vr-13', number: '13', role: 'Laboratory Manager', focus: 'LIMS, calibration & sterility testing', image: '/assets/images/pavilion-03.jpg' },
+  { id: 'vr-14', number: '14', role: 'Export Manager', focus: 'Global dossiers & regulated markets', image: '/assets/images/4-1.webp' },
+  { id: 'vr-15', number: '15', role: 'Business Development Manager', focus: 'Third-party & contract manufacturing', image: '/assets/images/7-1.webp' },
+  { id: 'vr-16', number: '16', role: 'Pharmaceutical Marketing Manager', focus: 'Brand launches & specialty portfolios', image: '/assets/images/4-1.webp' },
+  { id: 'vr-17', number: '17', role: 'Pharma Distributor', focus: 'Regional distribution & formulations', image: '/assets/images/pavilion-04.jpg' },
+  { id: 'vr-18', number: '18', role: 'Pharmaceutical Wholesaler', focus: 'High-volume trade & stockist tie-ups', image: '/assets/images/7-1.webp' },
+  { id: 'vr-19', number: '19', role: 'Pharmaceutical Trader', focus: 'APIs, intermediates & fine chemicals', image: '/assets/images/pavilion-01.jpg' },
+  { id: 'vr-20', number: '20', role: 'Contract Manufacturing Manager', focus: 'CDMO capacity & tech transfer', image: '/assets/images/pavilion-02.jpg' },
+  { id: 'vr-21', number: '21', role: 'Biotechnology Researcher', focus: 'Bioprocessing, biosimilars & vaccines', image: '/assets/images/pavilion-03.jpg' },
+  { id: 'vr-22', number: '22', role: 'Pharmacovigilance Specialist', focus: 'Drug safety & post-market surveillance', image: '/assets/images/7-1.webp' },
+  { id: 'vr-23', number: '23', role: 'Pharmaceutical Consultant', focus: 'EPC projects & regulatory advisory', image: '/assets/images/pavilion-05.jpg' },
+  { id: 'vr-24', number: '24', role: 'Pharmaceutical Startup Founder', focus: 'Nutra, Ayush & D2C formulation scale', image: '/assets/images/4-1.webp' },
+  { id: 'vr-25', number: '25', role: 'Pharmaceutical Packaging Manager', focus: 'Blisters, vials, serialization & seals', image: '/assets/images/pavilion-04.jpg' },
+  { id: 'vr-26', number: '26', role: 'Automation / Technical Manager', focus: 'Pharma 4.0, MES & robotics lines', image: '/assets/images/pavilion-02.jpg' },
+  { id: 'vr-27', number: '27', role: 'Pharmaceutical Logistics Manager', focus: '3PL/4PL & temperature mapping', image: '/assets/images/pavilion-09.jpg' },
+  { id: 'vr-28', number: '28', role: 'Clinical Research Manager', focus: 'CRO trials, BA/BE & documentation', image: '/assets/images/pavilion-03.jpg' },
+  { id: 'vr-29', number: '29', role: 'Pharmaceutical Chemist', focus: 'Solvents, reagents & synthesis', image: '/assets/images/pavilion-01.jpg' },
+  { id: 'vr-30', number: '30', role: 'Pharmaceutical Operations Manager', focus: 'EHS safety, green chemistry & yield', image: '/assets/images/pavilion-09.jpg' },
 ];

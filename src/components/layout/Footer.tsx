@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, FileText, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { EVENT_DETAILS } from '../../data/pharmacData';
 import { submitLead } from '../../services/leadService';
 import { isValidEmail } from '../../utils/validation';
@@ -45,44 +45,46 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
   };
 
   return (
-    <footer className="bg-pharma-navy text-slate-300 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+    <footer className="bg-pharma-deep text-slate-300 border-t border-white/10">
+      <div className="editorial-container py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10 text-left">
           {/* Brand & Venue */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="inline-block">
               <img
-                src="/assets/images/pharmac_south_logo.webp"
-                alt="PHARMAC SOUTH"
-                className="h-10 w-auto object-contain"
+                src="/assets/images/pharmac_south_logo_dark.webp"
+                alt="PHARMAC SOUTH — 12th Edition"
+                className="h-11 w-auto object-contain"
               />
             </Link>
+
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              {EVENT_DETAILS.editionLabel} — South India&apos;s premier pharmaceutical,
-              nutraceutical, formulation, and allied manufacturing exhibition organized by{' '}
+              {EVENT_DETAILS.dates} &middot; South India&apos;s premier Pharmaceutical,
+              Nutraceutical &amp; Contract Manufacturing Exhibition organized by{' '}
               <span className="text-white font-medium">{EVENT_DETAILS.organizer}</span> in
               association with{' '}
               <span className="text-white font-medium">{EVENT_DETAILS.associationPartner}</span>.
             </p>
-            <div className="space-y-2.5 text-sm">
+
+            <div className="space-y-2.5 text-xs text-slate-300">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-white font-medium">{EVENT_DETAILS.venue}</p>
-                  <p className="text-xs text-slate-400">{EVENT_DETAILS.venueAddress}</p>
+                  <p className="text-white font-semibold">{EVENT_DETAILS.venue}</p>
+                  <p className="text-slate-400 mt-0.5">{EVENT_DETAILS.venueAddress}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-teal-400 shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <a
                   href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white transition-colors tabular-nums"
                 >
                   {EVENT_DETAILS.phone}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-teal-400 shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <a
                   href={`mailto:${EVENT_DETAILS.email}`}
                   className="hover:text-white transition-colors"
@@ -93,80 +95,59 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             </div>
           </div>
 
-          {/* Exhibition Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-teal-400">
+          {/* Exhibition */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
               Exhibition
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/about-us" className="hover:text-white transition-colors">
-                  About Us
+                <Link to="/about-us" className="text-slate-300 hover:text-white transition-colors">
+                  About &amp; Founder
                 </Link>
               </li>
               <li>
-                <Link to="/founders-story" className="hover:text-white transition-colors">
-                  Founder&apos;s Story
-                </Link>
-              </li>
-              <li>
-                <Link to="/for-exhibitors" className="hover:text-white transition-colors">
+                <Link to="/for-exhibitors" className="text-slate-300 hover:text-white transition-colors">
                   For Exhibitors
                 </Link>
               </li>
               <li>
-                <Link to="/for-visitors" className="hover:text-white transition-colors">
+                <Link to="/for-visitors" className="text-slate-300 hover:text-white transition-colors">
                   For Visitors
                 </Link>
               </li>
               <li>
-                <Link to="/sponsorships" className="hover:text-white transition-colors">
-                  Sponsorships
+                <Link to="/collaborate" className="text-slate-300 hover:text-white transition-colors">
+                  Collaborate
                 </Link>
               </li>
               <li>
-                <Link to="/msme-reimbursement" className="hover:text-white transition-colors">
-                  MSME Reimbursement
+                <Link to="/media" className="text-slate-300 hover:text-white transition-colors">
+                  Media &amp; Press
+                </Link>
+              </li>
+              <li>
+                <Link to="/blogs" className="text-slate-300 hover:text-white transition-colors">
+                  Industry Insights
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Resources & Downloads */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-teal-400">
-              Resources &amp; Downloads
+          {/* Resources */}
+          <div className="lg:col-span-3 space-y-3.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+              Resources &amp; Tools
             </h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/media-coverage" className="hover:text-white transition-colors">
-                  Media Coverage
-                </Link>
-              </li>
-              <li>
-                <Link to="/gallery" className="hover:text-white transition-colors">
-                  Event Gallery
-                </Link>
-              </li>
-              <li>
-                <Link to="/blogs" className="hover:text-white transition-colors">
-                  Industry Blogs
-                </Link>
-              </li>
-              <li>
-                <Link to="/invitegenerator" className="hover:text-white transition-colors">
-                  Exhibitor Invite Generator
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-sm">
               <li>
                 <a
                   href={EVENT_DETAILS.pdfs.brochure}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-teal-300 hover:text-teal-200 transition-colors"
+                  className="text-slate-300 hover:text-white transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  Event Brochure (PDF)
+                  Official Brochure (PDF)
                 </a>
               </li>
               <li>
@@ -174,38 +155,52 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                   href={EVENT_DETAILS.pdfs.postShowReport2026}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-teal-300 hover:text-teal-200 transition-colors"
+                  className="text-slate-300 hover:text-white transition-colors"
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  Post-Show Report 2026 (PDF)
+                  2026 Post-Show Report (PDF)
                 </a>
+              </li>
+              <li>
+                <Link to="/visit" className="text-slate-300 hover:text-white transition-colors">
+                  VIP Visitor Invite Hub
+                </Link>
+              </li>
+              <li>
+                <Link to="/invitegenerator" className="text-slate-300 hover:text-white transition-colors">
+                  Exhibitor Invite Generator
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact-us" className="text-slate-300 hover:text-white transition-colors">
+                  Contact Secretariat
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter & Quick CTA */}
+          {/* Trade Briefings */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-teal-400">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
               Exhibition Updates
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Receive floor plan updates, IDMA TNPKSB conference agendas, and visitor registration
+              Receive floor plan releases, IDMA (TNPKSB) seminar agendas, and visitor registration
               notices.
             </p>
             <form onSubmit={handleNewsletterSubmit} className="space-y-2">
-              <div className="flex gap-2">
+              <div className="flex">
                 <input
                   type="email"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Work email address"
                   aria-label="Work email address for updates"
-                  className="w-full px-3 py-2 text-sm bg-white/5 border border-white/15 rounded text-white placeholder-slate-400 focus:outline-none focus:border-teal-400"
+                  className="w-full h-10 px-3 text-xs bg-white/5 border border-white/20 rounded-l-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-3.5 py-2 bg-pharma-teal-bright hover:bg-teal-600 text-white rounded text-sm font-medium shrink-0 disabled:opacity-60 transition-colors"
+                  className="h-10 px-3.5 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white text-xs font-semibold rounded-r-sm shrink-0 disabled:opacity-60 transition-colors flex items-center justify-center"
                   aria-label="Subscribe"
                 >
                   <ArrowRight className="w-4 h-4" />
@@ -226,28 +221,48 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                 </p>
               )}
             </form>
-            <div className="pt-2">
+
+            <div className="pt-1 flex items-center justify-between text-xs text-slate-400">
               <button
                 type="button"
                 onClick={() => onOpenModal('exhibitor')}
-                className="w-full py-2 px-4 text-xs font-semibold uppercase tracking-wider border border-white/25 hover:border-teal-400 text-white rounded transition-colors"
+                className="text-white hover:text-amber-400 font-medium transition-colors"
               >
-                Request Floor Plan &amp; Stall Quote
+                Request Stall Quote &rarr;
               </button>
+              <div className="flex items-center gap-3">
+                <a
+                  href={EVENT_DETAILS.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href={EVENT_DETAILS.social.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  YouTube
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Organizer Address & Bottom Legal Bar */}
-        <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+        {/* Bottom Legal Bar */}
+        <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400 text-left">
           <div className="space-y-1">
-            <p>
+            <p className="text-slate-300">
               &copy; {new Date().getFullYear()} PHARMAC SOUTH &middot; Organized by{' '}
-              {EVENT_DETAILS.organizer}. All rights reserved.
+              <span className="text-white font-medium">{EVENT_DETAILS.organizer}</span>. All rights
+              reserved.
             </p>
-            <p className="text-slate-500">Organizer HQ: {EVENT_DETAILS.organizerAddress}</p>
+            <p className="text-slate-500">Headquarters: {EVENT_DETAILS.organizerAddress}</p>
           </div>
-          <div className="flex items-center gap-6 shrink-0">
+          <div className="flex flex-wrap items-center gap-6 shrink-0">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
