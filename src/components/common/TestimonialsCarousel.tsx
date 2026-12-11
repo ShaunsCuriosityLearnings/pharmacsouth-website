@@ -37,9 +37,9 @@ export const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="section-pad bg-pharma-ice text-slate-900 border-b border-slate-200/80"
+      className="section-pad bg-pharma-teal-mist text-slate-900 border-b border-pharma-teal-border/60"
     >
-      <div className="editorial-container space-y-10">
+      <div className="editorial-container space-y-7">
         {/* Section Header + Pagination Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="space-y-3 max-w-xl text-left">
@@ -87,12 +87,12 @@ export const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
           </div>
         </div>
 
-        {/* 3-Card Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3-Card Row (Swipeable on < 768px, 3-col Grid on md+) */}
+        <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-6">
           {visibleTestimonials.map((item) => (
             <article
               key={item.company}
-              className="bg-white rounded-xl border border-slate-200/80 shadow-[0_8px_24px_-12px_rgba(11,31,58,0.08)] p-6 sm:p-7 flex flex-col justify-between text-left"
+              className="w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start bg-white rounded-xl border border-slate-200/80 shadow-[0_8px_24px_-12px_rgba(11,31,58,0.08)] p-5 sm:p-6 md:p-7 flex flex-col justify-between text-left"
             >
               <div>
                 {/* Top Row: 5 Stars + Subtle Quote Mark */}
@@ -107,7 +107,7 @@ export const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
                     ))}
                   </div>
                   <Quote
-                    className="w-7 h-7 text-slate-200 fill-slate-100 shrink-0"
+                    className="w-7 h-7 text-pharma-teal/20 fill-pharma-teal-mist shrink-0"
                     aria-hidden="true"
                   />
                 </div>
@@ -121,16 +121,16 @@ export const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
               {/* Footer: Divider + Initials Avatar + Company */}
               <div className="border-t border-slate-100 pt-4 mt-6 flex items-center gap-3">
                 <div
-                  className="w-10 h-10 rounded-full bg-pharma-ice text-pharma-navy font-semibold text-xs flex items-center justify-center shrink-0 border border-slate-200/70"
+                  className="w-10 h-10 rounded-full bg-pharma-teal-mist text-pharma-teal font-semibold text-xs flex items-center justify-center shrink-0 border border-pharma-teal-border"
                   aria-hidden="true"
                 >
                   {getCompanyInitials(item.company)}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-pharma-navy font-heading leading-snug truncate">
+                  <p className="text-sm sm:text-[15px] font-bold text-pharma-navy font-heading leading-snug truncate">
                     {item.company}
                   </p>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Returning Exhibitor &middot; Pharmac South
                   </p>
                 </div>

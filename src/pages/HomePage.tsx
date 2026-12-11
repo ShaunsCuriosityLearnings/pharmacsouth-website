@@ -4,8 +4,11 @@ import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import { ExhibitorLogoMarquee } from '../components/common/ExhibitorLogoMarquee';
 import { ExhibitorPavilionShowcase } from '../components/common/ExhibitorPavilionShowcase';
+import { VisitorRoleMarquee } from '../components/common/VisitorRoleMarquee';
+import { ParticipationHighlights } from '../components/common/ParticipationHighlights';
 import { TestimonialsCarousel } from '../components/common/TestimonialsCarousel';
 import { TrackRecordAlbums } from '../components/common/TrackRecordAlbums';
+import { CountdownTimer } from '../components/common/CountdownTimer';
 import {
   EVENT_DETAILS,
   KEY_METRICS,
@@ -70,7 +73,7 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
   const featuredBriefings = BLOG_ARTICLES.slice(0, 3);
 
   return (
-    <div className="bg-white text-slate-900">
+    <div className="bg-white text-slate-900 overflow-x-clip">
       <SEO
         title="Pharmac South 2027 | South India's Premier Pharma, Nutraceutical & CDMO Exhibition"
         description="Join 200+ exhibitors and 10,000+ B2B visitors at Pharmac South 2027 (09 – 10 July 2027) at Hall 3A & 3B, Chennai Trade Centre. Organized by Orbit Exhibitions & IDMA (TNPKSB)."
@@ -80,7 +83,7 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
       />
 
       {/* 1. FULL-WIDTH EDITORIAL HERO (Edge-to-Edge Image + Generous Content Spacing) */}
-      <section className="relative w-full bg-pharma-deep text-white overflow-hidden min-h-[520px] sm:min-h-[600px] lg:min-h-[660px] flex flex-col justify-end">
+      <section className="relative w-full bg-pharma-deep text-white overflow-hidden min-h-[430px] sm:min-h-[540px] lg:min-h-[580px] flex flex-col justify-end">
         {HERO_SCENES.map((scene, idx) => (
           <img
             key={scene.src}
@@ -94,15 +97,15 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
 
         {/* Bottom-Left Scrim Keeping Top/Right Photography Clear */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#061224]/92 via-[#061224]/45 to-[#061224]/15"
+          className="absolute inset-0 bg-gradient-to-t from-[#061224]/95 via-[#061224]/55 to-[#061224]/25"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#061224]/80 via-[#061224]/30 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#061224]/88 via-[#061224]/40 to-transparent"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 xl:px-24 pt-28 sm:pt-36 pb-16 sm:pb-20 lg:pb-22 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+        <div className="relative z-10 w-full px-5 sm:px-12 lg:px-20 xl:px-24 pt-20 sm:pt-28 pb-10 sm:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
           <div className="max-w-2xl space-y-5 sm:space-y-6 text-left">
             <p className="text-xs sm:text-sm font-medium text-amber-300 tracking-wide">
               12th Edition &middot; {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
@@ -158,19 +161,22 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
             </div>
           </div>
 
-          {/* Bottom-Right Scene Switcher */}
-          <div className="flex items-center gap-1.5 shrink-0 self-end">
-            {HERO_SCENES.map((scene, idx) => (
-              <button
-                key={scene.src}
-                type="button"
-                onClick={() => setActiveScene(idx)}
-                aria-label={`Show hero scene ${idx + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  idx === activeScene ? 'w-7 bg-white' : 'w-2 bg-white/45 hover:bg-white/80'
-                }`}
-              />
-            ))}
+          {/* Bottom-Right Countdown Timer + Scene Switcher */}
+          <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
+            <CountdownTimer targetIso={EVENT_DETAILS.startDateISO} />
+            <div className="flex items-center gap-1.5">
+              {HERO_SCENES.map((scene, idx) => (
+                <button
+                  key={scene.src}
+                  type="button"
+                  onClick={() => setActiveScene(idx)}
+                  aria-label={`Show hero scene ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all ${
+                    idx === activeScene ? 'w-7 bg-white' : 'w-2 bg-white/45 hover:bg-white/80'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -184,10 +190,11 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
                 <p className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading tabular-nums leading-none">
                   {m.value}
                 </p>
-                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-pharma-cobalt mt-1.5">
-                  {m.label}
-                </p>
-                <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">{m.detail}</p>
+                {m.label && (
+                  <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-pharma-teal mt-1.5">
+                    {m.label}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -196,12 +203,12 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
 
       <ExhibitorLogoMarquee onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
 
-      {/* 3. THE PURPOSE (Asymmetric Editorial Spread on Warm Stone) */}
-      <section className="section-pad bg-pharma-warm border-b border-slate-200">
-        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start text-left">
+      {/* 3. THE PURPOSE (Asymmetric Editorial Spread on Soft Teal Mist) */}
+      <section className="section-pad bg-pharma-teal-mist border-b border-pharma-teal-border/60">
+        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start text-left">
           <div className="lg:col-span-5 space-y-3">
             <span className="editorial-kicker">The Chennai Mandate</span>
-            <figure className="space-y-2 pt-1">
+            <figure className="pt-1">
               <div className="aspect-[4/3] overflow-hidden bg-slate-200 rounded-sm">
                 <img
                   src="/assets/images/pavilion-05.jpg"
@@ -210,25 +217,22 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
                   loading="lazy"
                 />
               </div>
-              <figcaption className="text-xs text-slate-500">
-                Validated plant engineering, WFI systems &amp; cleanroom infrastructure.
-              </figcaption>
             </figure>
           </div>
 
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 space-y-6">
             <h2 className="text-2xl sm:text-[1.85rem] font-serif text-pharma-navy leading-[1.35]">
               Pharmac South connects pharmaceutical, nutraceutical, and contract manufacturing
               leaders across South India with validated plant machinery, cleanroom systems, and
               formulation partners under one roof.
             </h2>
 
-            <div className="border-t border-slate-300/80 pt-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div className="border-t border-slate-300/80 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
               <div className="space-y-2">
                 <h3 className="text-base font-bold text-pharma-navy font-heading">
                   Revised Schedule M &amp; Plant Upgrades
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
                   Evaluate WHO-GMP aligned machinery, HVAC, water systems, and QA/QC
                   instrumentation across Tamil Nadu, Telangana, Karnataka, Andhra Pradesh, and
                   Kerala.
@@ -239,7 +243,7 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
                 <h3 className="text-base font-bold text-pharma-navy font-heading">
                   IDMA (TNPKSB) Knowledge Seminars
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
                   8 focused technical sessions addressing regulatory compliance, CDMO scale-up, and
                   nutraceutical innovation alongside the exhibition floor.
                 </p>
@@ -254,12 +258,6 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
                 <span>About Us &amp; Founder&apos;s Story</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/collaborate"
-                className="text-sm font-medium text-pharma-cobalt hover:underline underline-offset-4"
-              >
-                Explore Sponsorships
-              </Link>
             </div>
           </div>
         </div>
@@ -268,13 +266,19 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
       {/* 4. EXHIBITION SECTORS (Interactive 10-Pavilion Specification) */}
       <ExhibitorPavilionShowcase onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
 
+      {/* 4B. WHY PHARMAC SOUTH (6 Photo-Backed Outcome Cards) */}
+      <ParticipationHighlights onOpenModal={onOpenModal} />
+
+      {/* 4C. VISITOR PROFILES (30 Decision-Maker Profiles) */}
+      <VisitorRoleMarquee onOpenVisitorModal={() => onOpenModal('visitor')} />
+
       {/* 5. CREDIBILITY: EXHIBITOR VOICES & 2014–2026 LEGACY */}
       <TestimonialsCarousel onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
-      <TrackRecordAlbums />
+      <TrackRecordAlbums compact />
 
       {/* 6. INDUSTRY BRIEFINGS & QUIET CLOSING INVITATION */}
       <section className="section-pad bg-pharma-ice border-b border-slate-200">
-        <div className="editorial-container space-y-8 text-left">
+        <div className="editorial-container space-y-6 text-left">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <span className="editorial-kicker">Industry Insights</span>
@@ -284,30 +288,30 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
             </div>
             <Link
               to="/blogs"
-              className="text-xs sm:text-sm font-semibold text-pharma-cobalt hover:text-pharma-navy inline-flex items-center gap-1 transition-colors"
+              className="text-xs sm:text-sm font-semibold text-pharma-teal hover:text-pharma-navy inline-flex items-center gap-1 transition-colors"
             >
               <span>All Articles ({BLOG_ARTICLES.length})</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-slate-300/80 pt-8">
+          <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-8 md:border-t md:border-slate-300/80 md:pt-6">
             {featuredBriefings.map((post) => (
               <Link
                 key={post.slug}
                 to={`/blogs/${post.slug}`}
-                className="group flex flex-col justify-between space-y-4"
+                className="group w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start bg-white md:bg-transparent border border-slate-200 md:border-0 rounded-xl md:rounded-none p-5 md:p-0 flex flex-col justify-between space-y-3"
               >
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold text-pharma-cobalt">{post.category}</p>
+                  <p className="text-xs font-semibold text-pharma-teal">{post.category}</p>
                   <h3 className="text-base sm:text-lg font-bold text-pharma-navy group-hover:text-pharma-crimson font-heading leading-snug transition-colors">
                     {post.title}
                   </h3>
-                  <p className="text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-slate-700 line-clamp-3 leading-relaxed">
                     {post.summary}
                   </p>
                 </div>
-                <div className="text-xs text-slate-500 flex items-center justify-between pt-2">
+                <div className="text-xs sm:text-[13px] text-slate-600 flex items-center justify-between pt-2">
                   <span>{post.date}</span>
                   <span className="font-semibold text-pharma-navy group-hover:text-pharma-crimson transition-colors">
                     Read &rarr;
@@ -319,8 +323,8 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
         </div>
       </section>
 
-      {/* Quiet Dual-Path Closing Band */}
-      <section className="bg-pharma-navy text-white py-14 sm:py-18">
+      {/* Quiet Dual-Path Closing Band (Teal Secondary Feature Band) */}
+      <section className="bg-pharma-teal text-white py-10 sm:py-14">
         <div className="editorial-container flex flex-col lg:flex-row lg:items-center justify-between gap-8 text-left">
           <div className="space-y-2 max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
@@ -329,7 +333,7 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
             <h2 className="text-2xl sm:text-3xl font-bold font-heading leading-tight">
               Plan Your Participation at Pharmac South 2027
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-teal-50/90 leading-relaxed">
               Reserve exhibition space in Hall 3A &amp; 3B or pre-register for complimentary B2B
               trade admission.
             </p>
@@ -347,7 +351,7 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal('visitor')}
-              className="h-11 px-6 bg-white text-pharma-navy hover:bg-slate-100 text-xs sm:text-sm font-semibold rounded-sm transition-colors"
+              className="h-11 px-6 bg-white text-pharma-teal hover:bg-teal-50 text-xs sm:text-sm font-semibold rounded-sm transition-colors"
             >
               Claim Free Visitor Pass
             </button>

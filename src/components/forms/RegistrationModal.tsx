@@ -36,7 +36,9 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
   initialTab = 'exhibitor',
   prefill,
 }) => {
-  const [activeTab, setActiveTab] = useState<ModalTab>(initialTab);
+  const [activeTab, setActiveTab] = useState<ModalTab>(
+    initialTab === 'contact' ? 'exhibitor' : initialTab
+  );
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -59,7 +61,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    setActiveTab(initialTab);
+    setActiveTab(initialTab === 'contact' ? 'exhibitor' : initialTab);
   }, [initialTab]);
 
   useEffect(() => {
@@ -92,11 +94,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
     { id: 'exhibitor', label: 'Exhibitor Stall' },
     { id: 'visitor', label: 'Visitor Pass' },
     { id: 'sponsorship', label: 'Sponsorship' },
-    { id: 'contact', label: 'Secretariat' },
   ];
-
-  const ratePerSqm = stallType === 'Shell Space' ? STALL_RATES.shellPerSqm : STALL_RATES.barePerSqm;
-  const estBase = (Number(stallSize) || 9) * ratePerSqm;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -156,10 +154,10 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-white shadow-2xl border border-slate-300 rounded-sm w-full max-w-2xl overflow-hidden my-6 text-left"
+        className="bg-white shadow-2xl border border-slate-200/80 rounded-2xl w-full max-w-2xl overflow-hidden my-6 text-left"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-pharma-navy text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div className="bg-pharma-navy text-white px-6 sm:px-7 py-5 flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-amber-300">
               {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
@@ -169,9 +167,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 ? 'Book Exhibition Stall Space'
                 : activeTab === 'visitor'
                 ? 'Complimentary Trade Visitor Registration'
-                : activeTab === 'sponsorship'
-                ? 'Sponsorship & Brand Partnership'
-                : 'Contact Pharmac South Secretariat'}
+                : 'Sponsorship & Brand Partnership'}
             </h2>
           </div>
           <button
@@ -185,7 +181,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
         </div>
 
         {!submitted && (
-          <div className="bg-pharma-ice border-b border-slate-200 px-6 flex overflow-x-auto gap-2">
+          <div className="bg-pharma-teal-mist/70 border-b border-slate-200 px-6 sm:px-7 flex overflow-x-auto gap-3">
             {tabs.map((tab) => {
               const isSelected = activeTab === tab.id;
               return (
@@ -206,10 +202,10 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
         )}
 
-        <div className="p-6 max-h-[72vh] overflow-y-auto">
+        <div className="p-6 sm:p-7 max-h-[72vh] overflow-y-auto">
           {!submitted && getStoredAttribution().invitingExhibitor && (
-            <div className="mb-5 px-4 py-3 bg-pharma-ice border-l-2 border-pharma-cobalt text-xs text-pharma-navy flex items-center gap-2.5">
-              <Award className="w-4 h-4 text-pharma-cobalt shrink-0" />
+            <div className="mb-5 px-4 py-3 bg-pharma-teal-mist border-l-2 border-pharma-teal text-xs text-pharma-navy flex items-center gap-2.5 rounded-r-lg">
+              <Award className="w-4 h-4 text-pharma-teal shrink-0" />
               <span>
                 VIP Trade Invitation courtesy of{' '}
                 <strong>{getStoredAttribution().invitingExhibitor}</strong>
@@ -321,12 +317,9 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
               )}
 
               {activeTab === 'exhibitor' && (
-                <div className="p-4 bg-pharma-ice border border-slate-200 rounded-sm space-y-3">
+                <div className="p-4 bg-pharma-ice/80 border border-slate-200/80 rounded-xl space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-pharma-navy">Booth Specification</span>
-                    <span className="text-pharma-cobalt font-semibold tabular-nums">
-                      Est. Base: ₹{estBase.toLocaleString('en-IN')} + 18% GST
-                    </span>
                   </div>
                   <div className="grid grid-cols-5 gap-1.5">
                     {STALL_RATES.sizes.map((size) => (
@@ -334,10 +327,10 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                         key={size}
                         type="button"
                         onClick={() => setStallSize(String(size))}
-                        className={`py-2 text-xs font-semibold border rounded-sm transition-colors tabular-nums ${
+                        className={`py-2 text-xs font-semibold border rounded-lg transition-colors tabular-nums ${
                           stallSize === String(size)
                             ? 'bg-pharma-navy text-white border-pharma-navy'
-                            : 'bg-white text-slate-700 border-slate-300 hover:border-pharma-navy'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-pharma-navy'
                         }`}
                       >
                         {size} sqm
@@ -350,18 +343,13 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                         key={type}
                         type="button"
                         onClick={() => setStallType(type)}
-                        className={`py-2 px-3 text-xs font-semibold border rounded-sm transition-colors tabular-nums ${
+                        className={`py-2 px-3 text-xs font-semibold border rounded-lg transition-colors tabular-nums ${
                           stallType === type
-                            ? 'bg-pharma-cobalt text-white border-pharma-cobalt'
-                            : 'bg-white text-slate-700 border-slate-300 hover:border-slate-400'
+                            ? 'bg-pharma-teal text-white border-pharma-teal'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
                         }`}
                       >
-                        {type} (₹
-                        {(type === 'Shell Space'
-                          ? STALL_RATES.shellPerSqm
-                          : STALL_RATES.barePerSqm
-                        ).toLocaleString('en-IN')}
-                        /sqm)
+                        {type}
                       </button>
                     ))}
                   </div>
@@ -401,7 +389,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="First name"
-                    className="w-full h-10 px-3 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
                 <div>
@@ -414,7 +402,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Last name"
-                    className="w-full h-10 px-3 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
               </div>
@@ -430,7 +418,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     placeholder="+91 98XXXXXXXX"
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
-                    className="w-full h-10 px-3 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
                 <div>
@@ -443,7 +431,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     placeholder="name@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full h-10 px-3 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
               </div>
@@ -460,7 +448,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Organization name"
-                    className="w-full h-10 px-3 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
                 <div>
@@ -472,7 +460,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={designation}
                     onChange={(e) => setDesignation(e.target.value)}
                     placeholder="e.g. Plant Head / QA Director"
-                    className="w-full h-10 px-3 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
               </div>
@@ -485,7 +473,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="e.g. Chennai / Hyderabad"
-                    className="w-full h-10 px-3 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
                 <div>
@@ -495,7 +483,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <select
                     value={heardFrom}
                     onChange={(e) => setHeardFrom(e.target.value)}
-                    className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   >
                     <option value="">Select source</option>
                     {HEARD_ABOUT_OPTIONS.map((opt) => (
@@ -516,39 +504,36 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Optional details on machinery, CDMO services, or delegate passes..."
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                  className="w-full px-3.5 py-2.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                 />
               </div>
 
-              <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200">
+              <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-pharma-cobalt shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-pharma-teal shrink-0" />
                   <span>Direct B2B enquiry to {EVENT_DETAILS.organizer}</span>
                 </p>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="h-10 px-6 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white text-xs sm:text-sm font-semibold rounded-sm inline-flex items-center justify-center gap-2 disabled:opacity-60 transition-colors"
+                  className="pl-2 pr-5 py-2 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white text-xs sm:text-sm font-semibold rounded-full inline-flex items-center justify-center gap-3 shadow-sm disabled:opacity-60 transition-colors"
                 >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Submitting...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>
-                        {activeTab === 'exhibitor'
-                          ? 'Submit Stall Request'
-                          : activeTab === 'visitor'
-                          ? 'Confirm Visitor Pass'
-                          : activeTab === 'sponsorship'
-                          ? 'Request Sponsorship Deck'
-                          : 'Send to Secretariat'}
-                      </span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </>
-                  )}
+                  <span className="w-7 h-7 rounded-full bg-white text-pharma-crimson flex items-center justify-center shrink-0">
+                    {submitting ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    )}
+                  </span>
+                  <span>
+                    {submitting
+                      ? 'Submitting...'
+                      : activeTab === 'exhibitor'
+                      ? 'Submit Stall Request'
+                      : activeTab === 'visitor'
+                      ? 'Confirm Visitor Pass'
+                      : 'Request Sponsorship Deck'}
+                  </span>
                 </button>
               </div>
             </form>

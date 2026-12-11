@@ -8,7 +8,9 @@ import {
   Share2,
   ExternalLink,
   ShieldCheck,
-  ArrowUpRight,
+  ArrowRight,
+  Mail,
+  Phone,
 } from 'lucide-react';
 import { submitLead, HEARD_ABOUT_OPTIONS } from '../../services/leadService';
 import { validateRegistrationFields } from '../../utils/validation';
@@ -22,6 +24,7 @@ interface InlineRegistrationFormProps {
   defaultStallSize?: string;
   allowSwitch?: boolean;
   compact?: boolean;
+  splitLayout?: boolean;
 }
 
 const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
@@ -31,6 +34,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
   submitLabel,
   defaultStallSize = '9',
   allowSwitch = true,
+  splitLayout = false,
 }) => {
   const [category, setCategory] = useState<'visitor' | 'exhibitor' | 'sponsorship' | 'contact'>(
     formType
@@ -135,17 +139,22 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
       ? 'Request Gold, Silver, and On-Site Branding deliverables.'
       : 'Send your enquiry directly to the Orbit Exhibitions & IDMA coordination desk.');
 
-  return (
-    <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 text-slate-900 text-left">
-      <div className="border-b border-slate-200 pb-4 mb-6 space-y-1">
-        <p className="editorial-kicker">
-          {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
-        </p>
-        <h3 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading pt-0.5">
-          {resolvedTitle}
-        </h3>
-        <p className="text-sm text-slate-600">{resolvedSubtitle}</p>
-      </div>
+  const inputClass =
+    'w-full h-11 px-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors';
+
+  const cardBody = (
+    <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(11,31,58,0.12)] text-slate-900 text-left">
+      {!splitLayout && (
+        <div className="border-b border-slate-200 pb-4 mb-6 space-y-1">
+          <p className="editorial-kicker">
+            {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
+          </p>
+          <h3 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading pt-0.5">
+            {resolvedTitle}
+          </h3>
+          <p className="text-sm text-slate-600">{resolvedSubtitle}</p>
+        </div>
+      )}
 
       {allowSwitch && !submitted && category !== 'contact' && (
         <div className="flex border-b border-slate-200 mb-6 gap-4">
@@ -272,7 +281,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
           )}
 
           {isExhibitor && (
-            <div className="p-4 bg-pharma-ice border border-slate-200 rounded-sm space-y-3">
+            <div className="p-4 bg-pharma-ice/80 border border-slate-200/80 rounded-xl space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-pharma-navy mb-1.5">
                   Required Stall Area (sqm) *
@@ -283,10 +292,10 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                       key={sz}
                       type="button"
                       onClick={() => setStallSize(String(sz))}
-                      className={`py-1.5 text-xs font-semibold border rounded-sm transition-colors tabular-nums ${
+                      className={`py-2 text-xs font-semibold border rounded-lg transition-colors tabular-nums ${
                         stallSize === String(sz)
                           ? 'bg-pharma-navy text-white border-pharma-navy'
-                          : 'bg-white text-slate-700 border-slate-300 hover:border-pharma-navy'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-pharma-navy'
                       }`}
                     >
                       {sz} sqm
@@ -304,10 +313,10 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                       key={t}
                       type="button"
                       onClick={() => setStallType(t)}
-                      className={`py-1.5 px-2 text-xs font-semibold border rounded-sm transition-colors ${
+                      className={`py-2 px-2 text-xs font-semibold border rounded-lg transition-colors ${
                         stallType === t
-                          ? 'bg-pharma-cobalt text-white border-pharma-cobalt'
-                          : 'bg-white text-slate-700 border-slate-300'
+                          ? 'bg-pharma-teal text-white border-pharma-teal'
+                          : 'bg-white text-slate-700 border-slate-200'
                       }`}
                     >
                       {t}
@@ -319,14 +328,14 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
           )}
 
           {isSponsorship && (
-            <div className="p-4 bg-pharma-ice border border-slate-200 rounded-sm">
+            <div className="p-4 bg-pharma-ice/80 border border-slate-200/80 rounded-xl">
               <label className="block text-xs font-semibold text-pharma-navy mb-1.5">
                 Sponsorship Package *
               </label>
               <select
                 value={sponsorshipPackage}
                 onChange={(e) => setSponsorshipPackage(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className="w-full h-11 px-3.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-pharma-cobalt"
               >
                 {SPONSORSHIP_TIERS.map((tier) => (
                   <option key={tier.id} value={tier.name}>
@@ -351,7 +360,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="First name"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               />
             </div>
             <div>
@@ -364,7 +373,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Last name"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               />
             </div>
           </div>
@@ -381,7 +390,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Company name"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               />
             </div>
             <div>
@@ -391,7 +400,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={designation}
                 onChange={(e) => setDesignation(e.target.value)}
                 placeholder="e.g. Managing Director / QA Head"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               />
             </div>
           </div>
@@ -407,7 +416,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               />
             </div>
             <div>
@@ -420,7 +429,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="+91 98765 43210"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               />
             </div>
           </div>
@@ -433,7 +442,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g. Chennai / Hyderabad"
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               />
             </div>
             <div>
@@ -443,7 +452,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
               <select
                 value={heardFrom}
                 onChange={(e) => setHeardFrom(e.target.value)}
-                className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className={inputClass}
               >
                 <option value="">Select source</option>
                 {HEARD_ABOUT_OPTIONS.map((opt) => (
@@ -463,12 +472,12 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="How can our secretariat assist you?"
-                className="w-full p-3 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-pharma-navy"
+                className="w-full p-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-pharma-cobalt transition-colors"
               />
             </div>
           )}
 
-          <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200">
+          <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-xs text-slate-500 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-pharma-cobalt shrink-0" />
               <span>{EVENT_DETAILS.organizer}</span>
@@ -476,9 +485,15 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="h-10 px-6 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white font-semibold text-xs sm:text-sm rounded-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-70"
+              className="pl-2 pr-5 py-2 rounded-full bg-pharma-crimson hover:bg-pharma-crimson-dark text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-3 shadow-sm transition-colors disabled:opacity-70"
             >
-              {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+              <span className="w-7 h-7 rounded-full bg-white text-pharma-crimson flex items-center justify-center shrink-0">
+                {submitting ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <ArrowRight className="w-3.5 h-3.5" />
+                )}
+              </span>
               <span>
                 {submitting
                   ? 'Submitting...'
@@ -491,11 +506,66 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                       ? 'Request Sponsorship Deck'
                       : 'Send Enquiry')}
               </span>
-              {!submitting && <ArrowUpRight className="w-4 h-4" />}
             </button>
           </div>
         </form>
       )}
+    </div>
+  );
+
+  if (!splitLayout) {
+    return cardBody;
+  }
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center text-left">
+      <div className="lg:col-span-5 space-y-6">
+        <div className="space-y-3">
+          <span className="editorial-kicker">
+            {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-pharma-navy font-heading leading-[1.12]">
+            {resolvedTitle}
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md">
+            {resolvedSubtitle}
+          </p>
+        </div>
+
+        <div className="space-y-4 pt-2">
+          <a
+            href={`mailto:${EVENT_DETAILS.email}`}
+            className="flex items-center gap-3.5 group"
+          >
+            <span className="w-10 h-10 rounded-xl bg-pharma-cobalt text-white flex items-center justify-center shrink-0 shadow-sm">
+              <Mail className="w-4 h-4" />
+            </span>
+            <div>
+              <p className="text-xs text-slate-500">E-mail</p>
+              <p className="text-sm font-semibold text-pharma-navy group-hover:text-pharma-cobalt transition-colors">
+                {EVENT_DETAILS.email}
+              </p>
+            </div>
+          </a>
+
+          <a
+            href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
+            className="flex items-center gap-3.5 group"
+          >
+            <span className="w-10 h-10 rounded-xl bg-pharma-navy text-white flex items-center justify-center shrink-0 shadow-sm">
+              <Phone className="w-4 h-4" />
+            </span>
+            <div>
+              <p className="text-xs text-slate-500">Phone number</p>
+              <p className="text-sm font-semibold text-pharma-navy group-hover:text-pharma-cobalt transition-colors tabular-nums">
+                {EVENT_DETAILS.phone}
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div className="lg:col-span-7">{cardBody}</div>
     </div>
   );
 };

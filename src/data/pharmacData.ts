@@ -30,15 +30,36 @@ export interface AddonSponsorship {
   bestFor: string;
 }
 
+export interface BlogSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface BlogFaqItem {
+  q: string;
+  a: string;
+}
+
 export interface BlogArticle {
   id: string;
   slug: string;
   title: string;
+  subtitle?: string;
+  seoTitle?: string;
+  metaDescription?: string;
   date: string;
   author: string;
+  readTime?: string;
   category: 'Industry Insights' | 'Schedule M & Compliance' | 'Media Coverage';
   tags: string[];
   summary: string;
+  image?: string;
+  imageCaption?: string;
+  pullQuote?: string;
+  keyTakeaways?: string[];
+  sections?: BlogSection[];
+  faq?: BlogFaqItem[];
+  ctaType?: 'exhibitor' | 'visitor';
   content: string[];
   pdfAttachment?: string;
 }
@@ -88,9 +109,9 @@ export const DATA_DISCREPANCY_NOTES = [
 
 export const KEY_METRICS = [
   { value: '200+', label: 'Exhibitors', detail: 'Pharma, Nutra, Machinery & CDMO' },
-  { value: '5,000 sqm', label: 'Air-Conditioned Hall', detail: 'Hall 3A & 3B, Chennai Trade Centre' },
+  { value: '5,000 sqm', label: '', detail: 'Hall 3A & 3B, Chennai Trade Centre' },
   { value: '10,000+', label: 'B2B Visitors', detail: 'Decision-Makers, R&D & Procurement' },
-  { value: '8 Seminars', label: 'IDMA (TNPKSB) Conference', detail: 'Conference of Knowledge & Innovation' },
+  { value: 'IDMA Conference', label: 'TNPKSB', detail: 'Conference of Knowledge & Innovation' },
 ];
 
 export const STALL_RATES = {
@@ -439,6 +460,20 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
+export const VISITOR_PAGE_FAQS: FaqItem[] = [
+  {
+    q: 'How do I register for a complimentary B2B visitor pass?',
+    a: 'Pre-register online using the Visitor Pass form on this page or via the Visitor Pass modal. Once submitted, Orbit Exhibitions confirms your registration for trade entry on 09 – 10 July 2027.',
+    category: 'Visitors',
+  },
+  {
+    q: 'Who can attend Pharmac South 2027?',
+    a: 'Pharmac South is strictly a B2B trade exhibition for pharmaceutical, nutraceutical, CDMO, cleanroom, analytical lab, and allied healthcare professionals aged 18 and above.',
+    category: 'Visitors',
+  },
+  ...FAQS.filter((item) => item.category !== 'Exhibitors'),
+];
+
 export const VERIFIED_EXHIBITORS_FOR_INVITES: ExhibitorRecord[] = [
   { id: 'ps-01', name: 'Akums Drugs & Pharmaceuticals Ltd', slug: 'akums', sector: 'Contract Manufacturing (CDMO)' },
   { id: 'ps-02', name: 'Rehoboth Enviro Systems Pvt Ltd', slug: 'rehoboth', sector: 'Cleanroom & Environmental Systems' },
@@ -455,11 +490,54 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'blog-1',
     slug: 'national-scale-vs-regional-focus-choosing-your-best-pharma-roi',
     title: 'National Scale vs. Regional Focus: Choosing Your Best Pharma ROI',
+    subtitle:
+      'Pairing national exhibitions with focused Southern Indian hubs like Pharmac South in Chennai for higher decision-maker density and stronger conversion.',
+    seoTitle: 'National Scale vs. Regional Focus: Choosing Your Best Pharma ROI | PHARMAC SOUTH',
+    metaDescription:
+      'How a Hub-and-Spoke exhibition strategy pairs national mega-shows with focused South Indian hubs like Pharmac South in Chennai for higher B2B pharma conversion.',
     date: 'March 27, 2026',
     author: 'Orbit Exhibitions',
+    readTime: '4 min read',
     category: 'Industry Insights',
     tags: ['Contract Manufacturing', 'Nutraceutical', 'Pharma ROI', 'Networking'],
-    summary: 'How a Hub-and-Spoke exhibition strategy pairs national mega-shows with focused South Indian hubs like Pharmac South for higher conversion rates and lower cost per lead.',
+    image: '/assets/images/10-1.webp',
+    imageCaption: 'IDMA (TNPKSB) conference & exhibition floor at Chennai Trade Centre.',
+    pullQuote:
+      'Focused regional hubs like Pharmac South in Chennai deliver high decision-maker density — attracting CEOs, MDs, and Plant Heads across five Southern states.',
+    ctaType: 'exhibitor',
+    summary:
+      'How a Hub-and-Spoke exhibition strategy pairs national mega-shows with focused South Indian hubs like Pharmac South for higher conversion rates and lower cost per lead.',
+    keyTakeaways: [
+      'Revised Schedule M compliance is actively driving capital equipment and cleanroom procurement across Indian pharma.',
+      'South India (Chennai, Hyderabad, Bengaluru) anchors CDMO specialization and standardized botanical nutraceuticals.',
+      'A Hub-and-Spoke strategy pairs national mega-shows for export visibility with Pharmac South for regional B2B conversion.',
+    ],
+    sections: [
+      {
+        heading: 'Why Regional Decision-Maker Density Matters',
+        paragraphs: [
+          'With revised Schedule M compliance driving active procurement across Indian pharma manufacturing, every exhibition on your calendar must deliver measurable return on investment.',
+          'National mega-shows like CPhI & P-MEC India provide broad international export visibility, whereas focused regional hubs like [Pharmac South](/for-exhibitors) in Chennai deliver high decision-maker density — attracting CEOs, MDs, and Plant Heads from Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, and Kerala.',
+        ],
+      },
+      {
+        heading: 'The Hub-and-Spoke Strategy for CDMO & Nutraceuticals',
+        paragraphs: [
+          'South India (Chennai, Hyderabad, and Bengaluru) is an innovation engine for CDMO specialization and standardized botanical/herbal nutraceuticals.',
+          'A balanced Hub-and-Spoke portfolio uses [Pharmac South 2027](/for-visitors) (09 – 10 July 2027, Hall 3A & 3B, Chennai Trade Centre) to lock in high-conversion regional MSME and CDMO contracts.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Which states do Pharmac South visitors primarily attend from?',
+        a: 'Pharmac South attracts decision-makers, plant heads, and procurement teams across Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, and Kerala.',
+      },
+      {
+        q: 'How can companies reserve stall space for Pharmac South 2027?',
+        a: 'You can request the Hall 3A & 3B floor plan and Shell or Bare space options directly on the For Exhibitors page.',
+      },
+    ],
     content: [
       'With revised Schedule M compliance driving active procurement across Indian pharma manufacturing, every exhibition on your calendar must deliver measurable return on investment.',
       'National mega-shows like CPhI & P-MEC India provide broad international export visibility, whereas focused regional hubs like Pharmac South in Chennai deliver high decision-maker density — attracting CEOs, MDs, and Plant Heads from Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, and Kerala.',
@@ -470,11 +548,50 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'blog-2',
     slug: 'compliance-specialization-and-wellness-south-indian-pharma-drivers',
     title: 'Compliance, Specialization, and Wellness: 3 Urgent Investment Drivers in South Indian Pharma',
+    subtitle:
+      'Revised Schedule M alignment, high-value CDMO capabilities, and science-backed nutraceuticals are reshaping plant capex across Southern India.',
+    seoTitle: '3 Urgent Investment Drivers in South Indian Pharma | Schedule M, CDMO & Nutraceuticals',
+    metaDescription:
+      'Explore the three primary capital expenditure drivers in South India: revised Schedule M compliance, CDMO specialization (Biologics, ADCs, Peptides), and compliant nutraceuticals.',
     date: 'March 18, 2026',
     author: 'Orbit Exhibitions',
+    readTime: '4 min read',
     category: 'Schedule M & Compliance',
     tags: ['Schedule M', 'CDMO', 'Nutraceuticals', 'HVAC', 'QA/QC'],
-    summary: 'Examining the three primary capital expenditure drivers in South India: revised Schedule M compliance, high-value CDMO specialization (Biologics, ADCs, Peptides), and science-backed Nutraceuticals.',
+    image: '/assets/images/pavilion-05.jpg',
+    imageCaption: 'Cleanroom engineering, WFI loops, and validated plant systems at Pharmac South.',
+    pullQuote:
+      "CDSCO's mandate aligning MSMEs with India's WHO-GMP standards has triggered large-scale upgrades in validated machinery, modern HVAC, and advanced QA/QC laboratories.",
+    ctaType: 'visitor',
+    summary:
+      'Examining the three primary capital expenditure drivers in South India: revised Schedule M compliance, high-value CDMO specialization (Biologics, ADCs, Peptides), and science-backed Nutraceuticals.',
+    keyTakeaways: [
+      'Revised Schedule M is accelerating plant upgrades in cleanroom HVAC, water systems, QA/QC labs, and digital documentation.',
+      'CDMO demand is shifting toward sterile fill-finish lines, high-potency API handling, Biologics, ADCs, and Peptides.',
+      'Nutraceutical manufacturers are investing in standardized botanical extracts and FSSAI-compliant testing.',
+    ],
+    sections: [
+      {
+        heading: '1. Revised Schedule M Compliance',
+        paragraphs: [
+          "CDSCO's mandate aligning MSMEs with India's WHO-GMP standards has triggered large-scale upgrades in validated machinery, modern HVAC systems, advanced QA/QC laboratories, and digital documentation.",
+          'Plant heads and QA/QC teams can evaluate cleanroom and machinery OEMs side-by-side at [Pharmac South 2027](/for-visitors) in Chennai.',
+        ],
+      },
+      {
+        heading: '2. High-Value CDMO Specialization & 3. Nutraceutical Science',
+        paragraphs: [
+          'Global innovators are seeking partners for Biologics, Antibody-Drug Conjugates (ADCs), and Peptides, requiring sterile fill-finish lines, high-potency API handling, and AI-driven process control.',
+          'Meanwhile, rising wellness demand requires certified, standardized botanical extracts, novel delivery systems (gummies, micro-encapsulation), and lab testing for FSSAI compliance. Solution providers can [book exhibition space](/for-exhibitors) to reach these active buyers.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What compliance-related technologies are showcased at Pharmac South?',
+        a: 'Exhibitors showcase WHO-GMP aligned processing machinery, cleanroom HVAC, WFI water systems, analytical QA/QC lab instruments, and sterile fill-finish equipment.',
+      },
+    ],
     content: [
       "Driver 1 — Revised Schedule M Compliance: CDSCO's mandate aligning MSMEs with India's WHO-GMP standards has triggered large-scale upgrades in validated machinery, modern HVAC systems, advanced QA/QC laboratories, and digital documentation.",
       'Driver 2 — High-Value CDMO Specialization: Global innovators are seeking partners for Biologics, Antibody-Drug Conjugates (ADCs), and Peptides, requiring sterile fill-finish lines, high-potency API handling, and AI-driven process control.',
@@ -485,11 +602,44 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'blog-3',
     slug: 'msme-exhibitors-at-pharmac-south-expo-reimbursement',
     title: 'MSME Exhibitors at Pharmac South Expo: Up to 80%–100% Reimbursement Under PMS Scheme',
+    subtitle:
+      'How eligible domestic MSMEs leverage the Ministry of MSME Procurement and Marketing Support (PMS) Scheme for stall rental reimbursement.',
+    seoTitle: 'MSME PMS Scheme Stall Reimbursement at Pharmac South | 80%–100% Support',
+    metaDescription:
+      'Learn how eligible domestic MSMEs have qualified for up to 80%–100% stall rental reimbursement under the Ministry of MSME PMS Scheme at Pharmac South.',
     date: 'June 18, 2025',
     author: 'Orbit Exhibitions',
+    readTime: '3 min read',
     category: 'Industry Insights',
     tags: ['MSME', 'PMS Scheme', 'Reimbursement', 'Tamil Nadu'],
-    summary: "How domestic MSME exhibitors have leveraged the Ministry of MSME's Procurement and Marketing Support (PMS) Scheme for stall rental reimbursement.",
+    image: '/assets/images/7-1.webp',
+    imageCaption: 'MSME exhibitors and pharma decision-makers at Chennai Trade Centre.',
+    pullQuote:
+      'Eligible general category MSMEs have qualified for up to 80% reimbursement on stall rental charges, and up to 100% for eligible women, SC/ST (NER), and PwD entrepreneurs.',
+    ctaType: 'exhibitor',
+    summary:
+      "How domestic MSME exhibitors have leveraged the Ministry of MSME's Procurement and Marketing Support (PMS) Scheme for stall rental reimbursement.",
+    keyTakeaways: [
+      'General category MSMEs have qualified for up to 80% stall rental and applicable GST reimbursement under PMS norms.',
+      'Women, SC/ST (NER), PwD, and aspirational district entrepreneurs have qualified for up to 100% reimbursement.',
+      'Exact caps and approvals remain governed by current Ministry of MSME PMS guidelines.',
+    ],
+    sections: [
+      {
+        heading: 'Stall Rental Support Under the PMS Scheme',
+        paragraphs: [
+          "Under the Ministry of MSME's Procurement and Marketing Support (PMS) Scheme, eligible general category MSME participants at domestic exhibitions have qualified for up to 80% reimbursement on stall rental charges and applicable GST.",
+          'MSMEs owned by women, Scheduled Castes (SC) and Scheduled Tribes (ST) entrepreneurs from the North Eastern Region, persons with disabilities (PwD), and enterprises from aspirational districts have qualified for up to 100% reimbursement of stall rental charges.',
+        ],
+      },
+      {
+        heading: 'Verification & Stall Booking',
+        paragraphs: [
+          'Exact reimbursement percentages, caps, and claim approvals are governed by current Ministry of MSME PMS guidelines and official verification.',
+          'To check stall availability and Shell or Bare space configurations for 2027, visit the [For Exhibitors](/for-exhibitors) page.',
+        ],
+      },
+    ],
     content: [
       "Under the Ministry of MSME's Procurement and Marketing Support (PMS) Scheme, eligible general category MSME participants at domestic exhibitions have qualified for up to 80% reimbursement on stall rental charges and applicable GST.",
       'MSMEs owned by women, Scheduled Castes (SC) and Scheduled Tribes (ST) entrepreneurs from the North Eastern Region, persons with disabilities (PwD), and enterprises from aspirational districts have qualified for up to 100% reimbursement of stall rental charges.',
@@ -500,11 +650,30 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'blog-4',
     slug: 'top-10-must-attend-pharma-exhibitions',
     title: 'Top 10 Must-Attend Pharma Exhibitions for Sourcing & CDMO Partnerships',
+    subtitle:
+      'Balancing global mega-platforms with South India’s dedicated Pharmaceutical, Nutraceutical, and Contract Manufacturing hub in Chennai.',
+    seoTitle: 'Top Pharma Exhibitions for Sourcing & CDMO Partnerships | PHARMAC SOUTH',
+    metaDescription:
+      'A strategic pharma exhibition calendar overview spanning global platforms and South India’s dedicated pharma, nutraceutical, and CDMO hub, Pharmac South.',
     date: 'March 20, 2026',
     author: 'Orbit Exhibitions',
+    readTime: '3 min read',
     category: 'Industry Insights',
     tags: ['Pharma Exhibitions', 'CPhI', 'P-MEC', 'Pharmac South'],
-    summary: 'A strategic calendar overview spanning global platforms (CPhI Worldwide, ACHEMA, Pharmapack Europe, BIO) and South India’s dedicated pharma hub, Pharmac South.',
+    image: '/assets/images/1-1.webp',
+    imageCaption: 'Entrance arch at Chennai Trade Centre for Pharmac South.',
+    ctaType: 'visitor',
+    summary:
+      'A strategic calendar overview spanning global platforms (CPhI Worldwide, ACHEMA, Pharmapack Europe, BIO) and South India’s dedicated pharma hub, Pharmac South.',
+    sections: [
+      {
+        heading: 'Global Platforms vs. Southern India’s Dedicated Corridor',
+        paragraphs: [
+          'Mapping your annual exhibition calendar balances global reach with focused regional sourcing. Global heavyweights include CPhI Worldwide, P-MEC India, ACHEMA, Pharmapack Europe, BIO International Convention, and CPhI Southeast Asia.',
+          'For the Southern Indian pharma corridor (Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, Kerala), [Pharmac South](/for-visitors) in Chennai stands out as the dedicated Pharmaceutical, Nutraceutical, and Contract Manufacturing Exhibition supported by IDMA knowledge seminars.',
+        ],
+      },
+    ],
     content: [
       'Mapping your annual exhibition calendar balances global reach with focused regional sourcing. Global heavyweights include CPhI Worldwide, P-MEC India, ACHEMA, Pharmapack Europe, BIO International Convention, and CPhI Southeast Asia.',
       'For the Southern Indian pharma corridor (Tamil Nadu, Karnataka, Telangana, Andhra Pradesh, Kerala), Pharmac South in Chennai stands out as the dedicated Pharmaceutical, Nutraceutical, and Contract Manufacturing Exhibition supported by IDMA knowledge seminars.',
@@ -514,11 +683,30 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'blog-5',
     slug: 'media-coverage-highlights-pharmac-south-2025',
     title: 'Media Coverage Highlights from Pharmac South 2025',
+    subtitle:
+      'Print placement in The Hindu and 10 featured PharmaBiz reports covering CDSCO iCOeR, automation, and MSME growth.',
+    seoTitle: 'Media Coverage Highlights from Pharmac South 2025 | The Hindu & PharmaBiz',
+    metaDescription:
+      'Recap of Pharmac South 2025 print placement in The Hindu and 10 featured PharmaBiz reports covering CDSCO iCOeR, IPA/IDMA participation, 150+ exhibitors, and 8,000+ visitors.',
     date: 'June 5, 2025',
     author: 'Orbit Exhibitions',
+    readTime: '3 min read',
     category: 'Media Coverage',
     tags: ['Media Coverage', 'The Hindu', 'PharmaBiz', 'IDMA'],
-    summary: 'Recap of Pharmac South 2025 print placement in The Hindu and 10 featured PharmaBiz reports covering CDSCO iCOeR, automation, and MSME growth.',
+    image: '/assets/images/4-1.webp',
+    imageCaption: 'Exhibitor interactions and industry leaders during Pharmac South.',
+    ctaType: 'exhibitor',
+    summary:
+      'Recap of Pharmac South 2025 print placement in The Hindu and 10 featured PharmaBiz reports covering CDSCO iCOeR, automation, and MSME growth.',
+    sections: [
+      {
+        heading: 'Print & Trade Press Highlights (2025)',
+        paragraphs: [
+          'Pharmac South 2025, organized by IDMA – Tamil Nadu & Pondicherry State Board and Orbit Exhibitions, featured a full-page advertisement in The Hindu (Coimbatore South, May 27, 2025, Page 5).',
+          'PharmaBiz published 10 dedicated reports covering CDSCO’s iCOeR coordination platform, participation of IPA, IDMA, BDMA, and Pharmexcil, Tamil Nadu MSME support, 150+ exhibitors, and 8,000+ visitors. Explore more past coverage in the [Media & Press Archive](/media).',
+        ],
+      },
+    ],
     content: [
       'Pharmac South 2025, organized by IDMA – Tamil Nadu & Pondicherry State Board and Orbit Exhibitions, featured a full-page advertisement in The Hindu (Coimbatore South, May 27, 2025, Page 5).',
       'PharmaBiz published 10 dedicated reports covering CDSCO’s iCOeR coordination platform, participation of IPA, IDMA, BDMA, and Pharmexcil, Tamil Nadu MSME support, 150+ exhibitors, and 8,000+ visitors.',
@@ -529,11 +717,30 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'blog-6',
     slug: 'media-coverage-highlights-pharmac-south-2024',
     title: 'Media Coverage Highlights from Pharmac South 2024',
+    subtitle:
+      'Audited 9th edition PR dossier: 8 print publications totaling ₹38,71,960 in PR value, 14 live TV channels, and 10 digital portals.',
+    seoTitle: 'Media Coverage Highlights from Pharmac South 2024 | Audited PR Dossier',
+    metaDescription:
+      'Comprehensive PR report for the 9th edition of Pharmac South (2024): 8 print publications (₹38,71,960 PR value), 14 live TV channels, and 10 online news portals.',
     date: 'July 15, 2024',
     author: 'Orbit Exhibitions',
+    readTime: '3 min read',
     category: 'Media Coverage',
     tags: ['Media Coverage', 'PR Value', 'Times of India', 'Dinamalar'],
-    summary: 'Comprehensive PR report for the 9th edition (2024): 8 print publications (₹38,71,960 PR value), 14 live TV channels, and 10 online news portals.',
+    image: '/assets/images/pavilion-02.jpg',
+    imageCaption: 'Machinery showcase and broadcast coverage at Pharmac South 2024.',
+    ctaType: 'exhibitor',
+    summary:
+      'Comprehensive PR report for the 9th edition (2024): 8 print publications (₹38,71,960 PR value), 14 live TV channels, and 10 online news portals.',
+    sections: [
+      {
+        heading: 'Print, Television & Digital Reach',
+        paragraphs: [
+          'The 9th edition of Pharmac South (2024) achieved ₹38,71,960 in print PR value across 1,112 sq. cm in The Times of India, The New Indian Express, Dinamalar, Dinamani, Malai Malar, Rajasthan Patrika, Andhra Jyothi, and Trinity Mirror.',
+          '14 live television channels and 10 digital publications covered discussions on India’s path to a US$ 130 billion pharmaceutical market by 2030 and expanding exports to Latin America. View the full tables on the [Media & Press Archive](/media).',
+        ],
+      },
+    ],
     content: [
       'The 9th edition of Pharmac South (2024) achieved ₹38,71,960 in print PR value across 1,112 sq. cm in The Times of India, The New Indian Express, Dinamalar, Dinamani, Malai Malar, Rajasthan Patrika, Andhra Jyothi, and Trinity Mirror.',
       '14 live television channels and 10 digital publications covered discussions on India’s path to a US$ 130 billion pharmaceutical market by 2030 and expanding exports to Latin America.',
@@ -544,11 +751,30 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'blog-7',
     slug: 'media-coverage-highlights-pharmac-south-2023',
     title: 'Media Coverage Highlights from Pharmac South 2023',
+    subtitle:
+      'Audited 8th edition media report: 13 print placements totaling ₹87,84,810 in PR value and 22 online publications.',
+    seoTitle: 'Media Coverage Highlights from Pharmac South 2023 | Audited PR Report',
+    metaDescription:
+      'Full recap of the 8th edition of Pharmac South (2023) media impact: 13 print placements totaling ₹87,84,810 in PR value and 22 online publications.',
     date: 'July 14, 2024',
     author: 'Orbit Exhibitions',
+    readTime: '3 min read',
     category: 'Media Coverage',
     tags: ['Media Coverage', 'PR Value', '2023 Edition'],
-    summary: 'Full recap of the 8th edition media impact: 13 print placements totaling ₹87,84,810 in PR value and 22 online publications.',
+    image: '/assets/images/9-1.webp',
+    imageCaption: 'Delegate attendance and conference sessions during Pharmac South 2023.',
+    ctaType: 'visitor',
+    summary:
+      'Full recap of the 8th edition media impact: 13 print placements totaling ₹87,84,810 in PR value and 22 online publications.',
+    sections: [
+      {
+        heading: 'Regional & National Press Coverage (2023)',
+        paragraphs: [
+          'Pharmac South 2023 recorded ₹87,84,810 in print PR value across The Times of India, The New Indian Express, Dinamalar, Dinamani, Malai Malar, Trinity Mirror, Rajasthan Pathrika, Sakshi, Vaartha, Andhra Jyothi, and Daily Thanthi.',
+          '22 online publications including Pharma Biz India and Express News Asia highlighted the participation of 5,000+ business delegates. Explore past edition photos in the [Media Archive](/media?edition=2023).',
+        ],
+      },
+    ],
     content: [
       'Pharmac South 2023 recorded ₹87,84,810 in print PR value across The Times of India, The New Indian Express, Dinamalar, Dinamani, Malai Malar, Trinity Mirror, Rajasthan Pathrika, Sakshi, Vaartha, Andhra Jyothi, and Daily Thanthi.',
       '22 online publications including Pharma Biz India and Express News Asia highlighted the participation of 5,000+ business delegates.',

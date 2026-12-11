@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Search, Plus, Minus, PhoneCall, Mail, ArrowUpRight } from 'lucide-react';
 import { EVENT_DETAILS, FaqItem } from '../../data/pharmacData';
 
@@ -7,19 +8,21 @@ interface FaqAccordionProps {
   onOpenModal?: (tab: 'exhibitor' | 'visitor' | 'sponsorship' | 'contact') => void;
   title?: string;
   subtitle?: string;
+  categories?: string[];
+  bgClassName?: string;
 }
 
 const FaqAccordion: React.FC<FaqAccordionProps> = ({
   items,
-  onOpenModal,
+  onOpenModal: _onOpenModal,
   title = 'Frequently Asked Questions',
   subtitle = 'Key details on stall tariffs, trade admission policy, MSME PMS eligibility, and Chennai Trade Centre logistics.',
+  categories = ['All', 'Venue & Timings', 'Exhibitors', 'Visitors', 'General'],
+  bgClassName = 'bg-white',
 }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
-
-  const categories = ['All', 'Venue & Timings', 'Exhibitors', 'Visitors', 'General'];
 
   const filteredFaqs = items.filter((faq) => {
     const matchesCategory = selectedCategory === 'All' || faq.category === selectedCategory;
@@ -30,7 +33,7 @@ const FaqAccordion: React.FC<FaqAccordionProps> = ({
   });
 
   return (
-    <section className="section-pad bg-white border-t border-slate-200">
+    <section className={`section-pad ${bgClassName} border-t border-slate-200`}>
       <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left 4-Column Heading & Secretariat */}
         <div className="lg:col-span-4 space-y-6 text-left">
@@ -42,44 +45,41 @@ const FaqAccordion: React.FC<FaqAccordionProps> = ({
             <p className="text-sm text-slate-600 leading-relaxed">{subtitle}</p>
           </div>
 
-          <div className="bg-pharma-ice border border-slate-200 rounded-sm p-6 space-y-4">
+          <div className="bg-pharma-teal text-white rounded-sm p-6 space-y-4 shadow-sm">
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-pharma-navy font-heading">
+              <h3 className="text-base font-bold text-white font-heading">
                 Secretariat Helpdesk
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-teal-50/90 leading-relaxed">
                 Contact Orbit Exhibitions directly for floor plans, MSME documentation, or visitor
                 assistance.
               </p>
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-slate-200 text-xs text-slate-800">
+            <div className="space-y-2 pt-3 border-t border-white/20 text-xs sm:text-[13px] text-white">
               <a
                 href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-2 hover:text-pharma-crimson transition-colors tabular-nums"
+                className="flex items-center gap-2 hover:text-amber-300 transition-colors tabular-nums"
               >
-                <PhoneCall className="w-3.5 h-3.5 text-pharma-cobalt shrink-0" />
+                <PhoneCall className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span className="font-semibold">{EVENT_DETAILS.phone}</span>
               </a>
               <a
                 href={`mailto:${EVENT_DETAILS.email}`}
-                className="flex items-center gap-2 hover:text-pharma-crimson transition-colors"
+                className="flex items-center gap-2 hover:text-amber-300 transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-pharma-cobalt shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span className="font-semibold">{EVENT_DETAILS.email}</span>
               </a>
             </div>
 
-            {onOpenModal && (
-              <button
-                type="button"
-                onClick={() => onOpenModal('contact')}
-                className="w-full h-10 bg-pharma-navy hover:bg-pharma-deep text-white text-xs font-semibold rounded-sm inline-flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <span>Message Secretariat</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-            )}
+            <Link
+              to="/contact-us"
+              className="w-full h-10 bg-white hover:bg-teal-50 text-pharma-teal text-xs font-semibold rounded-sm inline-flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <span>Contact Secretariat</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
 
@@ -97,8 +97,8 @@ const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   }}
                   className={`px-3 py-1.5 text-xs font-medium border rounded-sm transition-colors ${
                     selectedCategory === cat
-                      ? 'bg-pharma-navy text-white border-pharma-navy'
-                      : 'bg-white text-slate-600 border-slate-300 hover:border-pharma-navy'
+                      ? 'bg-pharma-teal text-white border-pharma-teal'
+                      : 'bg-white text-slate-700 border-slate-300 hover:border-pharma-teal hover:text-pharma-teal'
                   }`}
                 >
                   {cat}

@@ -69,7 +69,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Static asset serving with SPA fallback
-  const safePath = path.normalize(reqUrl.pathname).replace(/^(\.\.[/\\])+/, '');
+  let decodedPathname = reqUrl.pathname;
+  try {
+    decodedPathname = decodeURIComponent(reqUrl.pathname);
+  } catch {
+    decodedPathname = reqUrl.pathname;
+  }
+  const safePath = path.normalize(decodedPathname).replace(/^(\.\.[/\\])+/, '');
   let filePath = path.join(DIST_DIR, safePath === '/' ? 'index.html' : safePath);
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {

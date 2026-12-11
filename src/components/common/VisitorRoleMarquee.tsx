@@ -5,15 +5,9 @@ import { VISITOR_ROLE_CARDS, VisitorRoleCard } from '../../data/pharmacData';
 
 interface VisitorRoleMarqueeProps {
   onOpenVisitorModal: () => void;
+  bgClassName?: string;
+  hideGuidelinesLink?: boolean;
 }
-
-const getDomainLabel = (numStr: string): string => {
-  const n = Number(numStr);
-  if (n <= 4 || n === 24) return 'EXECUTIVE & PLANT';
-  if (n <= 9 || n === 13 || n === 21 || n === 22 || n === 28 || n === 29) return 'R&D, QA & REGULATORY';
-  if (n === 12 || n === 25 || n === 26 || n === 30) return 'ENGINEERING & OPS';
-  return 'SOURCING & COMMERCIAL';
-};
 
 const RoleTicket: React.FC<{ item: VisitorRoleCard; onClick: () => void }> = ({
   item,
@@ -22,23 +16,21 @@ const RoleTicket: React.FC<{ item: VisitorRoleCard; onClick: () => void }> = ({
   <button
     type="button"
     onClick={onClick}
-    className="group shrink-0 w-[265px] sm:w-[285px] bg-white border border-slate-300 hover:border-pharma-navy p-4 text-left flex flex-col justify-between gap-3 transition-colors"
+    className="group relative shrink-0 w-[175px] sm:w-[220px] h-[115px] sm:h-[145px] rounded-xl overflow-hidden bg-pharma-deep border border-slate-200/80 p-3 sm:p-4 flex items-end justify-center text-center shadow-sm"
   >
-    <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-      <span className="text-[11px] font-mono font-semibold text-pharma-crimson tabular-nums">
-        ROLE {item.number}
-      </span>
-      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
-        {getDomainLabel(item.number)}
-      </span>
-    </div>
-
-    <div className="space-y-1">
-      <h3 className="text-sm font-bold text-pharma-navy group-hover:text-pharma-cobalt font-heading leading-snug transition-colors">
-        {item.role}
-      </h3>
-      <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">{item.focus}</p>
-    </div>
+    <img
+      src={item.image}
+      alt={item.role}
+      loading="lazy"
+      className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 opacity-90"
+    />
+    <div
+      className="absolute inset-0 bg-gradient-to-t from-[#061224]/95 via-[#061224]/45 to-[#061224]/15"
+      aria-hidden="true"
+    />
+    <h3 className="relative z-10 text-xs sm:text-sm font-semibold text-white font-heading leading-snug text-center">
+      {item.role}
+    </h3>
   </button>
 );
 
@@ -62,25 +54,28 @@ const ScrollingRow: React.FC<{
 
 export const VisitorRoleMarquee: React.FC<VisitorRoleMarqueeProps> = ({
   onOpenVisitorModal,
+  bgClassName = 'bg-white',
+  hideGuidelinesLink = false,
 }) => {
   const rowOne = VISITOR_ROLE_CARDS.slice(0, 15);
   const rowTwo = VISITOR_ROLE_CARDS.slice(15, 30);
+  const fadeFrom = bgClassName === 'bg-pharma-ice' ? 'from-pharma-ice' : 'from-white';
 
   return (
     <section
       aria-labelledby="visitor-roles-heading"
-      className="section-pad bg-pharma-warm text-slate-900 border-b border-slate-200 overflow-hidden"
+      className={`section-pad ${bgClassName} text-slate-900 border-b border-slate-200 overflow-hidden`}
     >
-      <div className="editorial-container mb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end text-left">
+      <div className="editorial-container mb-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end text-left">
         <div className="lg:col-span-7 space-y-2">
-          <span className="editorial-kicker">03 / Buyer &amp; Delegate Attendance</span>
+          <span className="editorial-kicker">Buyer &amp; Delegate Attendance</span>
           <h2
             id="visitor-roles-heading"
             className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-pharma-navy font-heading leading-tight"
           >
             30 Decision-Maker Profiles Across the Southern Pharma Corridor
           </h2>
-          <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl leading-relaxed">
             10,000+ verified managing directors, plant heads, formulation scientists, QA/QC heads,
             and procurement managers from Tamil Nadu, Telangana, Karnataka, Andhra Pradesh, and
             Kerala.
@@ -91,33 +86,35 @@ export const VisitorRoleMarquee: React.FC<VisitorRoleMarqueeProps> = ({
           <button
             type="button"
             onClick={onOpenVisitorModal}
-            className="h-10 px-5 bg-pharma-navy hover:bg-pharma-deep text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+            className="h-10 px-5 rounded-sm bg-pharma-teal hover:bg-pharma-teal-dark text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
           >
             <span>Claim Trade Visitor Pass</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
-          <Link
-            to="/for-visitors"
-            className="h-10 px-4 border border-slate-300 hover:border-pharma-navy bg-white text-pharma-navy text-xs font-semibold uppercase tracking-wider inline-flex items-center transition-colors"
-          >
-            Visitor Guidelines
-          </Link>
+          {!hideGuidelinesLink && (
+            <Link
+              to="/for-visitors"
+              className="h-10 px-4 rounded-sm border border-slate-300 hover:border-pharma-teal bg-white text-pharma-navy hover:text-pharma-teal text-xs font-semibold uppercase tracking-wider inline-flex items-center transition-colors"
+            >
+              Visitor Guidelines
+            </Link>
+          )}
         </div>
       </div>
 
-      {/* Dual-Stream Architectural Role Ledger */}
-      <div className="relative space-y-3.5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-pharma-warm to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-pharma-warm to-transparent z-10" />
+      {/* Dual-Stream Role Marquee (Slowed Pace) */}
+      <div className="relative space-y-3">
+        <div className={`pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r ${fadeFrom} to-transparent z-10`} />
+        <div className={`pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l ${fadeFrom} to-transparent z-10`} />
 
         <ScrollingRow
           items={rowOne}
-          animationClass="animate-marquee-left-cards"
+          animationClass="animate-marquee-visitor-left"
           onCardClick={onOpenVisitorModal}
         />
         <ScrollingRow
           items={rowTwo}
-          animationClass="animate-marquee-right-cards"
+          animationClass="animate-marquee-visitor-right"
           onCardClick={onOpenVisitorModal}
         />
       </div>

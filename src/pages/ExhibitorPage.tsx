@@ -8,17 +8,23 @@ import {
   ShieldCheck,
   AlertCircle,
   Award,
+  Target,
+  Handshake,
+  Cpu,
+  Megaphone,
 } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import FaqAccordion from '../components/common/FaqAccordion';
-import StallCalculator from '../components/exhibitors/StallCalculator';
+import { ExhibitorLogoMarquee } from '../components/common/ExhibitorLogoMarquee';
+import { ExhibitorPavilionShowcase } from '../components/common/ExhibitorPavilionShowcase';
+import { TrackRecordAlbums } from '../components/common/TrackRecordAlbums';
+import InlineRegistrationForm from '../components/common/InlineRegistrationForm';
 import { submitLead, HEARD_ABOUT_OPTIONS } from '../services/leadService';
 import { validateRegistrationFields } from '../utils/validation';
 import {
   EVENT_DETAILS,
   STALL_RATES,
   EXHIBITOR_BENEFITS,
-  EXHIBITOR_PROFILE_CATEGORIES,
   FAQS,
 } from '../data/pharmacData';
 import { ModalTab } from '../components/forms/RegistrationModal';
@@ -34,8 +40,9 @@ const BENEFIT_VISUALS = [
   '/assets/images/1-1.webp',
 ];
 
+const BENEFIT_ICONS = [Target, Handshake, Cpu, Megaphone];
+
 const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
-  const [activeBenefit, setActiveBenefit] = useState(0);
   const [heroSubmitted, setHeroSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -53,10 +60,6 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
     city: '',
     heardFrom: '',
   });
-
-  const activeRate =
-    formData.stallType === 'Shell Space' ? STALL_RATES.shellPerSqm : STALL_RATES.barePerSqm;
-  const estBase = (Number(formData.stallSize) || 18) * activeRate;
 
   const handleHeroSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,45 +108,53 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
   };
 
   return (
-    <div className="bg-white text-slate-900 min-h-screen">
+    <div className="bg-white text-slate-900 min-h-screen overflow-x-clip">
       <SEO
         title="Book Your Stall & Exhibitor Prospectus | PHARMAC SOUTH 2027"
-        description="Exhibit at Pharmac South 2027 (09 – 10 July 2027, Chennai Trade Centre). View Shell & Bare stall tariffs, MSME PMS calculator, and showcase to 10,000+ pharma buyers."
+        description="Exhibit at Pharmac South 2027 (09 – 10 July 2027, Chennai Trade Centre). View Shell & Bare stall pricing, exhibition sectors, and book your stall."
         canonical="https://pharmacsouth.com/for-exhibitors"
       />
 
-      {/* 1. SPLIT COMMERCIAL PROSPECTUS HERO (Single Primary Exhibitor Form) */}
-      <section className="bg-pharma-navy text-white py-12 sm:py-16 lg:py-20">
-        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      {/* 1. FULL-WIDTH PHOTOGRAPHIC EXHIBITOR HERO WITH STALL BOOKING FORM */}
+      <section className="relative w-full bg-pharma-deep text-white overflow-hidden py-10 sm:py-14 lg:py-16">
+        <img
+          src="/assets/images/7-1.webp"
+          alt="Pharmaceutical executives and exhibitors at Pharmac South, Chennai Trade Centre"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#061224]/95 via-[#061224]/70 to-[#061224]/50"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#061224]/92 via-[#061224]/55 to-[#061224]/35"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left 7-Column Value Proposition */}
           <div className="lg:col-span-7 space-y-6 text-left pt-2">
-            <p className="editorial-kicker-light">
-              For Exhibitors &middot; {EVENT_DETAILS.dates}
+            <p className="text-xs sm:text-sm font-medium text-amber-300 tracking-wide">
+              12th Edition &middot; {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold font-heading leading-[1.12]">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold font-heading leading-[1.1] tracking-tight text-white">
               Connect, Collaborate &amp; Grow at Pharmac South 2027
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-              Reserve exhibition space across 5,000 sqm in Hall 3A &amp; 3B, Chennai Trade Centre.
-              Meet managing directors, plant heads, QA/QC directors, and CDMO procurement leaders
-              from across South India.
-            </p>
-
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="#tariff-calculator"
-                className="h-10 px-5 bg-white text-pharma-navy hover:bg-slate-100 font-semibold text-xs sm:text-sm rounded-sm inline-flex items-center gap-2 transition-colors"
+                href="#exhibitor-booking-form"
+                className="h-10 px-5 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white font-semibold text-xs sm:text-sm rounded-sm inline-flex items-center gap-2 transition-colors"
               >
-                <span>Tariff &amp; MSME Calculator</span>
+                <span>Book Exhibitor Stall</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
                 href={EVENT_DETAILS.pdfs.brochure}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-5 border border-white/25 hover:border-white text-white font-semibold text-xs sm:text-sm rounded-sm inline-flex items-center gap-2 transition-colors"
+                className="h-10 px-5 border border-white/30 hover:border-white text-white font-semibold text-xs sm:text-sm rounded-sm inline-flex items-center gap-2 transition-colors"
               >
                 <Download className="w-4 h-4 text-amber-300" />
                 <span>Download Brochure (PDF)</span>
@@ -152,35 +163,28 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
 
             <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-6">
               <div>
-                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">
-                  ₹11,500
-                </p>
-                <p className="text-xs text-slate-300 mt-1">Shell / sqm + GST</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">
-                  ₹11,000
-                </p>
-                <p className="text-xs text-slate-300 mt-1">Bare / sqm + GST</p>
-              </div>
-              <div>
-                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">
-                  10,000+
-                </p>
+                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">10,000+</p>
                 <p className="text-xs text-slate-300 mt-1">B2B Visitors</p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">
+                  12+ Years
+                </p>
+                <p className="text-xs text-slate-300 mt-1">11 Completed Editions</p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">200+</p>
+                <p className="text-xs text-slate-300 mt-1">Leading Exhibitors</p>
               </div>
             </div>
           </div>
 
           {/* Right 5-Column Stall Booking Form */}
-          <div className="lg:col-span-5 bg-white text-slate-900 rounded-sm p-6 sm:p-7 shadow-xl text-left">
+          <div className="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl text-left">
             <div className="border-b border-slate-200 pb-3.5 mb-4 space-y-1">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-pharma-cobalt">Exhibitor Stall Booking</span>
-                <span className="text-slate-500 tabular-nums">
-                  Est. Base: ₹{estBase.toLocaleString('en-IN')} + GST
-                </span>
-              </div>
+              <span className="text-xs font-semibold text-pharma-teal block">
+                Exhibitor Stall Booking
+              </span>
               <h2 className="text-xl font-bold text-pharma-navy font-heading">
                 Request Floor Plan &amp; Quote
               </h2>
@@ -228,7 +232,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                   </div>
                 )}
 
-                <div className="p-3 bg-pharma-ice border border-slate-200 rounded-sm space-y-2">
+                <div className="p-3.5 bg-pharma-ice/80 border border-slate-200/80 rounded-xl space-y-2">
                   <label className="block text-xs font-semibold text-pharma-navy">
                     Required Stall Area (sqm) *
                   </label>
@@ -238,10 +242,10 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                         key={sz}
                         type="button"
                         onClick={() => setFormData({ ...formData, stallSize: String(sz) })}
-                        className={`py-1.5 text-xs font-semibold border rounded-sm transition-colors tabular-nums ${
+                        className={`py-1.5 text-xs font-semibold border rounded-lg transition-colors tabular-nums ${
                           formData.stallSize === String(sz)
                             ? 'bg-pharma-navy text-white border-pharma-navy'
-                            : 'bg-white text-slate-700 border-slate-300 hover:border-pharma-navy'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-pharma-navy'
                         }`}
                       >
                         {sz}
@@ -254,10 +258,10 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                         key={t}
                         type="button"
                         onClick={() => setFormData({ ...formData, stallType: t })}
-                        className={`py-1.5 text-xs font-semibold border rounded-sm transition-colors ${
+                        className={`py-1.5 text-xs font-semibold border rounded-lg transition-colors ${
                           formData.stallType === t
-                            ? 'bg-pharma-cobalt text-white border-pharma-cobalt'
-                            : 'bg-white text-slate-700 border-slate-300'
+                            ? 'bg-pharma-teal text-white border-pharma-teal'
+                            : 'bg-white text-slate-700 border-slate-200'
                         }`}
                       >
                         {t}
@@ -274,7 +278,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                     onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                     placeholder="First Name *"
                     aria-label="First Name"
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-sm text-xs sm:text-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                   <input
                     type="text"
@@ -283,7 +287,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                     onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                     placeholder="Last Name *"
                     aria-label="Last Name"
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-sm text-xs sm:text-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
 
@@ -294,7 +298,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                   placeholder="Company Name *"
                   aria-label="Company Name"
-                  className="w-full h-9 px-3 bg-white border border-slate-300 rounded-sm text-xs sm:text-sm focus:outline-none focus:border-pharma-navy"
+                  className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -305,7 +309,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                     onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
                     placeholder="Mobile Number *"
                     aria-label="Mobile Number"
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-sm text-xs sm:text-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                   <input
                     type="email"
@@ -314,7 +318,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="Work Email *"
                     aria-label="Work Email"
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-sm text-xs sm:text-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                 </div>
 
@@ -325,13 +329,13 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     placeholder="City"
                     aria-label="City"
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-sm text-xs sm:text-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   />
                   <select
                     value={formData.heardFrom}
                     onChange={(e) => setFormData({ ...formData, heardFrom: e.target.value })}
                     aria-label="How did you hear about us?"
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-sm text-xs sm:text-sm focus:outline-none focus:border-pharma-navy"
+                    className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
                   >
                     <option value="">How did you hear about us?</option>
                     {HEARD_ABOUT_OPTIONS.map((opt) => (
@@ -345,14 +349,19 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-11 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white font-semibold text-xs sm:text-sm rounded-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-70"
+                  className="w-full py-2 pl-2 pr-5 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white font-semibold text-xs sm:text-sm rounded-full flex items-center justify-center gap-3 transition-colors disabled:opacity-70 shadow-sm"
                 >
-                  {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                  <span className="w-7 h-7 rounded-full bg-white text-pharma-crimson flex items-center justify-center shrink-0">
+                    {isSubmitting ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    )}
+                  </span>
                   <span>{isSubmitting ? 'Submitting...' : 'Submit Exhibitor Stall Request'}</span>
-                  {!isSubmitting && <ArrowUpRight className="w-4 h-4" />}
                 </button>
                 <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1.5 pt-0.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-pharma-cobalt" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-pharma-teal" />
                   <span>{EVENT_DETAILS.organizer} &middot; {EVENT_DETAILS.dates}</span>
                 </p>
               </form>
@@ -361,101 +370,91 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
         </div>
       </section>
 
-      {/* 2. WHY EXHIBIT */}
-      <section className="section-pad bg-white border-b border-slate-200">
-        <div className="editorial-container space-y-10 text-left">
-          <div className="max-w-2xl space-y-2">
+      {/* 2. MOVING EXHIBITOR LOGOS */}
+      <ExhibitorLogoMarquee
+        compact
+        bgClassName="bg-white"
+        kicker="Participating Brands"
+        title="200+ Leading Exhibitors & Ecosystem Partners"
+        onOpenExhibitorModal={() => onOpenModal('exhibitor')}
+      />
+
+      {/* 3. WHY EXHIBIT AT PHARMAC SOUTH 2027 (Left-Aligned Header + Photo-Backed Frosted Icon Cards) */}
+      <section className="section-pad bg-pharma-teal-mist border-b border-pharma-teal-border/60">
+        <div className="editorial-container space-y-7 text-left">
+          <div className="max-w-2xl space-y-2 text-left">
             <span className="editorial-kicker">Exhibitor Advantages</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
+            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading leading-tight">
               Why Exhibit at Pharmac South 2027?
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-6 divide-y divide-slate-200 border-y border-slate-200">
-              {EXHIBITOR_BENEFITS.map((b, idx) => {
-                const isActive = activeBenefit === idx;
-                return (
-                  <button
-                    key={b.num}
-                    type="button"
-                    onClick={() => setActiveBenefit(idx)}
-                    className={`w-full text-left py-5 px-4 transition-colors border-l-2 ${
-                      isActive
-                        ? 'border-pharma-crimson bg-pharma-warm/60'
-                        : 'border-transparent bg-white hover:bg-slate-50'
-                    }`}
-                  >
-                    <h3
-                      className={`text-base font-bold font-heading ${
-                        isActive ? 'text-pharma-navy' : 'text-slate-800'
-                      }`}
+          <div className="mobile-scroll-row sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+            {EXHIBITOR_BENEFITS.map((b, idx) => {
+              const Icon = BENEFIT_ICONS[idx % BENEFIT_ICONS.length];
+              return (
+                <article
+                  key={b.num}
+                  className="group relative w-[76vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-start min-h-[260px] sm:min-h-[350px] rounded-2xl overflow-hidden bg-pharma-deep text-left p-5 sm:p-6 flex flex-col justify-end shadow-sm"
+                >
+                  <img
+                    src={BENEFIT_VISUALS[idx] || '/assets/images/7-1.webp'}
+                    alt={b.title}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 opacity-90"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#061224]/95 via-[#061224]/50 to-transparent"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 space-y-3">
+                    <div
+                      className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white"
+                      aria-hidden="true"
                     >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white font-heading leading-snug">
                       {b.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-100 leading-relaxed line-clamp-3">
                       {b.description}
                     </p>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-6 space-y-5">
-              <div className="aspect-[16/10] overflow-hidden bg-slate-100 rounded-sm">
-                <img
-                  src={BENEFIT_VISUALS[activeBenefit] || '/assets/images/7-1.webp'}
-                  alt={EXHIBITOR_BENEFITS[activeBenefit].title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="space-y-2.5">
-                <h3 className="text-lg font-bold text-pharma-navy font-heading">
-                  {EXHIBITOR_BENEFITS[activeBenefit].title}
-                </h3>
-                <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
-                  {EXHIBITOR_BENEFITS[activeBenefit].points.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2.5">
-                      <Check className="w-4 h-4 text-pharma-cobalt shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. STALL RATES & CALCULATOR */}
-      <section
-        id="tariff-calculator"
-        className="section-pad bg-pharma-warm border-b border-slate-200 scroll-mt-24"
-      >
-        <div className="editorial-container space-y-10 text-left">
+      {/* 3B. PREVIOUS EDITIONS TRACK RECORD (Same Design as Homepage) */}
+      <TrackRecordAlbums bgClassName="bg-white" compact />
+
+      {/* 4. SHELL SPACE VS. BARE SPACE */}
+      <section className="section-pad bg-pharma-ice border-b border-slate-200">
+        <div className="editorial-container space-y-7 text-left">
           <div className="max-w-2xl space-y-2">
-            <span className="editorial-kicker">Stall Options &amp; Tariffs</span>
+            <span className="editorial-kicker">Stall Space Options</span>
             <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
-              Shell Space vs. Bare Space Pricing
+              Shell Space vs. Bare Space
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-sm p-6 sm:p-8 border border-slate-200 flex flex-col justify-between space-y-6">
+          <div className="mobile-scroll-row sm:grid-cols-2 sm:gap-6">
+            <div className="w-[84vw] max-w-[360px] sm:w-auto sm:max-w-none shrink-0 snap-start bg-white rounded-sm p-5 sm:p-8 border border-slate-200 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <div className="flex items-baseline justify-between border-b border-slate-200 pb-4">
+                <div className="border-b border-slate-200 pb-4">
                   <h3 className="text-lg font-bold text-pharma-navy font-heading">
                     Shell Space (Built-Up)
                   </h3>
-                  <span className="text-xl font-bold text-pharma-cobalt font-heading tabular-nums">
-                    ₹{STALL_RATES.shellPerSqm.toLocaleString('en-IN')} / sqm
-                  </span>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1">Minimum 9 sqm &middot; Turnkey fitted booth</p>
                 </div>
-                <p className="text-xs text-slate-500">+ 18% GST Extra &middot; Minimum 9 sqm</p>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                   {STALL_RATES.builtUpInclusions.map((inc) => (
                     <li key={inc} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-pharma-cobalt shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-pharma-teal shrink-0 mt-0.5" />
                       <span>{inc}</span>
                     </li>
                   ))}
@@ -467,24 +466,21 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                 onClick={() =>
                   onOpenModal('exhibitor', { stallSize: '9', stallType: 'Shell Space' })
                 }
-                className="w-full h-11 bg-pharma-navy hover:bg-pharma-deep text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors"
+                className="w-full h-11 bg-pharma-teal hover:bg-pharma-teal-dark text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors"
               >
                 Book Shell Space
               </button>
             </div>
 
-            <div className="bg-pharma-navy text-white rounded-sm p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="w-[84vw] max-w-[360px] sm:w-auto sm:max-w-none shrink-0 snap-start bg-pharma-teal text-white rounded-sm p-5 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm">
               <div className="space-y-4">
-                <div className="flex items-baseline justify-between border-b border-white/15 pb-4">
+                <div className="border-b border-white/20 pb-4">
                   <h3 className="text-lg font-bold font-heading">Bare Space (Raw)</h3>
-                  <span className="text-xl font-bold text-amber-300 font-heading tabular-nums">
-                    ₹{STALL_RATES.barePerSqm.toLocaleString('en-IN')} / sqm
-                  </span>
+                  <p className="text-xs sm:text-sm text-teal-100 mt-1">
+                    Ideal for custom machinery &amp; island pavilions
+                  </p>
                 </div>
-                <p className="text-xs text-slate-300">
-                  + 18% GST Extra &middot; Ideal for custom machinery &amp; island pavilions
-                </p>
-                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                <ul className="space-y-2.5 text-xs sm:text-sm text-teal-50">
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                     <span>Open raw floor space for custom booth fabrication</span>
@@ -505,27 +501,21 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                 onClick={() =>
                   onOpenModal('exhibitor', { stallSize: '18', stallType: 'Bare Space' })
                 }
-                className="w-full h-11 bg-white text-pharma-navy hover:bg-slate-100 text-xs sm:text-sm font-semibold rounded-sm transition-colors"
+                className="w-full h-11 bg-white text-pharma-teal hover:bg-teal-50 text-xs sm:text-sm font-semibold rounded-sm transition-colors"
               >
                 Book Bare Space
               </button>
             </div>
           </div>
 
-          <StallCalculator
-            onSelectStall={(size, type) =>
-              onOpenModal('exhibitor', { stallSize: size, stallType: type })
-            }
-          />
-
-          <div className="bg-white rounded-sm p-5 border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="bg-white rounded-sm p-5 border border-slate-200 border-l-4 border-l-pharma-teal flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <Award className="w-5 h-5 text-pharma-cobalt shrink-0 mt-0.5" />
+              <Award className="w-5 h-5 text-pharma-teal shrink-0 mt-0.5" />
               <div>
                 <h4 className="text-sm font-bold text-pharma-navy">
                   MSME Exhibitors: PMS Scheme Reimbursement Eligible
                 </h4>
-                <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
                   Eligible domestic MSMEs have qualified for up to 80%–100% stall rental
                   reimbursement under the Ministry of MSME PMS Scheme (subject to official norms).
                 </p>
@@ -534,7 +524,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
             <button
               type="button"
               onClick={() => onOpenModal('exhibitor')}
-              className="h-9 px-4 bg-pharma-navy hover:bg-pharma-deep text-white text-xs font-semibold rounded-sm shrink-0 transition-colors"
+              className="h-9 px-4 bg-pharma-teal hover:bg-pharma-teal-dark text-white text-xs font-semibold rounded-sm shrink-0 transition-colors"
             >
               Inquire About MSME Stall
             </button>
@@ -542,42 +532,33 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
         </div>
       </section>
 
-      {/* 4. EXHIBITOR PROFILE */}
-      <section id="exhibitor-profile" className="section-pad bg-white scroll-mt-24">
-        <div className="editorial-container space-y-10 text-left">
-          <div className="max-w-2xl space-y-2">
-            <span className="editorial-kicker">Exhibitor Profile</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading">
-              Who Exhibits at Pharmac South?
-            </h2>
-          </div>
+      {/* 5. WHO EXHIBITS AT PHARMAC SOUTH (Same Interactive Sector Showcase as Homepage) */}
+      <ExhibitorPavilionShowcase bgClassName="bg-white" onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-t border-slate-200 pt-8">
-            {EXHIBITOR_PROFILE_CATEGORIES.map((cat) => (
-              <div key={cat.title} className="space-y-4">
-                <h3 className="text-base font-bold text-pharma-navy font-heading">{cat.title}</h3>
-                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
-                  {cat.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full bg-pharma-cobalt shrink-0 mt-2"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      {/* 6. EXHIBITOR FAQ */}
       <FaqAccordion
         items={FAQS}
         onOpenModal={onOpenModal}
         title="Exhibitor Frequently Asked Questions"
+        bgClassName="bg-pharma-ice"
       />
+
+      {/* 7. EXHIBITOR BOOKING FORM AT THE END OF THE PAGE (Split Layout) */}
+      <section
+        id="exhibitor-booking-form"
+        className="section-pad bg-white border-t border-slate-200 scroll-mt-24"
+      >
+        <div className="editorial-container">
+          <InlineRegistrationForm
+            formType="exhibitor"
+            allowSwitch={false}
+            splitLayout
+            title="Request Floor Plan & Exhibitor Quote"
+            subtitle="Select your preferred stall area and space type. Orbit Exhibitions will share the live Hall 3A & 3B floor plan and space options."
+            submitLabel="Submit Exhibitor Stall Request"
+          />
+        </div>
+      </section>
     </div>
   );
 };

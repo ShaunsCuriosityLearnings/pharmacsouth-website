@@ -1,33 +1,30 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { EXHIBITOR_LOGO_ROWS, PartnerLogoItem } from '../../data/pharmacData';
+import { EXHIBITOR_LOGO_3ROWS, ExhibitorLogoAsset } from '../../data/exhibitorLogos';
 
 interface ExhibitorLogoMarqueeProps {
   onOpenExhibitorModal?: () => void;
+  kicker?: string;
+  title?: string;
+  ctaLabel?: string;
+  compact?: boolean;
+  bgClassName?: string;
 }
 
-const LogoSlot: React.FC<{ item: PartnerLogoItem }> = ({ item }) => (
-  <div className="shrink-0 w-52 sm:w-60 h-16 px-5 bg-white border border-slate-200/80 rounded-sm flex items-center justify-center select-none">
-    {item.logoUrl ? (
-      <img
-        src={item.logoUrl}
-        alt={item.name}
-        className="h-9 sm:h-10 w-auto max-w-[170px] object-contain"
-        loading="lazy"
-      />
-    ) : (
-      <div className="text-center min-w-0">
-        <p className="text-xs sm:text-[13px] font-semibold text-pharma-navy font-heading truncate">
-          {item.name}
-        </p>
-        <p className="text-[11px] text-slate-500 truncate mt-0.5">{item.category}</p>
-      </div>
-    )}
+const LogoSlot: React.FC<{ item: ExhibitorLogoAsset }> = ({ item }) => (
+  <div className="shrink-0 w-40 sm:w-48 h-20 px-4 py-2.5 bg-white border border-slate-200/80 rounded-sm flex items-center justify-center select-none">
+    <img
+      src={item.logoUrl}
+      alt={item.name}
+      className="max-h-12 sm:max-h-14 w-auto max-w-full object-contain"
+      loading="lazy"
+      decoding="async"
+    />
   </div>
 );
 
 const MarqueeRow: React.FC<{
-  items: PartnerLogoItem[];
+  items: ExhibitorLogoAsset[];
   animationClass: string;
 }> = ({ items, animationClass }) => {
   const repeated = [...items, ...items];
@@ -36,7 +33,7 @@ const MarqueeRow: React.FC<{
     <div className="marquee-row relative overflow-hidden py-1">
       <div className={`flex w-max gap-3.5 ${animationClass}`}>
         {repeated.map((item, idx) => (
-          <LogoSlot key={`${item.id}-${idx}`} item={item} />
+          <LogoSlot key={`${item.name}-${idx}`} item={item} />
         ))}
       </div>
     </div>
@@ -45,34 +42,50 @@ const MarqueeRow: React.FC<{
 
 export const ExhibitorLogoMarquee: React.FC<ExhibitorLogoMarqueeProps> = ({
   onOpenExhibitorModal,
+  kicker,
+  title,
+  ctaLabel = 'Join 200+ Exhibitors',
+  compact = false,
+  bgClassName = 'bg-white',
 }) => {
-  const [row1, row2, row3] = EXHIBITOR_LOGO_ROWS;
+  const [row1, row2, row3] = EXHIBITOR_LOGO_3ROWS;
+  const fadeFrom =
+    bgClassName === 'bg-pharma-ice'
+      ? 'from-pharma-ice'
+      : bgClassName === 'bg-pharma-teal-mist'
+        ? 'from-pharma-teal-mist'
+        : 'from-white';
 
   return (
-    <section className="py-10 sm:py-12 bg-pharma-ice border-b border-slate-200 overflow-hidden">
-      <div className="editorial-container mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left">
-        <p className="text-xs sm:text-sm font-medium text-slate-600">
-          Participating exhibitors, associations &amp; ecosystem partners
-        </p>
+    <section
+      className={`${compact ? 'py-5 sm:py-6' : 'py-6 sm:py-8'} ${bgClassName} border-b border-slate-200 overflow-hidden`}
+    >
+      <div className="editorial-container mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-left">
+        <div>
+          {kicker && <span className="editorial-kicker mb-1">{kicker}</span>}
+          <p className={title ? 'text-xl sm:text-2xl font-bold text-pharma-navy font-heading' : 'text-sm font-medium text-slate-700'}>
+            {title || 'Participating exhibitors, associations & ecosystem partners'}
+          </p>
+        </div>
         {onOpenExhibitorModal && (
           <button
             type="button"
             onClick={onOpenExhibitorModal}
-            className="text-xs font-semibold text-pharma-cobalt hover:text-pharma-navy inline-flex items-center gap-1 transition-colors self-start sm:self-auto"
+            className="text-xs sm:text-sm font-semibold text-pharma-teal hover:text-pharma-navy inline-flex items-center gap-1 transition-colors self-start sm:self-auto"
           >
-            <span>Join 200+ Exhibitors</span>
+            <span>{ctaLabel}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
 
-      <div className="relative space-y-2.5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-pharma-ice to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-pharma-ice to-transparent z-10" />
+      <div className="relative space-y-2">
+        <div className={`pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r ${fadeFrom} to-transparent z-10`} />
+        <div className={`pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l ${fadeFrom} to-transparent z-10`} />
 
-        <MarqueeRow items={row1} animationClass="animate-marquee-left" />
-        <MarqueeRow items={row2} animationClass="animate-marquee-right" />
-        <MarqueeRow items={row3} animationClass="animate-marquee-left-slow" />
+        <MarqueeRow items={row1} animationClass="animate-marquee-logos-left" />
+        <MarqueeRow items={row2} animationClass="animate-marquee-logos-right" />
+        <MarqueeRow items={row3} animationClass="animate-marquee-logos-left-slow" />
       </div>
     </section>
   );

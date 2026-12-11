@@ -13,9 +13,8 @@ const NAV_LINKS = [
   { label: 'About', to: '/about-us', end: false },
   { label: 'Exhibitors', to: '/for-exhibitors', end: false },
   { label: 'Visitors', to: '/for-visitors', end: false },
-  { label: 'Collaborate', to: '/collaborate', end: false },
   { label: 'Media', to: '/media', end: false },
-  { label: 'Insights', to: '/blogs', end: false },
+  { label: 'Blogs', to: '/blogs', end: false },
 ];
 
 const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
@@ -115,14 +114,14 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
               rel="noopener noreferrer"
               className="px-2 py-1.5 text-xs font-medium text-slate-600 hover:text-pharma-navy inline-flex items-center gap-1.5 transition-colors"
             >
-              <Download className="w-3.5 h-3.5 text-pharma-cobalt" />
+              <Download className="w-3.5 h-3.5 text-pharma-teal" />
               <span>Brochure</span>
             </a>
 
             <button
               type="button"
               onClick={handleVisitorPass}
-              className="h-9 px-3.5 text-xs font-semibold text-pharma-navy border border-slate-300 hover:border-pharma-navy rounded-sm bg-white transition-colors"
+              className="h-9 px-3.5 text-xs font-semibold text-pharma-teal border border-pharma-teal/40 hover:bg-pharma-teal hover:text-white hover:border-pharma-teal rounded-sm bg-white transition-colors"
             >
               Visitor Pass
             </button>

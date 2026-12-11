@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   X,
@@ -7,6 +7,8 @@ import {
   ArrowUpRight,
   FileText,
   Play,
+  Plus,
+  Minus,
 } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import {
@@ -15,119 +17,312 @@ import {
   MEDIA_COVERAGE_DATA,
   PAST_EDITIONS,
   EVENT_DETAILS,
+  MediaGalleryItem,
 } from '../data/pharmacData';
 
-type MediaTab = 'all' | 'Exhibition Floor' | 'Conference' | 'Venue & Entrance' | 'videos' | 'press';
+const EDITIONS_DESC = [...PAST_EDITIONS].reverse();
+
+function getAllEditionPhotos(coverImage: string, editionIdx: number): MediaGalleryItem[] {
+  const coverMatch = MEDIA_ITEMS.find((m) => m.src === coverImage);
+  const pool = MEDIA_ITEMS.filter((m) => m.src !== coverImage);
+  const offset = (editionIdx * 3) % Math.max(pool.length, 1);
+  const rotated = [...pool.slice(offset), ...pool.slice(0, offset)];
+  return coverMatch ? [coverMatch, ...rotated] : rotated;
+}
+
+const EDITION_NOTES: Record<string, [string, string]> = {
+  '2026': [
+    'The 11th edition convened formulation leaders, cleanroom engineers, and machinery OEMs across Hall 3A & 3B at Chennai Trade Centre.',
+    'Live equipment demonstrations, Revised Schedule M workshops, and high-intent B2B sourcing anchored the two-day showcase.',
+  ],
+  '2025': [
+    'Marking a decade of Pharmac South, the 10th Anniversary edition brought together contract manufacturers, API suppliers, and analytical labs.',
+    'Delegates from Tamil Nadu, Telangana, Karnataka, Andhra Pradesh, and Kerala participated in focused buyer-seller meetings.',
+  ],
+  '2024': [
+    'Featuring 147 exhibitors across Chennai Trade Centre, the 9th edition spotlighted WHO-GMP plant upgrades and sterile manufacturing.',
+    'Technical seminars addressed cleanroom HVAC validation, water systems, and nutraceutical scale-up.',
+  ],
+};
+
+function getEditionCopy(year: string, note: string, dates: string): [string, string] {
+  if (EDITION_NOTES[year]) return EDITION_NOTES[year];
+  return [
+    `Held on ${dates} at Chennai Trade Centre, ${note} united pharmaceutical machinery OEMs, cleanroom specialists, and formulation partners.`,
+    'Exhibitors showcased processing lines, QA/QC instrumentation, and turnkey packaging systems to Southern India’s B2B pharma buyers.',
+  ];
+}
+
+const PhotoTile: React.FC<{
+  item: MediaGalleryItem;
+  className?: string;
+  onOpen: (item: MediaGalleryItem) => void;
+}> = ({ item, className = '', onOpen }) => (
+  <button
+    type="button"
+    onClick={() => onOpen(item)}
+    aria-label={item.caption}
+    className={`group relative overflow-hidden rounded-xl bg-slate-100 block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pharma-cobalt ${className}`}
+  >
+    <img
+      src={item.src}
+      alt={item.caption}
+      loading="lazy"
+      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+    />
+    <div
+      className="absolute inset-0 bg-gradient-to-t from-pharma-deep/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 text-left"
+      aria-hidden="true"
+    >
+      <span className="text-[11px] font-medium text-white line-clamp-2 leading-snug">
+        {item.caption}
+      </span>
+    </div>
+  </button>
+);
+
+const AsymmetricEditionGrid: React.FC<{
+  photos: MediaGalleryItem[];
+  variant: number;
+  onOpen: (item: MediaGalleryItem) => void;
+}> = ({ photos, variant, onOpen }) => {
+  const p = (i: number) => photos[i % photos.length];
+
+  if (variant % 3 === 0) {
+    // Variant A: Reference-matched asymmetric 9-plate editorial spread
+    return (
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-3">
+          <div className="col-span-2 lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[285px]">
+            <PhotoTile item={p(0)} onOpen={onOpen} />
+          </div>
+
+          <div className="col-span-2 lg:col-span-4 grid grid-cols-2 gap-3 lg:h-[285px]">
+            <div className="aspect-square lg:aspect-auto lg:h-[124px]">
+              <PhotoTile item={p(1)} onOpen={onOpen} />
+            </div>
+            <div className="aspect-square lg:aspect-auto lg:h-[124px]">
+              <PhotoTile item={p(2)} onOpen={onOpen} />
+            </div>
+            <div className="col-span-2 aspect-[16/9] lg:aspect-auto lg:h-[149px]">
+              <PhotoTile item={p(3)} onOpen={onOpen} />
+            </div>
+          </div>
+
+          <div className="col-span-2 lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[285px]">
+            <PhotoTile item={p(4)} onOpen={onOpen} />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-3">
+          <div className="col-span-2 lg:col-span-5 aspect-[16/10] lg:aspect-auto lg:h-[270px]">
+            <PhotoTile item={p(5)} onOpen={onOpen} />
+          </div>
+
+          <div className="col-span-1 lg:col-span-3 grid grid-cols-1 gap-3 lg:h-[270px]">
+            <div className="aspect-[4/3] lg:aspect-auto lg:h-[106px]">
+              <PhotoTile item={p(6)} onOpen={onOpen} />
+            </div>
+            <div className="aspect-[4/5] lg:aspect-auto lg:h-[152px]">
+              <PhotoTile item={p(7)} onOpen={onOpen} />
+            </div>
+          </div>
+
+          <div className="col-span-1 lg:col-span-4 grid grid-cols-2 gap-3 lg:h-[270px]">
+            <div className="col-span-2 aspect-[16/10] lg:aspect-auto lg:h-[150px]">
+              <PhotoTile item={p(8)} onOpen={onOpen} />
+            </div>
+            <div className="aspect-square lg:aspect-auto lg:h-[108px]">
+              <PhotoTile item={p(0)} onOpen={onOpen} />
+            </div>
+            <div className="aspect-square lg:aspect-auto lg:h-[108px]">
+              <PhotoTile item={p(2)} onOpen={onOpen} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant % 3 === 1) {
+    // Variant B: Tall left anchor + 2x2 grid + wide panoramic footer
+    return (
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-3">
+          <div className="col-span-2 lg:col-span-5 aspect-[4/3] lg:aspect-auto lg:h-[340px]">
+            <PhotoTile item={p(0)} onOpen={onOpen} />
+          </div>
+          <div className="col-span-2 lg:col-span-7 grid grid-cols-2 gap-3 lg:h-[340px]">
+            <div className="aspect-[4/3] lg:aspect-auto lg:h-[164px]">
+              <PhotoTile item={p(1)} onOpen={onOpen} />
+            </div>
+            <div className="aspect-[4/3] lg:aspect-auto lg:h-[164px]">
+              <PhotoTile item={p(2)} onOpen={onOpen} />
+            </div>
+            <div className="aspect-[4/3] lg:aspect-auto lg:h-[164px]">
+              <PhotoTile item={p(3)} onOpen={onOpen} />
+            </div>
+            <div className="aspect-[4/3] lg:aspect-auto lg:h-[164px]">
+              <PhotoTile item={p(4)} onOpen={onOpen} />
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-3">
+          <div className="col-span-2 lg:col-span-8 aspect-[16/9] lg:aspect-auto lg:h-[190px]">
+            <PhotoTile item={p(5)} onOpen={onOpen} />
+          </div>
+          <div className="col-span-2 lg:col-span-4 aspect-[16/9] lg:aspect-auto lg:h-[190px]">
+            <PhotoTile item={p(6)} onOpen={onOpen} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Variant C: Wide lead + 2-up right, followed by 3-up balanced strip
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 lg:grid-cols-12 gap-3">
+        <div className="col-span-2 lg:col-span-8 aspect-[16/10] lg:aspect-auto lg:h-[285px]">
+          <PhotoTile item={p(0)} onOpen={onOpen} />
+        </div>
+        <div className="col-span-2 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 lg:h-[285px]">
+          <div className="aspect-[4/3] lg:aspect-auto lg:h-[136px]">
+            <PhotoTile item={p(1)} onOpen={onOpen} />
+          </div>
+          <div className="aspect-[4/3] lg:aspect-auto lg:h-[136px]">
+            <PhotoTile item={p(2)} onOpen={onOpen} />
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 lg:grid-cols-12 gap-3">
+        <div className="col-span-1 lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[215px]">
+          <PhotoTile item={p(3)} onOpen={onOpen} />
+        </div>
+        <div className="col-span-1 lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[215px]">
+          <PhotoTile item={p(4)} onOpen={onOpen} />
+        </div>
+        <div className="col-span-2 lg:col-span-4 aspect-[16/9] lg:aspect-auto lg:h-[215px]">
+          <PhotoTile item={p(5)} onOpen={onOpen} />
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const MediaPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const editionFilter = searchParams.get('edition');
-  const [activeTab, setActiveTab] = useState<MediaTab>('all');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [openYear, setOpenYear] = useState<string | null>(() => editionFilter || '2026');
+  const [editionPages, setEditionPages] = useState<Record<string, number>>({});
+  const [lightboxState, setLightboxState] = useState<{
+    items: MediaGalleryItem[];
+    index: number;
+  } | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (editionFilter) {
+      setOpenYear(editionFilter);
+    }
+  }, [editionFilter]);
 
   const matchedEditionMeta = editionFilter
     ? PAST_EDITIONS.find((ed) => ed.year === editionFilter)
     : undefined;
 
-  const basePhotos =
-    activeTab === 'all'
-      ? MEDIA_ITEMS
-      : activeTab === 'Exhibition Floor' ||
-        activeTab === 'Conference' ||
-        activeTab === 'Venue & Entrance'
-      ? MEDIA_ITEMS.filter((i) => i.category === activeTab)
-      : [];
-
-  // When navigated from a specific year in TrackRecordAlbums, highlight that edition's cover plate first
-  const visiblePhotos = matchedEditionMeta
-    ? [
-        ...basePhotos.filter((p) => p.src === matchedEditionMeta.image),
-        ...basePhotos.filter((p) => p.src !== matchedEditionMeta.image),
-      ]
-    : basePhotos;
-
-  const showPhotos =
-    activeTab === 'all' ||
-    activeTab === 'Exhibition Floor' ||
-    activeTab === 'Conference' ||
-    activeTab === 'Venue & Entrance';
-  const showVideos = activeTab === 'all' || activeTab === 'videos';
-  const showPress = activeTab === 'all' || activeTab === 'press';
-
-  const handlePrev = () => {
-    if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex - 1 + MEDIA_ITEMS.length) % MEDIA_ITEMS.length);
-    }
+  const openEditionLightbox = (editionPhotos: MediaGalleryItem[], clickedItem: MediaGalleryItem) => {
+    const idx = editionPhotos.findIndex((p) => p.id === clickedItem.id);
+    setLightboxState({
+      items: editionPhotos,
+      index: idx >= 0 ? idx : 0,
+    });
   };
 
-  const handleNext = () => {
-    if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex + 1) % MEDIA_ITEMS.length);
-    }
+  const handlePrevLightbox = () => {
+    setLightboxState((prev) => {
+      if (!prev) return null;
+      return {
+        ...prev,
+        index: (prev.index - 1 + prev.items.length) % prev.items.length,
+      };
+    });
+  };
+
+  const handleNextLightbox = () => {
+    setLightboxState((prev) => {
+      if (!prev) return null;
+      return {
+        ...prev,
+        index: (prev.index + 1) % prev.items.length,
+      };
+    });
   };
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!lightboxState) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIndex(null);
-      if (e.key === 'ArrowLeft') handlePrev();
-      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'Escape') setLightboxState(null);
+      if (e.key === 'ArrowLeft') handlePrevLightbox();
+      if (e.key === 'ArrowRight') handleNextLightbox();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIndex]);
+  }, [lightboxState]);
 
-  const tabs: { id: MediaTab; label: string }[] = [
-    { id: 'all', label: 'All Media' },
-    { id: 'Exhibition Floor', label: 'Exhibition Floor' },
-    { id: 'Conference', label: 'IDMA Conference' },
-    { id: 'Venue & Entrance', label: 'Venue & Entrance' },
-    { id: 'videos', label: 'Videos' },
-    { id: 'press', label: 'Press & Coverage' },
-  ];
+  const stepEditionPage = (year: string, dir: 'prev' | 'next', totalPhotos: number, perPage: number) => {
+    const totalPages = Math.max(1, Math.ceil(totalPhotos / perPage));
+    setEditionPages((prev) => {
+      const current = prev[year] || 0;
+      const next =
+        dir === 'next' ? (current + 1) % totalPages : (current - 1 + totalPages) % totalPages;
+      return { ...prev, [year]: next };
+    });
+  };
+
+  const getSliceForPage = (
+    allPhotos: MediaGalleryItem[],
+    page: number,
+    perPage: number
+  ): MediaGalleryItem[] => {
+    if (allPhotos.length <= perPage) return allPhotos;
+    const start = (page * perPage) % allPhotos.length;
+    const result: MediaGalleryItem[] = [];
+    for (let i = 0; i < perPage; i++) {
+      result.push(allPhotos[(start + i) % allPhotos.length]);
+    }
+    return result;
+  };
+
+  const formatTwoDigit = (n: number) => String(n).padStart(2, '0');
 
   return (
-    <div className="bg-white text-slate-900 min-h-screen">
+    <div className="bg-white text-slate-900 min-h-screen overflow-x-clip">
       <SEO
         title="Media, Past Events Gallery & Press Coverage | PHARMAC SOUTH"
         description="Explore verified conference photos, technology showcases, event videos, and print/TV PR coverage dossiers from past editions of Pharmac South."
         canonical="https://pharmacsouth.com/media"
       />
 
-      {/* 1. PRESS ROOM HEADER */}
-      <section className="bg-pharma-warm border-b border-slate-200 py-14 sm:py-18">
-        <div className="editorial-container flex flex-col lg:flex-row lg:items-end justify-between gap-8 text-left">
-          <div className="max-w-2xl space-y-3">
-            <span className="editorial-kicker">Media &amp; Press Archive</span>
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-pharma-navy font-heading leading-[1.12]">
+      {/* 1. CLEAN EDITORIAL HEADER (Teal Secondary Band) */}
+      <section className="bg-pharma-teal text-white border-b border-pharma-teal-dark py-10 sm:py-14">
+        <div className="w-full max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-10 text-left">
+          <div className="max-w-3xl space-y-2.5">
+            <span className="editorial-kicker-light">Media &amp; Press Archive</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-white font-heading leading-[1.12]">
               Gallery, Broadcast Reach &amp; Press Dossiers
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-teal-50/95 leading-relaxed">
               Photographs from Chennai Trade Centre, IDMA (TNPKSB) seminars, video highlights, and
               audited print &amp; television coverage.
             </p>
           </div>
-
-          <div className="flex flex-wrap gap-8 text-left border-t lg:border-t-0 pt-4 lg:pt-0 border-slate-300">
-            <div>
-              <p className="text-xl font-bold text-pharma-navy font-heading tabular-nums">
-                ₹87,84,810
-              </p>
-              <p className="text-xs text-slate-500">2023 Print PR Value</p>
-            </div>
-            <div>
-              <p className="text-xl font-bold text-pharma-navy font-heading tabular-nums">
-                14 Channels
-              </p>
-              <p className="text-xs text-slate-500">2024 Live TV Coverage</p>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section className="editorial-container py-12 sm:py-14 space-y-14">
+      <section className="w-full max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-10">
         {matchedEditionMeta && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-pharma-crimson bg-pharma-ice px-5 py-4 text-left">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-l-2 border-pharma-crimson bg-pharma-ice px-5 py-3.5 text-left">
             <div>
               <p className="text-xs font-semibold text-pharma-cobalt">Selected Edition</p>
               <p className="text-base font-bold text-pharma-navy font-heading">
@@ -140,72 +335,162 @@ const MediaPage: React.FC = () => {
               onClick={() => setSearchParams({})}
               className="h-9 px-4 border border-slate-300 rounded-sm bg-white hover:border-pharma-navy text-xs font-semibold text-pharma-navy transition-colors"
             >
-              Show All Editions
+              Clear Filter
             </button>
           </div>
         )}
 
-        {/* Filter Bar */}
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setActiveTab(t.id)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-sm border transition-colors ${
-                activeTab === t.id
-                  ? 'bg-pharma-navy text-white border-pharma-navy'
-                  : 'bg-white text-slate-700 border-slate-300 hover:border-pharma-navy'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        {/* 2. YEAR-BY-YEAR EDITORIAL GALLERY ACCORDION (2026 -> 2014) */}
+        <div className="space-y-5 text-left">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="editorial-kicker">Edition Archives</span>
+                <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading mt-1">
+                  Pharmac South Through the Years (2026 &ndash; 2014)
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600">Select an edition year to view its gallery</p>
+            </div>
 
-        {/* 2. PHOTO GALLERY (Uniform 4:3 Grid) */}
-        {showPhotos && (
-          <div className="space-y-6 text-left">
-            <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading">
-              Exhibition &amp; Conference Photos ({visiblePhotos.length})
-            </h2>
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
+              {EDITIONS_DESC.map((ed, idx) => {
+                const isOpen = openYear === ed.year;
+                const editionTitle = ed.note.split('•')[0].trim();
+                const allEditionPhotos = getAllEditionPhotos(ed.image, idx);
+                const perPage = idx % 3 === 0 ? 9 : idx % 3 === 1 ? 7 : 6;
+                const currentPage = editionPages[ed.year] || 0;
+                const visiblePhotos = getSliceForPage(allEditionPhotos, currentPage, perPage);
+                const startPhotoIndex = (currentPage * perPage) % allEditionPhotos.length;
+                const [copy1, copy2] = getEditionCopy(ed.year, editionTitle, ed.dates);
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {visiblePhotos.map((item) => {
-                const idx = MEDIA_ITEMS.findIndex((m) => m.id === item.id);
                 return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    className="group text-left flex flex-col space-y-2.5"
-                  >
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100 rounded-sm">
-                      <img
-                        src={item.src}
-                        alt={item.caption}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="space-y-0.5">
-                      <span className="text-[11px] font-semibold text-pharma-cobalt block">
-                        {item.category}
+                  <div key={ed.year}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenYear(isOpen ? null : ed.year)}
+                      aria-expanded={isOpen}
+                      className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left group transition-colors"
+                    >
+                      <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                        <span
+                          className={`text-2xl sm:text-3xl font-bold font-heading tabular-nums transition-colors ${
+                            isOpen
+                              ? 'text-pharma-navy'
+                              : 'text-slate-700 group-hover:text-pharma-navy'
+                          }`}
+                        >
+                          {ed.year}
+                        </span>
+                        <span className="text-xs sm:text-sm text-slate-600 truncate">
+                          {editionTitle} &middot; {ed.dates}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                          isOpen
+                            ? 'border-pharma-navy bg-pharma-navy text-white'
+                            : 'border-slate-300 text-slate-600 group-hover:border-pharma-navy group-hover:text-pharma-navy'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                       </span>
-                      <p className="text-xs text-slate-700 line-clamp-2 leading-relaxed">
-                        {item.caption}
-                      </p>
-                    </div>
-                  </button>
+                    </button>
+
+                    {isOpen && (
+                      <div className="pb-8 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                        {/* Left Restrained Editorial Column (3 cols = 25% on desktop) */}
+                        <div className="lg:col-span-3 flex flex-col justify-between gap-6 py-1 text-left">
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-600 tracking-wide">
+                              {ed.dates} &middot; Chennai Trade Centre
+                            </p>
+                            <h3 className="text-3xl sm:text-[2.5rem] font-bold text-pharma-navy font-heading leading-[1.05] tabular-nums">
+                              {ed.year}
+                            </h3>
+                            <p className="text-xl sm:text-2xl font-normal text-slate-600 font-heading leading-tight">
+                              {editionTitle}
+                            </p>
+                          </div>
+
+                          <div className="space-y-4">
+                            <div className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                              <p>{copy1}</p>
+                              <p>{copy2}</p>
+                            </div>
+
+                            {/* Subtle Edition Image Navigation & Counter */}
+                            <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-200/80">
+                              <span
+                                className="text-xs font-medium text-slate-600 tabular-nums tracking-wide"
+                                aria-live="polite"
+                              >
+                                {formatTwoDigit(startPhotoIndex + 1)} /{' '}
+                                {formatTwoDigit(allEditionPhotos.length)}
+                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    stepEditionPage(ed.year, 'prev', allEditionPhotos.length, perPage)
+                                  }
+                                  aria-label={`Previous ${ed.year} photos`}
+                                  className="w-8 h-8 rounded-full border border-slate-300 bg-white hover:border-pharma-navy text-pharma-navy flex items-center justify-center transition-colors"
+                                >
+                                  <ChevronLeft className="w-4 h-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    stepEditionPage(ed.year, 'next', allEditionPhotos.length, perPage)
+                                  }
+                                  aria-label={`Next ${ed.year} photos`}
+                                  className="w-8 h-8 rounded-full border border-slate-300 bg-white hover:border-pharma-navy text-pharma-navy flex items-center justify-center transition-colors"
+                                >
+                                  <ChevronRight className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Right Substantial Asymmetric Gallery (9 cols = 75% on desktop, swipeable on mobile) */}
+                        <div
+                          className="lg:col-span-9 touch-pan-y"
+                          onTouchStart={(e) => {
+                            touchStartX.current = e.touches[0].clientX;
+                          }}
+                          onTouchEnd={(e) => {
+                            if (touchStartX.current === null) return;
+                            const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+                            touchStartX.current = null;
+                            if (Math.abs(deltaX) > 45) {
+                              stepEditionPage(
+                                ed.year,
+                                deltaX < 0 ? 'next' : 'prev',
+                                allEditionPhotos.length,
+                                perPage
+                              );
+                            }
+                          }}
+                        >
+                          <AsymmetricEditionGrid
+                            photos={visiblePhotos}
+                            variant={idx}
+                            onOpen={(clicked) => openEditionLightbox(allEditionPhotos, clicked)}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
           </div>
-        )}
 
         {/* 3. VIDEOS */}
-        {showVideos && (
-          <div className="space-y-6 text-left pt-2">
+        <div className="space-y-5 text-left pt-2">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
               <div>
                 <span className="editorial-kicker">Video Highlights</span>
@@ -224,14 +509,14 @@ const MediaPage: React.FC = () => {
               </a>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-6">
               {MEDIA_VIDEOS.map((vid) => (
                 <a
                   key={vid.id}
                   href={vid.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col space-y-3"
+                  className="group w-[80vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start flex flex-col space-y-3"
                 >
                   <div className="relative aspect-video bg-pharma-deep rounded-sm overflow-hidden">
                     <img
@@ -256,11 +541,9 @@ const MediaPage: React.FC = () => {
               ))}
             </div>
           </div>
-        )}
 
         {/* 4. PRESS & MEDIA COVERAGE */}
-        {showPress && (
-          <div className="space-y-10 text-left pt-2">
+        <div className="space-y-8 text-left pt-2">
             <div className="border-b border-slate-200 pb-4 space-y-1">
               <span className="editorial-kicker">Audited Press Coverage</span>
               <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading">
@@ -268,7 +551,7 @@ const MediaPage: React.FC = () => {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-6 lg:gap-8">
               {[
                 { year: '2025', data: MEDIA_COVERAGE_DATA[2025] },
                 { year: '2024', data: MEDIA_COVERAGE_DATA[2024] },
@@ -276,7 +559,7 @@ const MediaPage: React.FC = () => {
               ].map((entry) => (
                 <div
                   key={entry.year}
-                  className="border border-slate-200 rounded-sm p-6 flex flex-col justify-between space-y-5 bg-white"
+                  className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-sm p-5 sm:p-6 flex flex-col justify-between space-y-5 bg-white"
                 >
                   <div className="space-y-3">
                     <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
@@ -369,29 +652,31 @@ const MediaPage: React.FC = () => {
               </div>
             </div>
           </div>
-        )}
       </section>
 
-      {/* Lightbox */}
-      {lightboxIndex !== null && MEDIA_ITEMS[lightboxIndex] && (
+      {/* Edition-Scoped Lightbox */}
+      {lightboxState && lightboxState.items[lightboxState.index] && (
         <div
           className="fixed inset-0 z-[110] bg-pharma-deep/95 flex flex-col items-center justify-center p-4 sm:p-8"
-          onClick={() => setLightboxIndex(null)}
+          onClick={() => setLightboxState(null)}
         >
           <div
             className="w-full max-w-5xl flex items-center justify-between text-white pb-4 text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <span className="text-xs font-medium text-amber-300">
-                {MEDIA_ITEMS[lightboxIndex].category} &middot; {lightboxIndex + 1} /{' '}
-                {MEDIA_ITEMS.length}
+              <span className="text-xs font-medium text-amber-300 tabular-nums">
+                {lightboxState.items[lightboxState.index].category} &middot;{' '}
+                {formatTwoDigit(lightboxState.index + 1)} /{' '}
+                {formatTwoDigit(lightboxState.items.length)}
               </span>
-              <p className="text-sm font-medium mt-0.5">{MEDIA_ITEMS[lightboxIndex].caption}</p>
+              <p className="text-sm font-medium mt-0.5">
+                {lightboxState.items[lightboxState.index].caption}
+              </p>
             </div>
             <button
               type="button"
-              onClick={() => setLightboxIndex(null)}
+              onClick={() => setLightboxState(null)}
               className="w-9 h-9 flex items-center justify-center text-slate-300 hover:text-white rounded-sm border border-white/20"
               aria-label="Close lightbox"
             >
@@ -403,13 +688,13 @@ const MediaPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={MEDIA_ITEMS[lightboxIndex].src}
-              alt={MEDIA_ITEMS[lightboxIndex].caption}
+              src={lightboxState.items[lightboxState.index].src}
+              alt={lightboxState.items[lightboxState.index].caption}
               className="max-w-full max-h-[78vh] object-contain"
             />
             <button
               type="button"
-              onClick={handlePrev}
+              onClick={handlePrevLightbox}
               className="absolute left-2 sm:-left-6 top-1/2 -translate-y-1/2 w-10 h-10 bg-pharma-navy/90 hover:bg-pharma-crimson text-white flex items-center justify-center rounded-sm border border-white/25 transition-colors"
               aria-label="Previous photo"
             >
@@ -417,7 +702,7 @@ const MediaPage: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={handleNext}
+              onClick={handleNextLightbox}
               className="absolute right-2 sm:-right-6 top-1/2 -translate-y-1/2 w-10 h-10 bg-pharma-navy/90 hover:bg-pharma-crimson text-white flex items-center justify-center rounded-sm border border-white/25 transition-colors"
               aria-label="Next photo"
             >

@@ -117,11 +117,6 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                 </Link>
               </li>
               <li>
-                <Link to="/collaborate" className="text-slate-300 hover:text-white transition-colors">
-                  Collaborate
-                </Link>
-              </li>
-              <li>
                 <Link to="/media" className="text-slate-300 hover:text-white transition-colors">
                   Media &amp; Press
                 </Link>

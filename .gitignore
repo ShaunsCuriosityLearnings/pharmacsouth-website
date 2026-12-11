@@ -22,3 +22,7 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Raw source logo archives (web-ready logos live in public/assets/logos/)
+PHARMAC SOUTH-Exb-Logo-All/
+PHARMAC SOUTH-Best-Logos/
