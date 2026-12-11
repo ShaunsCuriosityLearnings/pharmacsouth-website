@@ -395,7 +395,7 @@ export const MEDIA_COVERAGE_DATA = {
     ],
   },
   2024: {
-    summary: 'Extensive coverage across 8 print publications totaling 1,112 sq. cm and ₹38,71,960 in PR value, 14 live TV channels, and 10 online publications.',
+    summary: 'Extensive coverage across 8 print publications, 14 live TV channels, and 10 online publications.',
     pdf: '/assets/pdfs/media-coverage-2024.pdf',
     prValue: '₹38,71,960',
     printPublications: [
@@ -415,9 +415,9 @@ export const MEDIA_COVERAGE_DATA = {
     ],
   },
   2023: {
-    summary: '13 print entries across major dailies totaling ₹87,84,810 in PR value, plus 22 online media coverages including The Times of India, Dinamalar, and Pharma Biz India.',
+    summary: '13 print entries across major dailies, plus 22 online media coverages including The Times of India, Dinamalar, and Pharma Biz India.',
     pdf: '/assets/pdfs/media-coverage-2023.pdf',
-    prValue: '₹87,84,810',
+
   },
 };
 

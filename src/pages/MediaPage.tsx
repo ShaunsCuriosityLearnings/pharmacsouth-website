@@ -566,12 +566,8 @@ const MediaPage: React.FC = () => {
                       <span className="text-lg font-bold text-pharma-navy font-heading">
                         {entry.year} Edition
                       </span>
-                      {'prValue' in entry.data && entry.data.prValue ? (
-                        <span className="text-xs font-semibold text-pharma-crimson tabular-nums">
-                          PR Value: {entry.data.prValue}
-                        </span>
-                      ) : (
-                        <span className="text-xs font-semibold text-pharma-cobalt">
+                      {entry.year === '2025' && (
+                        <span className="text-xs font-semibold text-pharma-teal">
                           The Hindu &amp; PharmaBiz
                         </span>
                       )}
@@ -580,9 +576,10 @@ const MediaPage: React.FC = () => {
                       {entry.data.summary}
                     </p>
 
-                    {'highlights' in entry.data && entry.data.highlights && (
-                      <ul className="pt-1 space-y-1.5 text-xs text-slate-700">
-                        {entry.data.highlights.map((hl) => (
+                    {'highlights' in entry.data &&
+                      Array.isArray(entry.data.highlights) && (
+                        <ul className="pt-1 space-y-1.5 text-xs text-slate-700">
+                          {entry.data.highlights.map((hl: string) => (
                           <li key={hl} className="flex items-start gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-pharma-cobalt shrink-0 mt-1.5" />
                             <span>{hl}</span>
@@ -605,51 +602,14 @@ const MediaPage: React.FC = () => {
               ))}
             </div>
 
-            {/* 2024 Audited Print Table & TV Channels */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7 border border-slate-200 rounded-sm bg-white overflow-hidden">
-                <div className="px-5 py-3.5 bg-pharma-ice border-b border-slate-200 flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-pharma-navy font-heading">
-                    2024 Print Publication Coverage
-                  </h3>
-                  <span className="text-xs font-semibold text-slate-600 tabular-nums">
-                    1,112 sq. cm
-                  </span>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-200 text-slate-500">
-                      <tr>
-                        <th className="py-2.5 px-4 font-semibold">Publication</th>
-                        <th className="py-2.5 px-4 font-semibold">Date</th>
-                        <th className="py-2.5 px-4 font-semibold text-right">Space (sq.cm)</th>
-                        <th className="py-2.5 px-4 font-semibold text-right">PR Value</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {MEDIA_COVERAGE_DATA[2024].printPublications.map((pub) => (
-                        <tr key={pub.name} className="hover:bg-slate-50">
-                          <td className="py-2.5 px-4 font-semibold text-pharma-navy">{pub.name}</td>
-                          <td className="py-2.5 px-4 text-slate-500 tabular-nums">{pub.date}</td>
-                          <td className="py-2.5 px-4 text-right tabular-nums">{pub.sqCm}</td>
-                          <td className="py-2.5 px-4 font-semibold text-pharma-cobalt text-right tabular-nums">
-                            {pub.prValue}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 bg-pharma-ice rounded-sm p-6 space-y-4">
-                <h3 className="text-base font-bold text-pharma-navy font-heading">
-                  14 Live Television News Channels (2024)
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {MEDIA_COVERAGE_DATA[2024].tvChannels.join(' · ')}
-                </p>
-              </div>
+            {/* 2024 TV Channels */}
+            <div className="bg-pharma-ice rounded-sm p-6 space-y-3">
+              <h3 className="text-base font-bold text-pharma-navy font-heading">
+                14 Live Television News Channels (2024)
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {MEDIA_COVERAGE_DATA[2024].tvChannels.join(' · ')}
+              </p>
             </div>
           </div>
       </section>
