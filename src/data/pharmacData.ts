@@ -97,11 +97,11 @@ export const EVENT_DETAILS = {
 
 /**
  * Centralized record of date/copy discrepancies observed during the audit of pharmacsouth.com.
- * Primary hero & visitor registration use 08–09 July 2027; subpages on the legacy WordPress
+ * Primary hero & visitor registration use 09–10 July 2027; subpages on the legacy WordPress
  * site contained conflicting 2025 and June 2026 dates. Flagged here for organizer confirmation.
  */
 export const DATA_DISCREPANCY_NOTES = [
-  'Homepage hero, countdown, and Visitor Registration state 08–09 July 2027 (standardized across this site).',
+  'Homepage hero, countdown, and Visitor Registration state 09–10 July 2027 (standardized across this site).',
   'Legacy WordPress Exhibitor page and 2026 Brochure PDF reference 4th & 5th June 2026 (11th Edition).',
   'Legacy WordPress Sponsorships page still referenced July 4–5, 2025 (10th Anniversary Edition).',
   'Speaker names and team profiles on the legacy WordPress site contained unreplaced template placeholders and have been omitted rather than fabricated.',
