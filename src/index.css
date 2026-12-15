@@ -117,15 +117,15 @@
 }
 
 .animate-marquee-logos-left {
-  animation: marquee-left 440s linear infinite;
+  animation: marquee-left 250s linear infinite;
 }
 
 .animate-marquee-logos-right {
-  animation: marquee-right 480s linear infinite;
+  animation: marquee-right 275s linear infinite;
 }
 
 .animate-marquee-logos-left-slow {
-  animation: marquee-left 520s linear infinite;
+  animation: marquee-left 300s linear infinite;
 }
 
 .marquee-row:hover .animate-marquee-left,
@@ -221,4 +221,45 @@
   .mobile-scroll-row-md {
     scroll-behavior: auto;
   }
+
+  .animate-logo-to-header {
+    animation: none !important;
+  }
+}
+
+@keyframes logo-to-header {
+  0% {
+    opacity: 0;
+    transform: translate(calc(50vw - 50% - 1rem), 34vh) scale(2.4);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(50vw - 50% - 1rem), 34vh) scale(2.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  @keyframes logo-to-header {
+    0% {
+      opacity: 0;
+      transform: translate(calc(50vw - 50% - 2.5rem), 36vh) scale(3.8);
+    }
+    30% {
+      opacity: 1;
+      transform: translate(calc(50vw - 50% - 2.5rem), 36vh) scale(3.8);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+  }
+}
+
+.animate-logo-to-header {
+  animation: logo-to-header 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
 }

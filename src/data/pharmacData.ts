@@ -71,17 +71,16 @@ export const EVENT_DETAILS = {
   dates: '09 – 10 July 2027',
   startDateISO: '2027-07-09T10:00:00+05:30',
   timings: '10:00 AM – 6:00 PM IST',
-  venue: 'Hall 3A & 3B, Chennai Trade Centre (CTC Complex)',
+  venue: 'Hall 3, Chennai Trade Centre (CTC Complex)',
   venueAddress: 'Nandambakkam, Chennai – 600089, Tamil Nadu, India',
   venueMapUrl: 'https://maps.app.goo.gl/LRiWRYNTHyNTAjRa9',
   organizer: 'Orbit Exhibitions Pvt. Ltd.',
   organizerWebsite: 'https://orbitexhibitions.com/',
   organizerAddress: '103, Navyug Industrial Estate, T. J. Road, Sewri (W), Mumbai – 400 015',
-  associationPartner: "Indian Drug Manufacturers' Association (IDMA) – TNPKSB",
+  associationPartner: "Indian Drug Manufacturers' Association — IDMA (TNPKSB)",
   founderName: 'Mr. Rupen Vikamsey',
   founderTitle: 'Managing Director, Orbit Exhibitions Pvt. Ltd.',
   email: 'info@orbitexhibitions.com',
-  phone: '+91 9322037955',
   social: {
     linkedin: 'https://www.linkedin.com/company/orbit-exhibitions/',
     youtube: 'https://www.youtube.com/@orbitexhibitions7463',
@@ -108,24 +107,25 @@ export const DATA_DISCREPANCY_NOTES = [
 ];
 
 export const KEY_METRICS = [
-  { value: '200+', label: 'Exhibitors', detail: 'Pharma, Nutra, Machinery & CDMO' },
-  { value: '5,000 sqm', label: '', detail: 'Hall 3A & 3B, Chennai Trade Centre' },
-  { value: '10,000+', label: 'B2B Visitors', detail: 'Decision-Makers, R&D & Procurement' },
-  { value: 'IDMA Conference', label: 'TNPKSB', detail: 'Conference of Knowledge & Innovation' },
+  { value: '150+', label: 'Exhibitors', detail: 'Pharma, Nutra, Machinery & CDMO' },
+  { value: '4,000+', label: 'Visitors', detail: 'Decision-Makers, R&D & Procurement' },
+  { value: '5,000 sqm', label: 'AC Hall', detail: 'Hall 3, Chennai Trade Centre' },
+  { value: 'Exclusive Conference', label: 'by IDMA (TNPKSB)', detail: 'Conference of Knowledge & Innovation' },
 ];
 
 export const STALL_RATES = {
   shellPerSqm: 11500,
   barePerSqm: 11000,
   gstRate: 0.18,
-  sizes: [9, 12, 18, 36, 72],
+  sizes: [9, 12, 18, 24, 36],
   builtUpInclusions: [
-    'Partition walls with neighboring booths',
-    'Wall-to-wall stand carpeting',
-    '1 table, 2 chairs, and 1 waste bin',
-    'Standard English fascia with exhibitor name (excluding logo)',
-    '1 spotlight for every 3 sqm',
-    'One 15-amp power socket',
+    'A standard octanorm shell scheme with rear & side walls',
+    'Stand no. and company name on fascia',
+    'Wall-to-wall carpeting inside stall',
+    '1 Power point (5 amps)',
+    '1 standard table & 2 standard chairs',
+    '3 Spot lights',
+    '1 Waste bin',
   ],
 };
 
@@ -349,37 +349,37 @@ export const PAST_EDITIONS = [
   { year: '2018', dates: '06th & 07th July, 2018', note: '4th Edition', image: '/assets/images/5-1.webp' },
   { year: '2019', dates: '28th & 29th June, 2019', note: '5th Edition', image: '/assets/images/pavilion-03.jpg' },
   { year: '2020', dates: '12th & 13th June, 2020', note: '6th Edition', image: '/assets/images/pavilion-04.jpg' },
-  { year: '2022', dates: '08th & 09th July, 2022', note: '7th Edition', image: '/assets/images/9-1.webp' },
-  { year: '2023', dates: '14th & 15th July, 2023', note: '8th Edition • 170+ Exhibitors', image: '/assets/images/4-1.webp' },
-  { year: '2024', dates: '24th & 25th May, 2024', note: '9th Edition • 147 Exhibitors', image: '/assets/images/pavilion-05.jpg' },
-  { year: '2025', dates: '04th & 05th July, 2025', note: '10th Anniversary Edition', image: '/assets/images/1-1.webp' },
+  { year: '2022', dates: '08th & 09th July, 2022', note: '7th Edition', image: '/assets/images/editions/2022/01.jpg' },
+  { year: '2023', dates: '14th & 15th July, 2023', note: '8th Edition • 170+ Exhibitors', image: '/assets/images/editions/2023/03.jpg' },
+  { year: '2024', dates: '24th & 25th May, 2024', note: '9th Edition • 147 Exhibitors', image: '/assets/images/editions/2024/01.jpg' },
+  { year: '2025', dates: '04th & 05th July, 2025', note: '10th Anniversary Edition', image: '/assets/images/editions/2025/01.jpg' },
   { year: '2026', dates: '04th & 05th June, 2026', note: '11th Edition • Post-Show Report Available', image: '/assets/images/10-1.webp' },
 ];
 
 export const VERIFIED_TESTIMONIALS = [
   {
-    company: 'Akums Drugs & Pharmaceuticals Ltd',
-    quote: "We at Akums take this opportunity to thank IDMA & Orbit for organizing such a great exhibition along with conference. We are associated with Orbit Team & Pharmac South since 2014. We have good leads and quality visitors during the show.",
+    company: 'Herbo Nutra',
+    quote: "We have been in a long standing partnership with Pharmac South since years and all I'd have to say is the exposure has been great.",
   },
   {
-    company: 'Rehoboth Enviro Systems Pvt Ltd',
-    quote: "This is our 4th edition of Pharmac South exhibiting. The response was good with quite good prospects received. Very good opportunity to network with the industry.",
+    company: 'Allyone',
+    quote: "We have been coming to Pharmac South for years and the experience has always been fullfiling. Hope to see it grow more over the years!",
   },
   {
-    company: 'R.K. Dewan & Co.',
-    quote: "We would like to convey our sense of gratitude to platforms such as Pharmac South and their organizers. It is essential and a pleasure to meet various stakeholders of innovation to understand their needs, challenges, and opportunities.",
+    company: 'Rehoboth',
+    quote: "It's always a great exposure at Pharmac South. Good for meeting new potential clients and networking.",
   },
   {
-    company: 'MM Pharma',
-    quote: "We are a regular exhibitor of Pharmac South since the 1st Edition. This year's show was excellent with quality and quantity of visitors from all over India. Thanks to IDMA TNPKSB & Orbit Exhibitions.",
+    company: 'Sathwin',
+    quote: "Pharmac South is the best platform for people who want growth in their career. Participating in exhibitions like these makes the company grow, because you get to see your competition and make your network larger.",
   },
   {
-    company: 'SS Pharma',
-    quote: "Good experience to meet new and existing customers with excellent quality of visitors.",
+    company: 'Ipsons',
+    quote: "We have been coming to Pharmac South for years now and the exhibition has always met our expectation. We are already looking forward to the next year.",
   },
   {
-    company: 'Neo Science',
-    quote: "Excellent services & exhibition nicely organized. Good number of visitors visited our stall and we will increase our stall size next year.",
+    company: 'Labtop',
+    quote: "My father has been participating in Pharmac South for years and I'm the second generation participating. The event has been Interesting, we met and intaracted with a lot of potential clients and hope to see this exhibition grow further down the lane.",
   },
 ];
 
@@ -449,13 +449,13 @@ export const FAQS: FaqItem[] = [
     category: 'Visitors',
   },
   {
-    q: 'How much does an exhibition stall cost?',
-    a: 'Shell Space is INR 11,500/- per sqm and Bare Space is INR 11,000/- per sqm (+ 18% GST). Eligible MSMEs may also apply for reimbursement under the Ministry of MSME PMS Scheme (subject to official government norms).',
+    q: 'What stall options are available at Pharmac South 2027?',
+    a: 'Shell Space (minimum 9 sqm) includes a standard octanorm shell scheme with rear and side walls, fascia, carpeting, 1 power point (5 amps), 1 table, 2 chairs, 3 spotlights, and 1 waste bin. Bare Space (minimum 18 sqm) provides open floor space for custom stand construction. Submit an exhibitor enquiry for floor plan and tariff details.',
     category: 'Exhibitors',
   },
   {
     q: 'What are the exhibition dates, timings, and venue?',
-    a: 'Pharmac South 2027 takes place on 09 – 10 July 2027 from 10:00 AM to 6:00 PM IST at Hall 3A & 3B, Chennai Trade Centre, Nandambakkam, Chennai – 600089.',
+    a: 'Pharmac South 2027 takes place on 09 – 10 July 2027 from 10:00 AM to 6:00 PM IST at Hall 3, Chennai Trade Centre, Nandambakkam, Chennai – 600089.',
     category: 'General',
   },
 ];

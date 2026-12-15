@@ -76,7 +76,7 @@ export const VisitorRoleMarquee: React.FC<VisitorRoleMarqueeProps> = ({
             30 Decision-Maker Profiles Across the Southern Pharma Corridor
           </h2>
           <p className="text-sm sm:text-[15px] text-slate-700 max-w-2xl leading-relaxed">
-            10,000+ verified managing directors, plant heads, formulation scientists, QA/QC heads,
+            4,000+ verified managing directors, plant heads, formulation scientists, QA/QC heads,
             and procurement managers from Tamil Nadu, Telangana, Karnataka, Andhra Pradesh, and
             Kerala.
           </p>
@@ -88,7 +88,7 @@ export const VisitorRoleMarquee: React.FC<VisitorRoleMarqueeProps> = ({
             onClick={onOpenVisitorModal}
             className="h-10 px-5 rounded-sm bg-pharma-teal hover:bg-pharma-teal-dark text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
           >
-            <span>Claim Trade Visitor Pass</span>
+            <span>Visitor Registration</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
           {!hideGuidelinesLink && (

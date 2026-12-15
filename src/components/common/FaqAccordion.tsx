@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Plus, Minus, PhoneCall, Mail, ArrowUpRight } from 'lucide-react';
+import { Search, Plus, Minus, Mail, ArrowUpRight } from 'lucide-react';
 import { EVENT_DETAILS, FaqItem } from '../../data/pharmacData';
 
 interface FaqAccordionProps {
@@ -57,13 +57,6 @@ const FaqAccordion: React.FC<FaqAccordionProps> = ({
             </div>
 
             <div className="space-y-2 pt-3 border-t border-white/20 text-xs sm:text-[13px] text-white">
-              <a
-                href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-2 hover:text-amber-300 transition-colors tabular-nums"
-              >
-                <PhoneCall className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span className="font-semibold">{EVENT_DETAILS.phone}</span>
-              </a>
               <a
                 href={`mailto:${EVENT_DETAILS.email}`}
                 className="flex items-center gap-2 hover:text-amber-300 transition-colors"

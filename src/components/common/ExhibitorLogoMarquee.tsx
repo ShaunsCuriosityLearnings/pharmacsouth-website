@@ -12,11 +12,11 @@ interface ExhibitorLogoMarqueeProps {
 }
 
 const LogoSlot: React.FC<{ item: ExhibitorLogoAsset }> = ({ item }) => (
-  <div className="shrink-0 w-40 sm:w-48 h-20 px-4 py-2.5 bg-white border border-slate-200/80 rounded-sm flex items-center justify-center select-none">
+  <div className="shrink-0 h-16 sm:h-20 md:h-[88px] px-2 flex items-center justify-center select-none">
     <img
       src={item.logoUrl}
       alt={item.name}
-      className="max-h-12 sm:max-h-14 w-auto max-w-full object-contain"
+      className="h-[52px] sm:h-[64px] md:h-[72px] w-auto max-w-[190px] sm:max-w-[220px] object-contain"
       loading="lazy"
       decoding="async"
     />
@@ -31,7 +31,7 @@ const MarqueeRow: React.FC<{
 
   return (
     <div className="marquee-row relative overflow-hidden py-1">
-      <div className={`flex w-max gap-3.5 ${animationClass}`}>
+      <div className={`flex w-max items-center gap-6 sm:gap-10 ${animationClass}`}>
         {repeated.map((item, idx) => (
           <LogoSlot key={`${item.name}-${idx}`} item={item} />
         ))}
@@ -44,7 +44,7 @@ export const ExhibitorLogoMarquee: React.FC<ExhibitorLogoMarqueeProps> = ({
   onOpenExhibitorModal,
   kicker,
   title,
-  ctaLabel = 'Join 200+ Exhibitors',
+  ctaLabel = 'Join 150+ Exhibitors',
   compact = false,
   bgClassName = 'bg-white',
 }) => {
@@ -64,7 +64,7 @@ export const ExhibitorLogoMarquee: React.FC<ExhibitorLogoMarqueeProps> = ({
         <div>
           {kicker && <span className="editorial-kicker mb-1">{kicker}</span>}
           <p className={title ? 'text-xl sm:text-2xl font-bold text-pharma-navy font-heading' : 'text-sm font-medium text-slate-700'}>
-            {title || 'Participating exhibitors, associations & ecosystem partners'}
+            {title || 'Leading exhibitors, associations & ecosystem partners'}
           </p>
         </div>
         {onOpenExhibitorModal && (
@@ -79,7 +79,7 @@ export const ExhibitorLogoMarquee: React.FC<ExhibitorLogoMarqueeProps> = ({
         )}
       </div>
 
-      <div className="relative space-y-2">
+      <div className="relative space-y-3 sm:space-y-4">
         <div className={`pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r ${fadeFrom} to-transparent z-10`} />
         <div className={`pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l ${fadeFrom} to-transparent z-10`} />
 

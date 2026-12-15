@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, MapPin, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { EVENT_DETAILS } from '../../data/pharmacData';
 import { submitLead } from '../../services/leadService';
 import { isValidEmail } from '../../utils/validation';
@@ -54,15 +54,14 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               <img
                 src="/assets/images/pharmac_south_logo_dark.webp"
                 alt="PHARMAC SOUTH — 12th Edition"
-                className="h-11 w-auto object-contain"
+                className="h-14 sm:h-16 w-auto object-contain"
               />
             </Link>
 
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              {EVENT_DETAILS.dates} &middot; South India&apos;s premier Pharmaceutical,
-              Nutraceutical &amp; Contract Manufacturing Exhibition organized by{' '}
-              <span className="text-white font-medium">{EVENT_DETAILS.organizer}</span> in
-              association with{' '}
+              South India&apos;s leading B2B exhibition for Pharmaceutical, Nutraceutical and
+              Contract Manufacturing, jointly organized by{' '}
+              <span className="text-white font-medium">{EVENT_DETAILS.organizer}</span> and{' '}
               <span className="text-white font-medium">{EVENT_DETAILS.associationPartner}</span>.
             </p>
 
@@ -73,15 +72,6 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                   <p className="text-white font-semibold">{EVENT_DETAILS.venue}</p>
                   <p className="text-slate-400 mt-0.5">{EVENT_DETAILS.venueAddress}</p>
                 </div>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <a
-                  href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
-                  className="hover:text-white transition-colors tabular-nums"
-                >
-                  {EVENT_DETAILS.phone}
-                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -156,16 +146,6 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
                 </a>
               </li>
               <li>
-                <Link to="/visit" className="text-slate-300 hover:text-white transition-colors">
-                  VIP Visitor Invite Hub
-                </Link>
-              </li>
-              <li>
-                <Link to="/invitegenerator" className="text-slate-300 hover:text-white transition-colors">
-                  Exhibitor Invite Generator
-                </Link>
-              </li>
-              <li>
                 <Link to="/contact-us" className="text-slate-300 hover:text-white transition-colors">
                   Contact Secretariat
                 </Link>
@@ -173,14 +153,13 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
             </ul>
           </div>
 
-          {/* Trade Briefings */}
+          {/* Updates */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-              Exhibition Updates
+              Receive Exhibition &amp; Conference Updates
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Receive floor plan releases, IDMA (TNPKSB) seminar agendas, and visitor registration
-              notices.
+              Receive exhibition updates, conferences, seminars, and speakers updates.
             </p>
             <form onSubmit={handleNewsletterSubmit} className="space-y-2">
               <div className="flex">

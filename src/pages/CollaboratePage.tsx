@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Minus, PhoneCall, Mail, ArrowUpRight } from 'lucide-react';
+import { Check, Minus, Mail, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import {
   EVENT_DETAILS,
@@ -225,15 +225,8 @@ const CollaboratePage: React.FC<CollaboratePageProps> = ({ onOpenModal }) => {
                 href={`mailto:${EVENT_DETAILS.email}`}
                 className="h-10 px-4 bg-white border border-slate-300 hover:border-pharma-navy font-semibold text-pharma-navy rounded-sm inline-flex items-center gap-2 transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-pharma-cobalt" />
+                <Mail className="w-3.5 h-3.5 text-pharma-teal" />
                 <span>{EVENT_DETAILS.email}</span>
-              </a>
-              <a
-                href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
-                className="h-10 px-4 bg-pharma-navy hover:bg-pharma-deep text-white font-semibold rounded-sm inline-flex items-center gap-2 transition-colors tabular-nums"
-              >
-                <PhoneCall className="w-3.5 h-3.5 text-amber-300" />
-                <span>{EVENT_DETAILS.phone}</span>
               </a>
             </div>
           </div>

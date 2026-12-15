@@ -82,7 +82,7 @@ export async function submitLead(data: LeadSubmissionData): Promise<LeadSubmissi
         success: false,
         error:
           result.error ||
-          'Lead submission service is not configured or temporarily unavailable. Please email info@orbitexhibitions.com or call +91 9322037955.',
+          'Lead submission service is not configured or temporarily unavailable. Please email info@orbitexhibitions.com.',
       };
     }
 
@@ -116,7 +116,7 @@ export async function submitLead(data: LeadSubmissionData): Promise<LeadSubmissi
     const msg = err instanceof Error ? err.message : 'Network error';
     return {
       success: false,
-      error: `Unable to reach the submission server (${msg}). Please contact info@orbitexhibitions.com or +91 9322037955.`,
+      error: `Unable to reach the submission server (${msg}). Please contact info@orbitexhibitions.com.`,
     };
   }
 }

@@ -33,11 +33,11 @@ const TrackedVisitPage: React.FC = () => {
         canonical={`https://pharmacsouth.com${slug ? `/visit/${slug}` : '/visit'}`}
       />
 
-      <section className="bg-pharma-navy text-white py-14 sm:py-18 border-b border-white/10">
+      <section className="bg-pharma-teal text-white py-10 sm:py-14 border-b border-pharma-teal-dark">
         <div className="editorial-container space-y-4 text-left">
           <p className="editorial-kicker-light inline-flex items-center gap-2">
             <Award className="w-3.5 h-3.5 text-amber-300" />
-            <span>Official Trade Visitor Invitation</span>
+            <span>Visitor Registration</span>
           </p>
 
           <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold font-heading tracking-tight max-w-3xl leading-[1.12]">
@@ -66,7 +66,7 @@ const TrackedVisitPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="bg-pharma-warm section-pad">
+      <section className="bg-pharma-ice section-pad">
         <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start text-left">
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4 border-t border-slate-300 pt-5">
@@ -75,16 +75,16 @@ const TrackedVisitPage: React.FC = () => {
               </h2>
               <ul className="space-y-3 text-sm text-slate-700">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-pharma-cobalt shrink-0 mt-1" />
-                  <span>Full 2-day access to Hall 3A &amp; 3B exhibition floor</span>
+                  <Check className="w-4 h-4 text-pharma-teal shrink-0 mt-1" />
+                  <span>Full 2-day access to Hall 3 exhibition floor</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-pharma-cobalt shrink-0 mt-1" />
-                  <span>Complimentary admission to IDMA TNPKSB technical seminars</span>
+                  <Check className="w-4 h-4 text-pharma-teal shrink-0 mt-1" />
+                  <span>Complimentary admission to IDMA (TNPKSB) conference</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-pharma-cobalt shrink-0 mt-1" />
-                  <span>Direct B2B meetings with 200+ machinery, CDMO &amp; API exhibitors</span>
+                  <Check className="w-4 h-4 text-pharma-teal shrink-0 mt-1" />
+                  <span>Direct B2B meetings with 150+ pharmaceutical, nutraceutical &amp; contract manufacturing exhibitors</span>
                 </li>
               </ul>
             </div>
@@ -117,7 +117,7 @@ const TrackedVisitPage: React.FC = () => {
                   ? `Invited via ${displayHost}. Complete the form below for express badge confirmation.`
                   : 'Complete the form below for express visitor pass confirmation.'
               }
-              submitLabel="Claim Complimentary Visitor Pass"
+              submitLabel="Visitor Registration"
             />
           </div>
         </div>

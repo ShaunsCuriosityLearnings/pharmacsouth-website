@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   ArrowRight,
   Mail,
-  Phone,
 } from 'lucide-react';
 import { submitLead, HEARD_ABOUT_OPTIONS } from '../../services/leadService';
 import { validateRegistrationFields } from '../../utils/validation';
@@ -59,6 +58,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
   const [sponsorshipPackage, setSponsorshipPackage] = useState(
     SPONSORSHIP_TIERS[0]?.name || 'Gold Sponsorship'
   );
+  const [sponsorshipInterest, setSponsorshipInterest] = useState('');
   const [heardFrom, setHeardFrom] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -99,7 +99,12 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
       city: city.trim() || undefined,
       stallSize: category === 'exhibitor' ? `${stallSize} sqm` : undefined,
       stallType: category === 'exhibitor' ? stallType : undefined,
-      sponsorshipPackage: category === 'sponsorship' ? sponsorshipPackage : undefined,
+      sponsorshipPackage:
+        category === 'sponsorship'
+          ? sponsorshipPackage
+          : category === 'exhibitor' && sponsorshipInterest
+            ? sponsorshipInterest
+            : undefined,
       heardFrom: heardFrom || undefined,
       message: message.trim() || undefined,
     });
@@ -110,7 +115,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
     } else {
       setSubmitError(
         result.error ||
-          `Unable to submit right now. Please contact ${EVENT_DETAILS.email} or ${EVENT_DETAILS.phone}.`
+          `Unable to submit right now. Please contact ${EVENT_DETAILS.email}.`
       );
     }
   };
@@ -134,7 +139,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
     (isVisitor
       ? `Register for your complimentary fast-track trade badge (${EVENT_DETAILS.dates}, Chennai Trade Centre).`
       : isExhibitor
-      ? 'Select your preferred footprint in Hall 3A & 3B and request floor plan options.'
+      ? 'Select your preferred footprint in Hall 3 and request floor plan options.'
       : isSponsorship
       ? 'Request Gold, Silver, and On-Site Branding deliverables.'
       : 'Send your enquiry directly to the Orbit Exhibitions & IDMA coordination desk.');
@@ -222,7 +227,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
               href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
                 'Pharmac South 2027 — Pharma, Nutra & CDMO Exhibition'
               )}&dates=20270709T043000Z/20270710T123000Z&details=${encodeURIComponent(
-                'Pharmac South 2027 at Hall 3A & 3B, Chennai Trade Centre. https://pharmacsouth.com'
+                'Pharmac South 2027 at Hall 3, Chennai Trade Centre. https://pharmacsouth.com'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -324,6 +329,26 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                   ))}
                 </div>
               </div>
+              <div>
+                <label className="block text-xs font-semibold text-pharma-navy mb-1.5">
+                  Sponsorship Interest (Optional)
+                </label>
+                <select
+                  value={sponsorshipInterest}
+                  onChange={(e) => setSponsorshipInterest(e.target.value)}
+                  className="w-full h-10 px-3 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-pharma-teal"
+                >
+                  <option value="">Stall Space Only</option>
+                  {SPONSORSHIP_TIERS.map((tier) => (
+                    <option key={tier.id} value={tier.name}>
+                      {tier.name}
+                    </option>
+                  ))}
+                  <option value="On-Site & Conference Branding">
+                    On-Site &amp; Conference Branding (Lanyards / Gates / Bags)
+                  </option>
+                </select>
+              </div>
             </div>
           )}
 
@@ -335,11 +360,11 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
               <select
                 value={sponsorshipPackage}
                 onChange={(e) => setSponsorshipPackage(e.target.value)}
-                className="w-full h-11 px-3.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-pharma-cobalt"
+                className="w-full h-11 px-3.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-pharma-teal"
               >
                 {SPONSORSHIP_TIERS.map((tier) => (
                   <option key={tier.id} value={tier.name}>
-                    {tier.name} ({tier.priceDisplay})
+                    {tier.name}
                   </option>
                 ))}
                 <option value="Add-On Brand Advertising">
@@ -537,28 +562,13 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
             href={`mailto:${EVENT_DETAILS.email}`}
             className="flex items-center gap-3.5 group"
           >
-            <span className="w-10 h-10 rounded-xl bg-pharma-cobalt text-white flex items-center justify-center shrink-0 shadow-sm">
+            <span className="w-10 h-10 rounded-xl bg-pharma-teal text-white flex items-center justify-center shrink-0 shadow-sm">
               <Mail className="w-4 h-4" />
             </span>
             <div>
               <p className="text-xs text-slate-500">E-mail</p>
-              <p className="text-sm font-semibold text-pharma-navy group-hover:text-pharma-cobalt transition-colors">
+              <p className="text-sm font-semibold text-pharma-navy group-hover:text-pharma-teal transition-colors">
                 {EVENT_DETAILS.email}
-              </p>
-            </div>
-          </a>
-
-          <a
-            href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
-            className="flex items-center gap-3.5 group"
-          >
-            <span className="w-10 h-10 rounded-xl bg-pharma-navy text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Phone className="w-4 h-4" />
-            </span>
-            <div>
-              <p className="text-xs text-slate-500">Phone number</p>
-              <p className="text-sm font-semibold text-pharma-navy group-hover:text-pharma-cobalt transition-colors tabular-nums">
-                {EVENT_DETAILS.phone}
               </p>
             </div>
           </a>

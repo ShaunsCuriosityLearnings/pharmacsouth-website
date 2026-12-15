@@ -15,7 +15,7 @@ const BASE_URL = 'https://pharmacsouth.com';
 export const SEO: React.FC<SEOProps> = ({
   title,
   description = "Pharmac South — South India's Premier Pharmaceutical, Nutraceutical & Contract Manufacturing Exhibition & Conference at Chennai Trade Centre.",
-  keywords = 'Pharmac South, pharmaceutical exhibition Chennai, nutraceutical expo South India, CDMO exhibition, IDMA TNPKSB, Orbit Exhibitions',
+  keywords = 'Pharmac South, pharmaceutical exhibition Chennai, nutraceutical expo South India, CDMO exhibition, IDMA (TNPKSB), Orbit Exhibitions',
   canonical,
   type = 'website',
   schema,

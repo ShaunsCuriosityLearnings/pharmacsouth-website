@@ -8,6 +8,7 @@ import { VisitorRoleMarquee } from '../components/common/VisitorRoleMarquee';
 import { ParticipationHighlights } from '../components/common/ParticipationHighlights';
 import { TestimonialsCarousel } from '../components/common/TestimonialsCarousel';
 import { TrackRecordAlbums } from '../components/common/TrackRecordAlbums';
+import { SpeakersSection } from '../components/common/SpeakersSection';
 import { CountdownTimer } from '../components/common/CountdownTimer';
 import {
   EVENT_DETAILS,
@@ -32,7 +33,7 @@ const HERO_SCENES = [
   },
   {
     src: '/assets/images/10-1.webp',
-    alt: 'IDMA TNPKSB Conference of Knowledge & Innovation at Chennai Trade Centre',
+    alt: 'IDMA (TNPKSB) Conference of Knowledge & Innovation at Chennai Trade Centre',
   },
   {
     src: '/assets/images/1-1.webp',
@@ -75,8 +76,8 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
   return (
     <div className="bg-white text-slate-900 overflow-x-clip">
       <SEO
-        title="Pharmac South 2027 | South India's Premier Pharma, Nutraceutical & CDMO Exhibition"
-        description="Join 200+ exhibitors and 10,000+ B2B visitors at Pharmac South 2027 (09 – 10 July 2027) at Hall 3A & 3B, Chennai Trade Centre. Organized by Orbit Exhibitions & IDMA (TNPKSB)."
+        title="Pharmac South 2027 | South India's High Powered Pharma, Nutra & CDMO Exhibition"
+        description="Join 150+ exhibitors and 4,000+ B2B visitors at Pharmac South 2027 (09 – 10 July 2027) at Hall 3, Chennai Trade Centre. Jointly organized by Orbit Exhibitions & IDMA (TNPKSB)."
         canonical="https://pharmacsouth.com/"
         type="event"
         schema={eventSchema}
@@ -106,19 +107,25 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
         />
 
         <div className="relative z-10 w-full px-5 sm:px-12 lg:px-20 xl:px-24 pt-20 sm:pt-28 pb-10 sm:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
-          <div className="max-w-2xl space-y-5 sm:space-y-6 text-left">
-            <p className="text-xs sm:text-sm font-medium text-amber-300 tracking-wide">
+          <div className="max-w-2xl space-y-4 sm:space-y-5 text-left">
+            <p className="inline-block text-xs sm:text-sm font-semibold text-amber-300 tracking-wide bg-white/10 border border-amber-300/30 px-3 py-1 rounded-full">
               12th Edition &middot; {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
             </p>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold font-heading leading-[1.08] tracking-tight text-white">
-              South India&apos;s Premier Pharmaceutical &amp; CDMO Exhibition
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold font-heading leading-[1.08] tracking-tight text-white">
+              South India&apos;s High Powered Pharmaceutical, Nutraceutical and Contract
+              Manufacturers Exhibition.
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
-              Uniting pharmaceutical machinery OEMs, cleanroom engineering, analytical
-              instrumentation, APIs, and contract manufacturers — organized by{' '}
-              <span className="text-white font-medium">{EVENT_DETAILS.organizer}</span> &amp;{' '}
+            <p className="text-base sm:text-lg font-semibold text-teal-200 max-w-xl leading-snug">
+              Empowering the Pharma Industry through Innovation, Automation and Sustainable Growth.
+            </p>
+
+            <p className="text-sm sm:text-[15px] text-slate-200 max-w-xl leading-relaxed">
+              Connecting pharmaceutical machinery, cleanroom engineering, analytical
+              instrumentation, APIs, and contract manufacturers around automation and sustainable
+              plant growth — jointly organized by{' '}
+              <span className="text-white font-medium">{EVENT_DETAILS.organizer}</span> and{' '}
               <span className="text-white font-medium">{EVENT_DETAILS.associationPartner}</span>.
             </p>
 
@@ -145,7 +152,7 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
                 }}
                 className="py-2 px-3 text-xs sm:text-sm font-semibold text-white hover:text-amber-300 inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>Register as Visitor</span>
+                <span>Visitor Registration</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -222,30 +229,31 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
 
           <div className="lg:col-span-7 space-y-6">
             <h2 className="text-2xl sm:text-[1.85rem] font-serif text-pharma-navy leading-[1.35]">
-              Pharmac South connects pharmaceutical, nutraceutical, and contract manufacturing
-              leaders across South India with validated plant machinery, cleanroom systems, and
-              formulation partners under one roof.
+              Empowering the Pharma Industry through Innovation, Automation and Sustainable Growth
+              across South India&apos;s pharmaceutical, nutraceutical, and contract manufacturing
+              ecosystem.
             </h2>
 
             <div className="border-t border-slate-300/80 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
               <div className="space-y-2">
                 <h3 className="text-base font-bold text-pharma-navy font-heading">
-                  Revised Schedule M &amp; Plant Upgrades
+                  Innovation &amp; Plant Automation
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                  Evaluate WHO-GMP aligned machinery, HVAC, water systems, and QA/QC
-                  instrumentation across Tamil Nadu, Telangana, Karnataka, Andhra Pradesh, and
-                  Kerala.
+                  Evaluate WHO-GMP aligned processing machinery, automated packaging, cleanroom
+                  HVAC, water systems, and QA/QC instrumentation across Tamil Nadu, Telangana,
+                  Karnataka, Andhra Pradesh, and Kerala.
                 </p>
               </div>
 
               <div className="space-y-2">
                 <h3 className="text-base font-bold text-pharma-navy font-heading">
-                  IDMA (TNPKSB) Knowledge Seminars
+                  Exclusive Conference by IDMA (TNPKSB)
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                  8 focused technical sessions addressing regulatory compliance, CDMO scale-up, and
-                  nutraceutical innovation alongside the exhibition floor.
+                  Focused technical sessions curated by IDMA (TNPKSB) addressing regulatory
+                  compliance, sustainable manufacturing, CDMO scale-up, and nutraceutical
+                  innovation alongside the exhibition floor.
                 </p>
               </div>
             </div>
@@ -276,8 +284,11 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
       <TestimonialsCarousel onOpenExhibitorModal={() => onOpenModal('exhibitor')} />
       <TrackRecordAlbums compact />
 
+      {/* 5B. SPEAKERS AT 2027 */}
+      <SpeakersSection onOpenModal={onOpenModal} bgClassName="bg-pharma-ice" />
+
       {/* 6. INDUSTRY BRIEFINGS & QUIET CLOSING INVITATION */}
-      <section className="section-pad bg-pharma-ice border-b border-slate-200">
+      <section className="section-pad bg-white border-b border-slate-200">
         <div className="editorial-container space-y-6 text-left">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
@@ -331,11 +342,11 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
               {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold font-heading leading-tight">
-              Plan Your Participation at Pharmac South 2027
+              Exhibit at Pharmac South 2027
             </h2>
             <p className="text-sm sm:text-[15px] text-teal-50/90 leading-relaxed">
-              Reserve exhibition space in Hall 3A &amp; 3B or pre-register for complimentary B2B
-              trade admission.
+              Reserve your exhibition space in Hall 3, Chennai Trade Centre and connect directly
+              with 4,000+ pharmaceutical, nutraceutical, and CDMO decision-makers.
             </p>
           </div>
 
@@ -353,7 +364,7 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
               onClick={() => onOpenModal('visitor')}
               className="h-11 px-6 bg-white text-pharma-teal hover:bg-teal-50 text-xs sm:text-sm font-semibold rounded-sm transition-colors"
             >
-              Claim Free Visitor Pass
+              Visitor Registration
             </button>
           </div>
         </div>

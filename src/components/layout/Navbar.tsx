@@ -51,17 +51,17 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
       {/* Subtle Top Event Bar */}
       <div className="bg-pharma-navy text-slate-300 text-xs">
         <div className="w-full px-4 sm:px-6 lg:px-10 h-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 truncate">
+          <div className="flex items-center gap-2 truncate">
+            <span className="font-semibold text-amber-300 shrink-0">12th Edition</span>
+            <span className="text-slate-500">&middot;</span>
             <span className="font-semibold text-white shrink-0">{EVENT_DETAILS.dates}</span>
             <span className="text-slate-500 hidden sm:inline">&middot;</span>
-            <span className="hidden sm:inline truncate text-slate-300">
+            <span className="hidden sm:inline truncate text-slate-200">
               {EVENT_DETAILS.venue}
             </span>
           </div>
 
           <div className="hidden md:flex items-center gap-4 shrink-0 text-slate-300">
-            <span>Orbit Exhibitions &times; IDMA (TNPKSB)</span>
-            <span className="text-slate-600">|</span>
             <a
               href={`mailto:${EVENT_DETAILS.email}`}
               className="hover:text-white transition-colors"
@@ -74,16 +74,16 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
 
       {/* Main Navigation */}
       <div className="bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div className="w-full px-4 sm:px-6 lg:px-10 h-[72px] sm:h-[78px] flex items-center justify-between gap-6">
+        <div className="w-full px-4 sm:px-6 lg:px-10 h-[76px] sm:h-[84px] flex items-center justify-between gap-6">
           <Link
             to="/"
-            className="flex items-center shrink-0 py-1.5"
+            className="flex items-center shrink-0 py-1 animate-logo-to-header"
             aria-label="Pharmac South 2027 Home"
           >
             <img
               src="/assets/images/pharmac_south_logo_light.webp"
               alt="Pharmac South — 12th Edition"
-              className="h-10 sm:h-11 md:h-12 w-auto object-contain"
+              className="h-12 sm:h-14 md:h-16 w-auto object-contain"
             />
           </Link>
 
@@ -123,7 +123,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
               onClick={handleVisitorPass}
               className="h-9 px-3.5 text-xs font-semibold text-pharma-teal border border-pharma-teal/40 hover:bg-pharma-teal hover:text-white hover:border-pharma-teal rounded-sm bg-white transition-colors"
             >
-              Visitor Pass
+              Visitor Registration
             </button>
 
             <button
@@ -187,7 +187,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
                 onClick={handleVisitorPass}
                 className="h-10 text-xs font-semibold text-pharma-navy border border-slate-300 rounded-sm bg-white"
               >
-                Free Visitor Pass
+                Visitor Registration
               </button>
               <button
                 type="button"

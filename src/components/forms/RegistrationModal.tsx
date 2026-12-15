@@ -140,7 +140,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
     } else {
       setSubmitError(
         result.error ||
-          `Lead submission failed. Please contact ${EVENT_DETAILS.email} or call ${EVENT_DETAILS.phone}.`
+          `Lead submission failed. Please contact ${EVENT_DETAILS.email}.`
       );
     }
   };
@@ -263,7 +263,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
                     'Pharmac South 2027 — Pharma, Nutra & CDMO Exhibition'
                   )}&dates=20270709T043000Z/20270710T123000Z&details=${encodeURIComponent(
-                    'Pharmac South 2027 at Hall 3A & 3B, Chennai Trade Centre. https://pharmacsouth.com'
+                    'Pharmac South 2027 at Hall 3, Chennai Trade Centre. https://pharmacsouth.com'
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -368,7 +368,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   >
                     {SPONSORSHIP_TIERS.map((tier) => (
                       <option key={tier.name} value={tier.name}>
-                        {tier.name} ({tier.priceDisplay})
+                        {tier.name}
                       </option>
                     ))}
                     <option value="Add-On Branding Opportunity">

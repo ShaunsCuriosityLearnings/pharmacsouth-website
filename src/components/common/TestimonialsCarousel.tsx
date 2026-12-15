@@ -42,13 +42,13 @@ export const TestimonialsCarousel: React.FC<TestimonialsCarouselProps> = ({
       <div className="editorial-container space-y-7">
         {/* Section Header + Pagination Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-xl text-left">
-            <span className="editorial-kicker">Exhibitor Voices</span>
+          <div className="space-y-2 max-w-xl text-left">
+            <span className="editorial-kicker">Testimonials</span>
             <h2
               id="testimonials-heading"
               className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading leading-tight"
             >
-              Trusted Across 11 Completed Editions
+              Exhibitor Feedback
             </h2>
           </div>
 

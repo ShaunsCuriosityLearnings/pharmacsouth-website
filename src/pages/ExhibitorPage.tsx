@@ -25,12 +25,17 @@ import {
   EVENT_DETAILS,
   STALL_RATES,
   EXHIBITOR_BENEFITS,
+  SPONSORSHIP_TIERS,
+  ADDON_SPONSORSHIPS,
   FAQS,
 } from '../data/pharmacData';
 import { ModalTab } from '../components/forms/RegistrationModal';
 
 interface ExhibitorPageProps {
-  onOpenModal: (tab: ModalTab, prefill?: { stallSize?: string; stallType?: string }) => void;
+  onOpenModal: (
+    tab: ModalTab,
+    prefill?: { stallSize?: string; stallType?: string; sponsorshipPackage?: string }
+  ) => void;
 }
 
 const BENEFIT_VISUALS = [
@@ -59,6 +64,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
     email: '',
     city: '',
     heardFrom: '',
+    sponsorshipInterest: '',
   });
 
   const handleHeroSubmit = async (e: React.FormEvent) => {
@@ -93,6 +99,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
       city: formData.city.trim() || undefined,
       stallSize: `${formData.stallSize} sqm`,
       stallType: formData.stallType,
+      sponsorshipPackage: formData.sponsorshipInterest || undefined,
       heardFrom: formData.heardFrom || undefined,
     });
     setIsSubmitting(false);
@@ -102,7 +109,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
     } else {
       setSubmitError(
         result.error ||
-          `Unable to submit right now. Please contact ${EVENT_DETAILS.email} or ${EVENT_DETAILS.phone}.`
+          `Unable to submit right now. Please contact ${EVENT_DETAILS.email}.`
       );
     }
   };
@@ -163,7 +170,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
 
             <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-6">
               <div>
-                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">10,000+</p>
+                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">4,000+</p>
                 <p className="text-xs text-slate-300 mt-1">B2B Visitors</p>
               </div>
               <div>
@@ -173,7 +180,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                 <p className="text-xs text-slate-300 mt-1">11 Completed Editions</p>
               </div>
               <div>
-                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">200+</p>
+                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">150+</p>
                 <p className="text-xs text-slate-300 mt-1">Leading Exhibitors</p>
               </div>
             </div>
@@ -346,6 +353,25 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                   </select>
                 </div>
 
+                <select
+                  value={formData.sponsorshipInterest}
+                  onChange={(e) =>
+                    setFormData({ ...formData, sponsorshipInterest: e.target.value })
+                  }
+                  aria-label="Sponsorship Interest (Optional)"
+                  className="w-full h-10 px-3 bg-pharma-ice border border-slate-200/90 rounded-lg text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pharma-teal transition-colors"
+                >
+                  <option value="">Sponsorship Interest (Optional — Stall Space Only)</option>
+                  {SPONSORSHIP_TIERS.map((tier) => (
+                    <option key={tier.id} value={tier.name}>
+                      {tier.name}
+                    </option>
+                  ))}
+                  <option value="On-Site & Conference Branding">
+                    On-Site &amp; Conference Branding (Lanyards / Gates / Bags)
+                  </option>
+                </select>
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -375,7 +401,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
         compact
         bgClassName="bg-white"
         kicker="Participating Brands"
-        title="200+ Leading Exhibitors & Ecosystem Partners"
+        title="150+ Leading Exhibitors & Ecosystem Partners"
         onOpenExhibitorModal={() => onOpenModal('exhibitor')}
       />
 
@@ -477,13 +503,13 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                 <div className="border-b border-white/20 pb-4">
                   <h3 className="text-lg font-bold font-heading">Bare Space (Raw)</h3>
                   <p className="text-xs sm:text-sm text-teal-100 mt-1">
-                    Ideal for custom machinery &amp; island pavilions
+                    Minimum 18 sqm &middot; Ideal for custom machinery &amp; island pavilions
                   </p>
                 </div>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-teal-50">
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                    <span>Open raw floor space for custom booth fabrication</span>
+                    <span>Only bare space; exhibitors are required to build their own stand</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
@@ -491,7 +517,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                    <span>Additional power, water &amp; compressed air ordered on demand</span>
+                    <span>Electricity as per requirement with extra cost</span>
                   </li>
                 </ul>
               </div>
@@ -508,26 +534,82 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
             </div>
           </div>
 
-          <div className="bg-white rounded-sm p-5 border border-slate-200 border-l-4 border-l-pharma-teal flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <Award className="w-5 h-5 text-pharma-teal shrink-0 mt-0.5" />
-              <div>
-                <h4 className="text-sm font-bold text-pharma-navy">
-                  MSME Exhibitors: PMS Scheme Reimbursement Eligible
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
-                  Eligible domestic MSMEs have qualified for up to 80%–100% stall rental
-                  reimbursement under the Ministry of MSME PMS Scheme (subject to official norms).
-                </p>
+          {/* Sponsorship Opportunities (Replacing MSME Row) */}
+          <div className="bg-white rounded-sm p-6 sm:p-7 border border-slate-200 border-l-4 border-l-pharma-teal space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <Award className="w-5 h-5 text-pharma-teal shrink-0 mt-1" />
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-pharma-teal block">
+                    Brand Visibility &amp; Partnerships
+                  </span>
+                  <h3 className="text-lg font-bold text-pharma-navy font-heading mt-0.5">
+                    Sponsorship Opportunities
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                    Amplify your brand across the exhibition floor, visitor touchpoints, and the
+                    IDMA (TNPKSB) conference room.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenModal('sponsorship')}
+                className="h-10 px-5 bg-pharma-teal hover:bg-pharma-teal-dark text-white text-xs font-semibold rounded-sm shrink-0 transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>Request Sponsorship Deck</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-4 pt-2 border-t border-slate-200">
+              {SPONSORSHIP_TIERS.map((tier) => (
+                <div
+                  key={tier.id}
+                  className="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-pharma-teal-mist/70 border border-pharma-teal-border/80 rounded-lg p-4 flex flex-col justify-between space-y-3"
+                >
+                  <div className="space-y-1.5">
+                    <h4 className="text-sm font-bold text-pharma-navy font-heading">{tier.name}</h4>
+                    <ul className="space-y-1 text-xs text-slate-700">
+                      <li>&bull; Stall Footprint: {tier.stallSize}</li>
+                      <li>&bull; Directory Ad: {tier.directoryAd}</li>
+                      <li>&bull; Recognition: {tier.websiteRecognition}</li>
+                    </ul>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenModal('sponsorship', { sponsorshipPackage: tier.name })
+                    }
+                    className="text-xs font-semibold text-pharma-teal hover:text-pharma-navy inline-flex items-center gap-1 transition-colors self-start"
+                  >
+                    <span>Enquire for {tier.name}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+
+              <div className="w-[78vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start bg-pharma-ice border border-slate-200 rounded-lg p-4 flex flex-col justify-between space-y-3">
+                <div className="space-y-1.5">
+                  <h4 className="text-sm font-bold text-pharma-navy font-heading">
+                    On-Site &amp; Conference Add-Ons
+                  </h4>
+                  <ul className="space-y-1 text-xs text-slate-700">
+                    {ADDON_SPONSORSHIPS.slice(0, 4).map((addon) => (
+                      <li key={addon.id}>&bull; {addon.title}</li>
+                    ))}
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('sponsorship')}
+                  className="text-xs font-semibold text-pharma-teal hover:text-pharma-navy inline-flex items-center gap-1 transition-colors self-start"
+                >
+                  <span>View All {ADDON_SPONSORSHIPS.length} Add-Ons</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => onOpenModal('exhibitor')}
-              className="h-9 px-4 bg-pharma-teal hover:bg-pharma-teal-dark text-white text-xs font-semibold rounded-sm shrink-0 transition-colors"
-            >
-              Inquire About MSME Stall
-            </button>
           </div>
         </div>
       </section>
@@ -554,7 +636,7 @@ const ExhibitorPage: React.FC<ExhibitorPageProps> = ({ onOpenModal }) => {
             allowSwitch={false}
             splitLayout
             title="Request Floor Plan & Exhibitor Quote"
-            subtitle="Select your preferred stall area and space type. Orbit Exhibitions will share the live Hall 3A & 3B floor plan and space options."
+            subtitle="Select your preferred stall area and space type. Orbit Exhibitions will share the live Hall 3 floor plan and space options."
             submitLabel="Submit Exhibitor Stall Request"
           />
         </div>

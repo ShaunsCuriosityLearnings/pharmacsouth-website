@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, Building2, FileText, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, Building2, FileText, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import InlineRegistrationForm from '../components/common/InlineRegistrationForm';
 import { EVENT_DETAILS } from '../data/pharmacData';
@@ -20,7 +20,7 @@ const ContactUsPage: React.FC = () => {
             Contact Orbit Exhibitions
           </h1>
           <p className="text-sm sm:text-base text-teal-50/95 max-w-2xl leading-relaxed">
-            Reach our team for Hall 3A &amp; 3B floor plans, custom stall proposals, sponsorship
+            Reach our team for Hall 3 floor plans, custom stall proposals, sponsorship
             deliverables, or media accreditation.
           </p>
         </div>
@@ -42,15 +42,6 @@ const ContactUsPage: React.FC = () => {
                       {EVENT_DETAILS.organizerAddress}
                     </p>
                   </div>
-                </div>
-                <div className="flex items-center gap-3 text-xs sm:text-sm">
-                  <Phone className="w-4 h-4 text-pharma-teal shrink-0" />
-                  <a
-                    href={`tel:${EVENT_DETAILS.phone.replace(/\s+/g, '')}`}
-                    className="font-semibold text-pharma-navy hover:text-pharma-crimson transition-colors tabular-nums"
-                  >
-                    {EVENT_DETAILS.phone}
-                  </a>
                 </div>
                 <div className="flex items-center gap-3 text-xs sm:text-sm">
                   <Mail className="w-4 h-4 text-pharma-teal shrink-0" />

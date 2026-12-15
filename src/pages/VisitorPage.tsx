@@ -30,14 +30,14 @@ const VISITOR_OUTCOMES = [
       'Inspect operating tablet compression, sterile vial filling, blister packaging, and serialization machinery directly on the 5,000 sqm floor.',
   },
   {
-    title: '8 IDMA (TNPKSB) Technical Seminars',
+    title: 'Exclusive Conference by IDMA (TNPKSB)',
     detail:
-      'Join 8 focused sessions at the Conference of Knowledge & Innovation covering regulatory compliance, CDMO scale-up, and nutraceutical trends.',
+      'Join focused sessions at the Conference of Knowledge & Innovation covering regulatory compliance, CDMO scale-up, and nutraceutical trends.',
   },
   {
     title: 'Direct CDMO, API & Excipient Sourcing',
     detail:
-      'Meet 200+ contract manufacturers, API producers, and botanical extract suppliers for regional distribution and third-party formulation tie-ups.',
+      'Meet 150+ contract manufacturers, API producers, and botanical extract suppliers for regional distribution and third-party formulation tie-ups.',
   },
 ];
 
@@ -88,8 +88,8 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
   return (
     <div className="bg-white text-slate-900 min-h-screen overflow-x-clip">
       <SEO
-        title="Visitor Registration & Free B2B Pass | PHARMAC SOUTH 2027"
-        description="Pre-register for your complimentary B2B trade visitor pass to Pharmac South 2027 (09 – 10 July 2027) at Hall 3A & 3B, Chennai Trade Centre. Meet 200+ pharma, machinery, cleanroom & CDMO exhibitors."
+        title="Visitor Registration | PHARMAC SOUTH 2027"
+        description="Pre-register for your complimentary B2B trade pass to Pharmac South 2027 (09 – 10 July 2027) at Hall 3, Chennai Trade Centre. Meet 150+ pharma, nutraceutical & CDMO exhibitors."
         canonical="https://pharmacsouth.com/for-visitors"
         type="event"
         schema={visitorSchema}
@@ -118,14 +118,14 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
               {EVENT_DETAILS.venue}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[3rem] font-bold font-heading leading-[1.08] tracking-tight text-white">
-              Source Pharma Machinery, Cleanrooms &amp; CDMO Partners in Chennai
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold font-heading leading-[1.08] tracking-tight text-white">
+              Empowering the Pharma Industry through Innovation, Automation and Sustainable Growth
             </h1>
 
             <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
               Designed for plant heads, R&amp;D scientists, QA/QC leaders, and procurement teams
-              across South India. Evaluate 200+ exhibitors and attend 8 IDMA (TNPKSB) technical
-              seminars across 5,000 sqm of air-conditioned exhibition space.
+              across South India. Connect with 150+ exhibitors and attend the exclusive conference
+              by IDMA (TNPKSB) across 5,000 sqm of AC exhibition space in Hall 3.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -133,16 +133,9 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
                 href="#visitor-pass-form"
                 className="h-11 px-6 bg-pharma-crimson hover:bg-pharma-crimson-dark text-white font-semibold text-xs sm:text-sm rounded-sm inline-flex items-center gap-2 transition-colors"
               >
-                <span>Claim Free Visitor Pass</span>
+                <span>Visitor Registration</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
-              <button
-                type="button"
-                onClick={() => onOpenModal('visitor')}
-                className="h-11 px-5 bg-pharma-teal hover:bg-pharma-teal-dark border border-pharma-teal text-white font-semibold text-xs sm:text-sm rounded-sm transition-colors"
-              >
-                Express Modal Pass
-              </button>
               <a
                 href="#visitor-profile"
                 className="text-xs sm:text-sm font-semibold text-slate-200 hover:text-amber-300 underline underline-offset-4 transition-colors"
@@ -153,20 +146,20 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
 
             <div className="pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div>
-                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">200+</p>
+                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">150+</p>
                 <p className="text-xs text-slate-300 mt-1">Exhibitors</p>
               </div>
               <div>
                 <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">
                   5,000 sqm
                 </p>
-                <p className="text-xs text-slate-300 mt-1">Air-Conditioned Hall</p>
+                <p className="text-xs text-slate-300 mt-1">AC Hall</p>
               </div>
               <div>
-                <p className="text-2xl sm:text-3xl font-bold font-heading tabular-nums">
-                  8 Seminars
+                <p className="text-lg sm:text-xl font-bold font-heading leading-tight">
+                  Exclusive Conference
                 </p>
-                <p className="text-xs text-slate-300 mt-1">IDMA (TNPKSB)</p>
+                <p className="text-xs text-slate-300 mt-1">by IDMA (TNPKSB)</p>
               </div>
               <div>
                 <p className="text-2xl sm:text-3xl font-bold font-heading text-amber-300">Free</p>
@@ -188,7 +181,7 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
                 aria-hidden="true"
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 space-y-0.5">
-                <p className="text-sm font-bold text-white font-heading">10,000+ B2B Visitors</p>
+                <p className="text-sm font-bold text-white font-heading">4,000+ B2B Visitors</p>
                 <p className="text-[11px] text-slate-300">Decision-Makers &amp; QA Heads</p>
               </figcaption>
             </figure>
@@ -217,8 +210,8 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
         compact
         bgClassName="bg-white"
         kicker="Who You Will Meet"
-        title="200+ Pharmaceutical, Machinery & CDMO Brands"
-        ctaLabel="Pre-Register Free"
+        title="150+ Pharmaceutical, Machinery & CDMO Brands"
+        ctaLabel="Visitor Registration"
         onOpenExhibitorModal={() => onOpenModal('visitor')}
       />
 
@@ -288,7 +281,7 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
         bgClassName="bg-white"
         kicker="On the Exhibition Floor"
         title="10 Specialized Sectors to Explore"
-        ctaLabel="Pre-Register Free"
+        ctaLabel="Visitor Registration"
         onOpenExhibitorModal={() => onOpenModal('visitor')}
       />
 

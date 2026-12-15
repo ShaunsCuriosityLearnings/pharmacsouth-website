@@ -53,7 +53,7 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ onOpenModal }) => {
             <div className="aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-slate-100 rounded-sm">
               <img
                 src="/assets/images/7-1.webp"
-                alt="Pharmaceutical industry delegates at IDMA TNPKSB seminar in Chennai"
+                alt="Pharmaceutical industry delegates at IDMA (TNPKSB) seminar in Chennai"
                 className="w-full h-full object-cover object-center"
               />
             </div>

@@ -22,7 +22,72 @@ import {
 
 const EDITIONS_DESC = [...PAST_EDITIONS].reverse();
 
-function getAllEditionPhotos(coverImage: string, editionIdx: number): MediaGalleryItem[] {
+const EDITION_GALLERIES: Record<string, Omit<MediaGalleryItem, 'edition'>[]> = {
+  '2025': [
+    { id: 'ed25-1', src: '/assets/images/editions/2025/01.jpg', caption: 'Brand Impact Awards ceremony on stage at Pharmac South 2025', category: 'Conference' },
+    { id: 'ed25-2', src: '/assets/images/editions/2025/02.jpg', caption: 'Ceremonial lamp lighting inaugurating the 10th Edition in Chennai', category: 'Conference' },
+    { id: 'ed25-3', src: '/assets/images/editions/2025/03.jpg', caption: 'Trade visitors and exhibitors across the Pharmac South 2025 floor', category: 'Exhibition Floor' },
+    { id: 'ed25-4', src: '/assets/images/editions/2025/04.jpg', caption: 'B2B technical discussions and live equipment walkthroughs at stalls', category: 'Exhibition Floor' },
+    { id: 'ed25-5', src: '/assets/images/editions/2025/05.jpg', caption: 'Keynote address at the 10th Edition Pharmac South 2025 Conference', category: 'Conference' },
+    { id: 'ed25-6', src: '/assets/images/editions/2025/06.jpg', caption: 'Pharmaceutical processing machinery showcase on the exhibition floor', category: 'Exhibition Floor' },
+    { id: 'ed25-7', src: '/assets/images/editions/2025/07.jpg', caption: 'Dignitaries and industry leaders at the 2025 inaugural session', category: 'Conference' },
+    { id: 'ed25-8', src: '/assets/images/editions/2025/08.jpg', caption: 'Stage felicitation and memento presentation at Pharmac South 2025', category: 'Conference' },
+    { id: 'ed25-9', src: '/assets/images/editions/2025/09.jpg', caption: 'Formulation and product demonstrations with trade buyers', category: 'Exhibition Floor' },
+  ],
+  '2024': [
+    { id: 'ed24-1', src: '/assets/images/editions/2024/01.jpg', caption: 'Inaugural dais at the 9th Edition Pharmac South 2024', category: 'Conference' },
+    { id: 'ed24-2', src: '/assets/images/editions/2024/02.jpg', caption: 'Focused B2B buyer-seller meeting inside an exhibition booth', category: 'Exhibition Floor' },
+    { id: 'ed24-3', src: '/assets/images/editions/2024/03.jpg', caption: 'Busy exhibition stalls and commercial discussions at Chennai Trade Centre', category: 'Exhibition Floor' },
+    { id: 'ed24-4', src: '/assets/images/editions/2024/04.jpg', caption: 'Packed conference auditorium during IDMA (TNPKSB) technical sessions', category: 'Conference' },
+    { id: 'ed24-5', src: '/assets/images/editions/2024/05.jpg', caption: 'Stage felicitation and industry awards at Pharmac South 2024', category: 'Conference' },
+    { id: 'ed24-6', src: '/assets/images/editions/2024/06.jpg', caption: 'Official inauguration ceremony with chief guests and organizers', category: 'Conference' },
+    { id: 'ed24-7', src: '/assets/images/editions/2024/07.jpg', caption: 'Analytical instruments and laboratory equipment exhibitor booth', category: 'Exhibition Floor' },
+    { id: 'ed24-8', src: '/assets/images/editions/2024/08.jpg', caption: 'Exhibitor recognition and certificate presentation on the floor', category: 'Exhibition Floor' },
+    { id: 'ed24-9', src: '/assets/images/editions/2024/09.jpg', caption: 'Technical conference presentation for pharma delegates', category: 'Conference' },
+  ],
+  '2023': [
+    { id: 'ed23-1', src: '/assets/images/editions/2023/01.jpg', caption: 'Exhibition booth and B2B buyer interactions at Pharmac South 2023', category: 'Exhibition Floor' },
+    { id: 'ed23-2', src: '/assets/images/editions/2023/02.jpg', caption: 'Senior pharma delegates and industry leaders in the conference hall', category: 'Conference' },
+    { id: 'ed23-3', src: '/assets/images/editions/2023/03.jpg', caption: 'High visitor footfall across the main exhibition aisle in 2023', category: 'Exhibition Floor' },
+    { id: 'ed23-4', src: '/assets/images/editions/2023/04.jpg', caption: 'Stage memento and award presentation at the 8th Edition', category: 'Conference' },
+    { id: 'ed23-5', src: '/assets/images/editions/2023/05.jpg', caption: 'Wide view of exhibition booths and visitor engagement', category: 'Exhibition Floor' },
+    { id: 'ed23-6', src: '/assets/images/editions/2023/06.jpg', caption: 'IDMA (TNPKSB) & Orbit Exhibitions leadership dais at Pharmac South 2023', category: 'Conference' },
+    { id: 'ed23-7', src: '/assets/images/editions/2023/07.jpg', caption: 'Chennai Trade Centre entrance welcoming Pharmac South 2023 visitors', category: 'Venue & Entrance' },
+    { id: 'ed23-8', src: '/assets/images/editions/2023/08.jpg', caption: 'Keynote address during the 8th Edition inaugural conference', category: 'Conference' },
+    { id: 'ed23-9', src: '/assets/images/editions/2023/09.jpg', caption: 'Felicitation of distinguished speakers and partners on stage', category: 'Conference' },
+  ],
+  '2022': [
+    { id: 'ed22-1', src: '/assets/images/editions/2022/01.jpg', caption: 'Inaugural leadership lineup on stage at Pharmac South 2022', category: 'Conference' },
+    { id: 'ed22-2', src: '/assets/images/editions/2022/02.jpg', caption: 'Valedictory function and award presentation at the 7th Edition', category: 'Conference' },
+    { id: 'ed22-3', src: '/assets/images/editions/2022/03.jpg', caption: 'Pharmac Awards and Networking Evening recognition ceremony', category: 'Conference' },
+    { id: 'ed22-4', src: '/assets/images/editions/2022/04.jpg', caption: 'Pharmaceutical processing machinery booth and exhibitor team', category: 'Exhibition Floor' },
+    { id: 'ed22-5', src: '/assets/images/editions/2022/05.jpg', caption: 'Busy exhibition aisle with B2B discussions between stalls', category: 'Exhibition Floor' },
+    { id: 'ed22-6', src: '/assets/images/editions/2022/06.jpg', caption: 'Conference panel and keynote session at Chennai Trade Centre', category: 'Conference' },
+    { id: 'ed22-7', src: '/assets/images/editions/2022/07.jpg', caption: 'Ceremonial lamp lighting opening Pharmac South 2022', category: 'Conference' },
+    { id: 'ed22-8', src: '/assets/images/editions/2022/08.jpg', caption: 'Nutraceutical and formulation exhibitor booth with visitors', category: 'Exhibition Floor' },
+    { id: 'ed22-9', src: '/assets/images/editions/2022/09.jpg', caption: 'Trade visitors reviewing product catalogs and technical specs', category: 'Exhibition Floor' },
+  ],
+};
+
+function getAllEditionPhotos(
+  year: string,
+  coverImage: string,
+  editionIdx: number
+): MediaGalleryItem[] {
+  if (EDITION_GALLERIES[year]) {
+    const featured = EDITION_GALLERIES[year].map((item) => ({ ...item, edition: year }));
+    const extras: MediaGalleryItem[] = Array.from({ length: 21 }, (_, i) => {
+      const num = String(i + 10).padStart(2, '0');
+      return {
+        id: `ed${year}-${num}`,
+        src: `/assets/images/editions/${year}/${num}.jpg`,
+        caption: `Pharmac South ${year} — Exhibition Floor, Stalls & Conference Highlights`,
+        category: i % 2 === 0 ? 'Exhibition Floor' : 'Conference',
+        edition: year,
+      };
+    });
+    return [...featured, ...extras];
+  }
   const coverMatch = MEDIA_ITEMS.find((m) => m.src === coverImage);
   const pool = MEDIA_ITEMS.filter((m) => m.src !== coverImage);
   const offset = (editionIdx * 3) % Math.max(pool.length, 1);
@@ -32,7 +97,7 @@ function getAllEditionPhotos(coverImage: string, editionIdx: number): MediaGalle
 
 const EDITION_NOTES: Record<string, [string, string]> = {
   '2026': [
-    'The 11th edition convened formulation leaders, cleanroom engineers, and machinery OEMs across Hall 3A & 3B at Chennai Trade Centre.',
+    'The 11th edition convened formulation leaders, cleanroom engineers, and machinery OEMs across Hall 3 at Chennai Trade Centre.',
     'Live equipment demonstrations, Revised Schedule M workshops, and high-intent B2B sourcing anchored the two-day showcase.',
   ],
   '2025': [
@@ -342,244 +407,242 @@ const MediaPage: React.FC = () => {
 
         {/* 2. YEAR-BY-YEAR EDITORIAL GALLERY ACCORDION (2026 -> 2014) */}
         <div className="space-y-5 text-left">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <span className="editorial-kicker">Edition Archives</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading mt-1">
-                  Pharmac South Through the Years (2026 &ndash; 2014)
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600">Select an edition year to view its gallery</p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="editorial-kicker">Edition Archives</span>
+              <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading mt-1">
+                Pharmac South Through the Years (2026 &ndash; 2014)
+              </h2>
             </div>
-
-            <div className="divide-y divide-slate-200 border-y border-slate-200">
-              {EDITIONS_DESC.map((ed, idx) => {
-                const isOpen = openYear === ed.year;
-                const editionTitle = ed.note.split('•')[0].trim();
-                const allEditionPhotos = getAllEditionPhotos(ed.image, idx);
-                const perPage = idx % 3 === 0 ? 9 : idx % 3 === 1 ? 7 : 6;
-                const currentPage = editionPages[ed.year] || 0;
-                const visiblePhotos = getSliceForPage(allEditionPhotos, currentPage, perPage);
-                const startPhotoIndex = (currentPage * perPage) % allEditionPhotos.length;
-                const [copy1, copy2] = getEditionCopy(ed.year, editionTitle, ed.dates);
-
-                return (
-                  <div key={ed.year}>
-                    <button
-                      type="button"
-                      onClick={() => setOpenYear(isOpen ? null : ed.year)}
-                      aria-expanded={isOpen}
-                      className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left group transition-colors"
-                    >
-                      <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
-                        <span
-                          className={`text-2xl sm:text-3xl font-bold font-heading tabular-nums transition-colors ${
-                            isOpen
-                              ? 'text-pharma-navy'
-                              : 'text-slate-700 group-hover:text-pharma-navy'
-                          }`}
-                        >
-                          {ed.year}
-                        </span>
-                        <span className="text-xs sm:text-sm text-slate-600 truncate">
-                          {editionTitle} &middot; {ed.dates}
-                        </span>
-                      </div>
-
-                      <span
-                        className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-                          isOpen
-                            ? 'border-pharma-navy bg-pharma-navy text-white'
-                            : 'border-slate-300 text-slate-600 group-hover:border-pharma-navy group-hover:text-pharma-navy'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                      </span>
-                    </button>
-
-                    {isOpen && (
-                      <div className="pb-8 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-                        {/* Left Restrained Editorial Column (3 cols = 25% on desktop) */}
-                        <div className="lg:col-span-3 flex flex-col justify-between gap-6 py-1 text-left">
-                          <div className="space-y-1">
-                            <p className="text-xs font-medium text-slate-600 tracking-wide">
-                              {ed.dates} &middot; Chennai Trade Centre
-                            </p>
-                            <h3 className="text-3xl sm:text-[2.5rem] font-bold text-pharma-navy font-heading leading-[1.05] tabular-nums">
-                              {ed.year}
-                            </h3>
-                            <p className="text-xl sm:text-2xl font-normal text-slate-600 font-heading leading-tight">
-                              {editionTitle}
-                            </p>
-                          </div>
-
-                          <div className="space-y-4">
-                            <div className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
-                              <p>{copy1}</p>
-                              <p>{copy2}</p>
-                            </div>
-
-                            {/* Subtle Edition Image Navigation & Counter */}
-                            <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-200/80">
-                              <span
-                                className="text-xs font-medium text-slate-600 tabular-nums tracking-wide"
-                                aria-live="polite"
-                              >
-                                {formatTwoDigit(startPhotoIndex + 1)} /{' '}
-                                {formatTwoDigit(allEditionPhotos.length)}
-                              </span>
-                              <div className="flex items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    stepEditionPage(ed.year, 'prev', allEditionPhotos.length, perPage)
-                                  }
-                                  aria-label={`Previous ${ed.year} photos`}
-                                  className="w-8 h-8 rounded-full border border-slate-300 bg-white hover:border-pharma-navy text-pharma-navy flex items-center justify-center transition-colors"
-                                >
-                                  <ChevronLeft className="w-4 h-4" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    stepEditionPage(ed.year, 'next', allEditionPhotos.length, perPage)
-                                  }
-                                  aria-label={`Next ${ed.year} photos`}
-                                  className="w-8 h-8 rounded-full border border-slate-300 bg-white hover:border-pharma-navy text-pharma-navy flex items-center justify-center transition-colors"
-                                >
-                                  <ChevronRight className="w-4 h-4" />
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Right Substantial Asymmetric Gallery (9 cols = 75% on desktop, swipeable on mobile) */}
-                        <div
-                          className="lg:col-span-9 touch-pan-y"
-                          onTouchStart={(e) => {
-                            touchStartX.current = e.touches[0].clientX;
-                          }}
-                          onTouchEnd={(e) => {
-                            if (touchStartX.current === null) return;
-                            const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-                            touchStartX.current = null;
-                            if (Math.abs(deltaX) > 45) {
-                              stepEditionPage(
-                                ed.year,
-                                deltaX < 0 ? 'next' : 'prev',
-                                allEditionPhotos.length,
-                                perPage
-                              );
-                            }
-                          }}
-                        >
-                          <AsymmetricEditionGrid
-                            photos={visiblePhotos}
-                            variant={idx}
-                            onOpen={(clicked) => openEditionLightbox(allEditionPhotos, clicked)}
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            <p className="text-xs sm:text-sm text-slate-600">Select an edition year to view its gallery</p>
           </div>
+
+          <div className="divide-y divide-slate-200 border-y border-slate-200">
+            {EDITIONS_DESC.map((ed, idx) => {
+              const isOpen = openYear === ed.year;
+              const editionTitle = ed.note.split('•')[0].trim();
+              const allEditionPhotos = getAllEditionPhotos(ed.year, ed.image, idx);
+              const perPage = idx % 3 === 0 ? 9 : idx % 3 === 1 ? 7 : 6;
+              const currentPage = editionPages[ed.year] || 0;
+              const visiblePhotos = getSliceForPage(allEditionPhotos, currentPage, perPage);
+              const startPhotoIndex = (currentPage * perPage) % allEditionPhotos.length;
+              const [copy1, copy2] = getEditionCopy(ed.year, editionTitle, ed.dates);
+
+              return (
+                <div key={ed.year}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenYear(isOpen ? null : ed.year)}
+                    aria-expanded={isOpen}
+                    className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left group transition-colors"
+                  >
+                    <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                      <span
+                        className={`text-2xl sm:text-3xl font-bold font-heading tabular-nums transition-colors ${isOpen
+                            ? 'text-pharma-navy'
+                            : 'text-slate-700 group-hover:text-pharma-navy'
+                          }`}
+                      >
+                        {ed.year}
+                      </span>
+                      <span className="text-xs sm:text-sm text-slate-600 truncate">
+                        {editionTitle} &middot; {ed.dates}
+                      </span>
+                    </div>
+
+                    <span
+                      className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isOpen
+                          ? 'border-pharma-navy bg-pharma-navy text-white'
+                          : 'border-slate-300 text-slate-600 group-hover:border-pharma-navy group-hover:text-pharma-navy'
+                        }`}
+                      aria-hidden="true"
+                    >
+                      {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="pb-8 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                      {/* Left Restrained Editorial Column (3 cols = 25% on desktop) */}
+                      <div className="lg:col-span-3 flex flex-col justify-between gap-6 py-1 text-left">
+                        <div className="space-y-1">
+                          <p className="text-xs font-medium text-slate-600 tracking-wide">
+                            {ed.dates} &middot; Chennai Trade Centre
+                          </p>
+                          <h3 className="text-3xl sm:text-[2.5rem] font-bold text-pharma-navy font-heading leading-[1.05] tabular-nums">
+                            {ed.year}
+                          </h3>
+                          <p className="text-xl sm:text-2xl font-normal text-slate-600 font-heading leading-tight">
+                            {editionTitle}
+                          </p>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                            <p>{copy1}</p>
+                            <p>{copy2}</p>
+                          </div>
+
+                          {/* Subtle Edition Image Navigation & Counter */}
+                          <div className="pt-2 flex items-center justify-between gap-3 border-t border-slate-200/80">
+                            <span
+                              className="text-xs font-medium text-slate-600 tabular-nums tracking-wide"
+                              aria-live="polite"
+                            >
+                              {formatTwoDigit(startPhotoIndex + 1)} /{' '}
+                              {formatTwoDigit(allEditionPhotos.length)}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  stepEditionPage(ed.year, 'prev', allEditionPhotos.length, perPage)
+                                }
+                                aria-label={`Previous ${ed.year} photos`}
+                                className="w-8 h-8 rounded-full border border-slate-300 bg-white hover:border-pharma-navy text-pharma-navy flex items-center justify-center transition-colors"
+                              >
+                                <ChevronLeft className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  stepEditionPage(ed.year, 'next', allEditionPhotos.length, perPage)
+                                }
+                                aria-label={`Next ${ed.year} photos`}
+                                className="w-8 h-8 rounded-full border border-slate-300 bg-white hover:border-pharma-navy text-pharma-navy flex items-center justify-center transition-colors"
+                              >
+                                <ChevronRight className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right Substantial Asymmetric Gallery (9 cols = 75% on desktop, swipeable on mobile) */}
+                      <div
+                        className="lg:col-span-9 touch-pan-y"
+                        onTouchStart={(e) => {
+                          touchStartX.current = e.touches[0].clientX;
+                        }}
+                        onTouchEnd={(e) => {
+                          if (touchStartX.current === null) return;
+                          const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+                          touchStartX.current = null;
+                          if (Math.abs(deltaX) > 45) {
+                            stepEditionPage(
+                              ed.year,
+                              deltaX < 0 ? 'next' : 'prev',
+                              allEditionPhotos.length,
+                              perPage
+                            );
+                          }
+                        }}
+                      >
+                        <AsymmetricEditionGrid
+                          photos={visiblePhotos}
+                          variant={idx}
+                          onOpen={(clicked) => openEditionLightbox(allEditionPhotos, clicked)}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         {/* 3. VIDEOS */}
         <div className="space-y-5 text-left pt-2">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
-              <div>
-                <span className="editorial-kicker">Video Highlights</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading mt-1">
-                  Official Event Videos
-                </h2>
-              </div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <span className="editorial-kicker">Video Highlights</span>
+              <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading mt-1">
+                Official Event Videos
+              </h2>
+            </div>
+            <a
+              href={EVENT_DETAILS.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-pharma-cobalt hover:text-pharma-navy inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Orbit Exhibitions YouTube</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-6">
+            {MEDIA_VIDEOS.map((vid) => (
               <a
-                href={EVENT_DETAILS.social.youtube}
+                key={vid.id}
+                href={vid.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-pharma-cobalt hover:text-pharma-navy inline-flex items-center gap-1 transition-colors"
+                className="group w-[80vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start flex flex-col space-y-3"
               >
-                <span>Orbit Exhibitions YouTube</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <div className="relative aspect-video bg-pharma-deep rounded-sm overflow-hidden">
+                  <img
+                    src={vid.thumbnail}
+                    alt={vid.title}
+                    className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-pharma-deep/25 flex items-center justify-center">
+                    <span className="px-3.5 py-2 bg-white text-pharma-navy rounded-sm text-xs font-semibold inline-flex items-center gap-2 shadow-sm">
+                      <Play className="w-3.5 h-3.5 text-pharma-crimson fill-current" />
+                      <span>Watch on YouTube</span>
+                    </span>
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-pharma-navy font-heading">
+                    {vid.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{vid.description}</p>
+                </div>
               </a>
-            </div>
-
-            <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-6">
-              {MEDIA_VIDEOS.map((vid) => (
-                <a
-                  key={vid.id}
-                  href={vid.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group w-[80vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start flex flex-col space-y-3"
-                >
-                  <div className="relative aspect-video bg-pharma-deep rounded-sm overflow-hidden">
-                    <img
-                      src={vid.thumbnail}
-                      alt={vid.title}
-                      className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-pharma-deep/25 flex items-center justify-center">
-                      <span className="px-3.5 py-2 bg-white text-pharma-navy rounded-sm text-xs font-semibold inline-flex items-center gap-2 shadow-sm">
-                        <Play className="w-3.5 h-3.5 text-pharma-crimson fill-current" />
-                        <span>Watch on YouTube</span>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-base font-bold text-pharma-navy font-heading">
-                      {vid.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{vid.description}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
+            ))}
           </div>
+        </div>
 
         {/* 4. PRESS & MEDIA COVERAGE */}
         <div className="space-y-8 text-left pt-2">
-            <div className="border-b border-slate-200 pb-4 space-y-1">
-              <span className="editorial-kicker">Audited Press Coverage</span>
-              <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading">
-                Print, Digital &amp; Television Dossiers (2023 – 2025)
-              </h2>
-            </div>
+          <div className="border-b border-slate-200 pb-4 space-y-1">
+            <span className="editorial-kicker">Audited Press Coverage</span>
+            <h2 className="text-xl sm:text-2xl font-bold text-pharma-navy font-heading">
+              Print, Digital &amp; Television Dossiers (2023 – 2025)
+            </h2>
+          </div>
 
-            <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-6 lg:gap-8">
-              {[
-                { year: '2025', data: MEDIA_COVERAGE_DATA[2025] },
-                { year: '2024', data: MEDIA_COVERAGE_DATA[2024] },
-                { year: '2023', data: MEDIA_COVERAGE_DATA[2023] },
-              ].map((entry) => (
-                <div
-                  key={entry.year}
-                  className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-sm p-5 sm:p-6 flex flex-col justify-between space-y-5 bg-white"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
-                      <span className="text-lg font-bold text-pharma-navy font-heading">
-                        {entry.year} Edition
+          <div className="mobile-scroll-row-md md:grid-cols-3 md:gap-6 lg:gap-8">
+            {[
+              { year: '2025', data: MEDIA_COVERAGE_DATA[2025] },
+              { year: '2024', data: MEDIA_COVERAGE_DATA[2024] },
+              { year: '2023', data: MEDIA_COVERAGE_DATA[2023] },
+            ].map((entry) => (
+              <div
+                key={entry.year}
+                className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-sm p-5 sm:p-6 flex flex-col justify-between space-y-5 bg-white"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
+                    <span className="text-lg font-bold text-pharma-navy font-heading">
+                      {entry.year} Edition
+                    </span>
+                    {entry.year === '2025' && (
+                      <span className="text-xs font-semibold text-pharma-teal">
+                        The Hindu &amp; PharmaBiz
                       </span>
-                      {entry.year === '2025' && (
-                        <span className="text-xs font-semibold text-pharma-teal">
-                          The Hindu &amp; PharmaBiz
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {entry.data.summary}
-                    </p>
+                    )}
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {entry.data.summary}
+                  </p>
 
-                    {'highlights' in entry.data &&
-                      Array.isArray(entry.data.highlights) && (
-                        <ul className="pt-1 space-y-1.5 text-xs text-slate-700">
-                          {entry.data.highlights.map((hl: string) => (
+                  {'highlights' in entry.data &&
+                    Array.isArray(entry.data.highlights) && (
+                      <ul className="pt-1 space-y-1.5 text-xs text-slate-700">
+                        {entry.data.highlights.map((hl: string) => (
                           <li key={hl} className="flex items-start gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-pharma-cobalt shrink-0 mt-1.5" />
                             <span>{hl}</span>
@@ -587,31 +650,60 @@ const MediaPage: React.FC = () => {
                         ))}
                       </ul>
                     )}
-                  </div>
-
-                  <a
-                    href={entry.data.pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-10 px-4 border border-slate-300 hover:border-pharma-navy hover:bg-pharma-navy hover:text-white text-pharma-navy text-xs font-semibold rounded-sm inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    <span>View {entry.year} Coverage PDF</span>
-                  </a>
                 </div>
-              ))}
-            </div>
 
-            {/* 2024 TV Channels */}
-            <div className="bg-pharma-ice rounded-sm p-6 space-y-3">
+                <a
+                  href={entry.data.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-10 px-4 border border-slate-300 hover:border-pharma-navy hover:bg-pharma-navy hover:text-white text-pharma-navy text-xs font-semibold rounded-sm inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>View {entry.year} Coverage PDF</span>
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* 2024 TV Channels (Authentic Channel Logos Pending Verified Broadcaster Assets) */}
+          <div className="bg-pharma-ice rounded-sm p-6 space-y-3 border border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-pharma-teal block">
+                  Television Broadcast Coverage
+                </span>
+                <h3 className="text-base sm:text-lg font-bold text-pharma-navy font-heading">
+                  14 Live Television News Channels (2024)
+                </h3>
+              </div>
+              <span className="text-xs text-slate-600">
+                Channel logos will be added once verified broadcaster assets are available
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1">
+              {MEDIA_COVERAGE_DATA[2024].tvChannels.join(' · ')}
+            </p>
+          </div>
+
+          {/* PharmaBiz Coverage Links (Pending Verified Source URLs) */}
+          <div className="bg-pharma-teal-mist rounded-sm p-6 border border-pharma-teal-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-pharma-teal block">
+                Trade Media Partner &middot; Chronicle PharmaBiz
+              </span>
               <h3 className="text-base font-bold text-pharma-navy font-heading">
-                14 Live Television News Channels (2024)
+                PharmaBiz Editorial Coverage Archive
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {MEDIA_COVERAGE_DATA[2024].tvChannels.join(' · ')}
+              <p className="text-xs sm:text-sm text-slate-700">
+                Direct PharmaBiz article links (courtesy of Vilas Sir) will be published here
+                once verified source URLs are provided.
               </p>
             </div>
+            <span className="px-3.5 py-1.5 rounded-full bg-white border border-pharma-teal-border text-xs font-semibold text-pharma-teal shrink-0 self-start sm:self-center">
+              Links Pending
+            </span>
           </div>
+        </div>
       </section>
 
       {/* Edition-Scoped Lightbox */}
