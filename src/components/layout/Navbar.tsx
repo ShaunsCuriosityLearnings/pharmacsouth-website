@@ -74,7 +74,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
 
       {/* Main Navigation */}
       <div className="bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div className="w-full px-4 sm:px-6 lg:px-10 h-[76px] sm:h-[84px] flex items-center justify-between gap-6">
+        <div className="w-full px-4 sm:px-6 lg:px-10 h-[82px] sm:h-[90px] flex items-center justify-between gap-6">
           <Link
             to="/"
             className="flex items-center shrink-0 py-1 animate-logo-to-header"
@@ -83,7 +83,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenModal }) => {
             <img
               src="/assets/images/pharmac_south_logo_light.webp"
               alt="Pharmac South — 12th Edition"
-              className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+              className="h-14 sm:h-16 md:h-[72px] w-auto object-contain"
             />
           </Link>
 

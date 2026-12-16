@@ -8,14 +8,14 @@ const ContactUsPage: React.FC = () => {
   return (
     <div className="bg-white text-slate-900 min-h-screen">
       <SEO
-        title="Contact Us | Orbit Exhibitions & PHARMAC SOUTH Secretariat"
+        title="Contact Us | Orbit Exhibitions & PHARMAC SOUTH"
         description="Contact Orbit Exhibitions Pvt. Ltd. for PHARMAC SOUTH 2027 stall bookings, sponsorships, visitor passes, or IDMA conference coordination."
         canonical="https://pharmacsouth.com/contact-us"
       />
 
       <section className="bg-pharma-teal text-white py-10 sm:py-14 border-b border-pharma-teal-dark">
         <div className="editorial-container space-y-3 text-left">
-          <p className="editorial-kicker-light">Secretariat &amp; Venue Desk</p>
+          <p className="editorial-kicker-light">Contact &amp; Venue Desk</p>
           <h1 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight">
             Contact Orbit Exhibitions
           </h1>

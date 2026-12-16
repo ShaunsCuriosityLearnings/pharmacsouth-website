@@ -225,6 +225,10 @@
   .animate-logo-to-header {
     animation: none !important;
   }
+
+  .animate-logo-to-header::before {
+    display: none !important;
+  }
 }
 
 @keyframes logo-to-header {
@@ -259,7 +263,38 @@
   }
 }
 
+@keyframes logo-card-fade {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .animate-logo-to-header {
+  position: relative;
+  z-index: 60;
   animation: logo-to-header 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: center center;
+}
+
+.animate-logo-to-header::before {
+  content: '';
+  position: absolute;
+  inset: -10px -18px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow:
+    0 24px 60px -12px rgba(6, 18, 36, 0.35),
+    0 0 0 1px rgba(226, 232, 240, 0.9);
+  z-index: -1;
+  pointer-events: none;
+  animation: logo-card-fade 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

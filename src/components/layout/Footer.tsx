@@ -147,7 +147,7 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
               </li>
               <li>
                 <Link to="/contact-us" className="text-slate-300 hover:text-white transition-colors">
-                  Contact Secretariat
+                  Contact Us
                 </Link>
               </li>
             </ul>

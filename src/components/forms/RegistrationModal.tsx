@@ -222,7 +222,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     Thank you, {firstName}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                    Our secretariat at <strong>{EVENT_DETAILS.organizer}</strong> has logged your{' '}
+                    Our team at <strong>{EVENT_DETAILS.organizer}</strong> has logged your{' '}
                     {activeTab} submission and will follow up at{' '}
                     <strong className="text-slate-900">{email}</strong>.
                   </p>

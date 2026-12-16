@@ -132,7 +132,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
       ? 'Exhibitor Stall Space Enquiry'
       : isSponsorship
       ? 'Sponsorship & Brand Visibility Enquiry'
-      : 'Contact Pharmac South Secretariat');
+      : 'Contact Orbit Exhibitions');
 
   const resolvedSubtitle =
     subtitle ||
@@ -194,7 +194,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
               </h4>
               <p className="text-sm text-slate-600 mt-1 leading-relaxed">
                 Your {category} submission for <strong>{EVENT_DETAILS.brandName}</strong> (
-                {EVENT_DETAILS.dates}) has been recorded. Our secretariat will respond to{' '}
+                {EVENT_DETAILS.dates}) has been recorded. Our team will respond to{' '}
                 <strong className="text-slate-900">{email}</strong>.
               </p>
             </div>
@@ -496,7 +496,7 @@ const InlineRegistrationForm: React.FC<InlineRegistrationFormProps> = ({
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="How can our secretariat assist you?"
+                placeholder="How can our team assist you?"
                 className="w-full p-3.5 text-sm bg-pharma-ice border border-slate-200/90 rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-pharma-cobalt transition-colors"
               />
             </div>

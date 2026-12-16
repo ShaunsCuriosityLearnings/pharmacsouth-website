@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, Plus, Minus, Mail, ArrowUpRight } from 'lucide-react';
+import { Search, Plus, Minus } from 'lucide-react';
 import { EVENT_DETAILS, FaqItem } from '../../data/pharmacData';
 
 interface FaqAccordionProps {
@@ -35,44 +34,14 @@ const FaqAccordion: React.FC<FaqAccordionProps> = ({
   return (
     <section className={`section-pad ${bgClassName} border-t border-slate-200`}>
       <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left 4-Column Heading & Secretariat */}
-        <div className="lg:col-span-4 space-y-6 text-left">
+        {/* Left 4-Column Heading */}
+        <div className="lg:col-span-4 space-y-4 text-left">
           <div className="space-y-2">
             <span className="editorial-kicker">Exhibition Guide</span>
             <h2 className="text-2xl sm:text-3xl font-bold text-pharma-navy font-heading leading-tight">
               {title}
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">{subtitle}</p>
-          </div>
-
-          <div className="bg-pharma-teal text-white rounded-sm p-6 space-y-4 shadow-sm">
-            <div className="space-y-1">
-              <h3 className="text-base font-bold text-white font-heading">
-                Secretariat Helpdesk
-              </h3>
-              <p className="text-xs sm:text-[13px] text-teal-50/90 leading-relaxed">
-                Contact Orbit Exhibitions directly for floor plans, MSME documentation, or visitor
-                assistance.
-              </p>
-            </div>
-
-            <div className="space-y-2 pt-3 border-t border-white/20 text-xs sm:text-[13px] text-white">
-              <a
-                href={`mailto:${EVENT_DETAILS.email}`}
-                className="flex items-center gap-2 hover:text-amber-300 transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span className="font-semibold">{EVENT_DETAILS.email}</span>
-              </a>
-            </div>
-
-            <Link
-              to="/contact-us"
-              className="w-full h-10 bg-white hover:bg-teal-50 text-pharma-teal text-xs font-semibold rounded-sm inline-flex items-center justify-center gap-1.5 transition-colors"
-            >
-              <span>Contact Secretariat</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
         </div>
 
