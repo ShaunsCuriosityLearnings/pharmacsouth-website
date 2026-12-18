@@ -51,8 +51,8 @@ const PARTICIPATION_HIGHLIGHTS: HighlightCard[] = [
     title: 'Discover Industry Advancements',
     description:
       'Explore new technologies, manufacturing solutions and developments across the pharma ecosystem.',
-    image: '/assets/images/pavilion-05.jpg',
-    alt: 'Validated water purification and cleanroom plant engineering',
+    image: '/assets/images/pharma-automation.jpg',
+    alt: 'Pharma 4.0 automation, cleanroom engineering, and manufacturing advancements',
     actionTab: 'visitor',
   },
   {

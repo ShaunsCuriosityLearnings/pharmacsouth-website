@@ -47,9 +47,51 @@ export interface LeadSubmissionResult {
   error?: string;
 }
 
+function fireLeadAnalytics(
+  data: LeadSubmissionData,
+  payload: Record<string, unknown>
+) {
+  if (typeof window === 'undefined') return;
+  const w = window as unknown as {
+    dataLayer?: Array<Record<string, unknown>>;
+    gtag?: (...args: unknown[]) => void;
+  };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({
+    event: 'generate_lead',
+    form_type: data.formType,
+    company_name: data.company || 'N/A',
+    utm_source: payload.utmSource,
+    utm_campaign: payload.utmCampaign,
+  });
+  if (typeof w.gtag === 'function') {
+    w.gtag('event', 'generate_lead', {
+      form_type: data.formType,
+      source: payload.utmSource,
+      campaign: payload.utmCampaign,
+    });
+  }
+}
+
+async function tryDirectGoogleSheetsFallback(payload: Record<string, unknown>): Promise<boolean> {
+  const fallbackUrl = (import.meta as unknown as { env?: Record<string, string> }).env
+    ?.VITE_GOOGLE_SHEETS_SCRIPT_URL;
+  if (!fallbackUrl || !fallbackUrl.startsWith('http') || fallbackUrl.includes('YOUR_DEPLOYMENT_ID')) {
+    return false;
+  }
+  await fetch(fallbackUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  return true;
+}
+
 /**
- * Dispatches real form submissions to /api/send-lead.
- * Never simulates success when the API fails or is unconfigured.
+ * Dispatches real form submissions to /api/send-lead (which delivers via
+ * Nodemailer + Google Sheets). Falls back to VITE_GOOGLE_SHEETS_SCRIPT_URL only
+ * if configured and the backend endpoint is unavailable.
  */
 export async function submitLead(data: LeadSubmissionData): Promise<LeadSubmissionResult> {
   const stored = getStoredAttribution();
@@ -78,6 +120,13 @@ export async function submitLead(data: LeadSubmissionData): Promise<LeadSubmissi
     const result = await response.json().catch(() => ({}));
 
     if (!response.ok || !result.success) {
+      if (await tryDirectGoogleSheetsFallback(payload)) {
+        fireLeadAnalytics(data, payload);
+        return {
+          success: true,
+          message: 'Your inquiry has been recorded in Google Sheets.',
+        };
+      }
       return {
         success: false,
         error:
@@ -86,33 +135,24 @@ export async function submitLead(data: LeadSubmissionData): Promise<LeadSubmissi
       };
     }
 
-    if (typeof window !== 'undefined') {
-      const w = window as unknown as {
-        dataLayer?: Array<Record<string, unknown>>;
-        gtag?: (...args: unknown[]) => void;
-      };
-      w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push({
-        event: 'generate_lead',
-        form_type: data.formType,
-        company_name: data.company || 'N/A',
-        utm_source: payload.utmSource,
-        utm_campaign: payload.utmCampaign,
-      });
-      if (typeof w.gtag === 'function') {
-        w.gtag('event', 'generate_lead', {
-          form_type: data.formType,
-          source: payload.utmSource,
-          campaign: payload.utmCampaign,
-        });
-      }
-    }
+    fireLeadAnalytics(data, payload);
 
     return {
       success: true,
       message: result.message || 'Your inquiry has been submitted successfully.',
     };
   } catch (err: unknown) {
+    try {
+      if (await tryDirectGoogleSheetsFallback(payload)) {
+        fireLeadAnalytics(data, payload);
+        return {
+          success: true,
+          message: 'Your inquiry has been recorded in Google Sheets.',
+        };
+      }
+    } catch {
+      // Fall through to honest network error
+    }
     const msg = err instanceof Error ? err.message : 'Network error';
     return {
       success: false,

@@ -25,11 +25,12 @@ const Footer: React.FC<FooterProps> = ({ onOpenModal }) => {
     setSubmitting(true);
     const result = await submitLead({
       formType: 'newsletter',
+      source: 'Footer Updates Subscription',
       firstName: 'Newsletter',
       lastName: 'Subscriber',
-      mobile: '0000000000',
+      mobile: '',
       email: newsletterEmail.trim(),
-      message: 'Footer newsletter subscription',
+      message: 'Footer exhibition & conference updates subscription',
     });
     setSubmitting(false);
 

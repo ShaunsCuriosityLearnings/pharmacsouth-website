@@ -37,10 +37,58 @@ function loadDotEnv() {
 
 loadDotEnv();
 
+// 30-second deduplication cache to prevent double-clicks creating duplicate rows/emails
+const recentLeads = new Map();
+function isDuplicateLead(leadKey) {
+  if (!leadKey) return false;
+  const now = Date.now();
+  const prev = recentLeads.get(leadKey);
+  if (prev && now - prev < 30000) {
+    return true;
+  }
+  recentLeads.set(leadKey, now);
+  if (recentLeads.size > 200) {
+    for (const [k, t] of recentLeads.entries()) {
+      if (now - t > 60000) recentLeads.delete(k);
+    }
+  }
+  return false;
+}
+
 const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
+  if (reqUrl.pathname === '/api/health') {
+    const smtpConfigured = Boolean(
+      process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS
+    );
+    const sheetsConfigured = Boolean(
+      process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.GOOGLE_SHEETS_SCRIPT_URL
+    );
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(
+      JSON.stringify({
+        status: 'ok',
+        service: 'pharmacsouth-api',
+        smtpConfigured,
+        sheetsConfigured,
+        timestamp: new Date().toISOString(),
+      })
+    );
+    return;
+  }
+
   if (reqUrl.pathname === '/api/send-lead') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+
     if (req.method !== 'POST') {
       res.writeHead(405, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: 'Method Not Allowed' }));
@@ -48,12 +96,33 @@ const server = http.createServer(async (req, res) => {
     }
 
     let body = '';
+    let aborted = false;
     req.on('data', (chunk) => {
       body += chunk.toString();
+      if (body.length > 1024 * 1024) {
+        aborted = true;
+        res.writeHead(413, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Payload too large' }));
+        req.destroy();
+      }
     });
+
     req.on('end', async () => {
+      if (aborted) return;
       try {
         const payload = JSON.parse(body || '{}');
+        const dedupeKey = `${payload.formType || ''}_${payload.email || ''}_${
+          payload.mobile || ''
+        }`
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, '');
+
+        if (isDuplicateLead(dedupeKey)) {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: true, message: 'Submission already received.' }));
+          return;
+        }
+
         const { processLeadEmail } = await import('./send-lead.js');
         const result = await processLeadEmail(payload);
         res.writeHead(result.success ? 200 : 500, { 'Content-Type': 'application/json' });
@@ -96,6 +165,6 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`PHARMAC SOUTH server listening on port ${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`PHARMAC SOUTH server listening on http://0.0.0.0:${PORT}`);
 });

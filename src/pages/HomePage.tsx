@@ -24,20 +24,16 @@ interface HomePageProps {
 
 const HERO_SCENES = [
   {
-    src: '/assets/images/7-1.webp',
-    alt: 'Senior pharmaceutical executives and delegates at Pharmac South',
+    src: '/assets/images/Hero%20Section%20images.png',
+    alt: 'Pharmaceutical innovation and molecular science visualization at Pharmac South 2027',
   },
   {
-    src: '/assets/images/pavilion-02.jpg',
-    alt: 'Sterile pharmaceutical filling and cleanroom engineering lines',
+    src: '/assets/images/Hero%20Section%20Images%20(1).png',
+    alt: 'IDMA (TNPKSB) pharmaceutical conference hall with industry delegates at Pharmac South',
   },
   {
-    src: '/assets/images/10-1.webp',
-    alt: 'IDMA (TNPKSB) Conference of Knowledge & Innovation at Chennai Trade Centre',
-  },
-  {
-    src: '/assets/images/1-1.webp',
-    alt: 'Pharmac South entrance arch at Chennai Trade Centre',
+    src: '/assets/images/Hero%20Section%20Images%20(2).png',
+    alt: 'Live pharmaceutical manufacturing machinery and turnkey solutions on the Pharmac South exhibition floor',
   },
 ];
 
@@ -106,22 +102,22 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 w-full px-5 sm:px-12 lg:px-20 xl:px-24 pt-20 sm:pt-28 pb-10 sm:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
-          <div className="max-w-2xl space-y-4 sm:space-y-5 text-left">
-            <p className="inline-block text-xs sm:text-sm font-semibold text-amber-300 tracking-wide bg-white/10 border border-amber-300/30 px-3 py-1 rounded-full">
+        <div className="relative z-10 w-full px-5 sm:px-12 lg:px-20 xl:px-24 pt-20 sm:pt-28 pb-10 sm:pb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-10">
+          <div className="max-w-3xl space-y-5 sm:space-y-6 text-left">
+            <p className="inline-block text-xs sm:text-sm font-semibold text-amber-300 tracking-wide bg-white/10 border border-amber-300/30 px-3.5 py-1.5 rounded-full">
               12th Edition &middot; {EVENT_DETAILS.dates} &middot; {EVENT_DETAILS.venue}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold font-heading leading-[1.08] tracking-tight text-white">
+            <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold font-heading leading-[1.24] sm:leading-[1.2] tracking-normal text-white">
               South India&apos;s High Powered Pharmaceutical, Nutraceutical and Contract
               Manufacturers Exhibition.
             </h1>
 
-            <p className="text-base sm:text-lg font-semibold text-teal-200 max-w-xl leading-snug">
+            <h2 className="text-base sm:text-xl font-semibold text-teal-200 max-w-2xl leading-relaxed tracking-normal">
               Empowering the Pharma Industry through Innovation, Automation and Sustainable Growth.
-            </p>
+            </h2>
 
-            <p className="text-sm sm:text-[15px] text-slate-200 max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
               Connecting pharmaceutical machinery, cleanroom engineering, analytical
               instrumentation, APIs, and contract manufacturers around automation and sustainable
               plant growth — jointly organized by{' '}
@@ -218,8 +214,8 @@ const HomePage: React.FC<HomePageProps> = ({ onOpenModal }) => {
             <figure className="pt-1">
               <div className="aspect-[4/3] overflow-hidden bg-slate-200 rounded-sm">
                 <img
-                  src="/assets/images/pavilion-05.jpg"
-                  alt="Pharmaceutical water purification and cleanroom engineering showcase"
+                  src="/assets/images/pharma-automation.jpg"
+                  alt="Pharmaceutical automation, cleanroom engineering, and digital manufacturing"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

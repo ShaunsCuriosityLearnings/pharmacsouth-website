@@ -120,6 +120,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
     setSubmitting(true);
     const result = await submitLead({
       formType: activeTab,
+      source: `Registration Modal (${activeTab.toUpperCase()})`,
       firstName: firstName.trim(),
       lastName: lastName.trim(),
       mobile: mobile.trim(),

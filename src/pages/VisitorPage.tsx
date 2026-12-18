@@ -223,8 +223,8 @@ const VisitorPage: React.FC<VisitorPageProps> = ({ onOpenModal }) => {
             <figure className="space-y-2">
               <div className="aspect-[4/3] overflow-hidden bg-slate-200 rounded-sm">
                 <img
-                  src="/assets/images/pavilion-05.jpg"
-                  alt="Pharmaceutical water systems and cleanroom engineering on the Pharmac South floor"
+                  src="/assets/images/pharma-rd.jpg"
+                  alt="Pharmaceutical R&D, formulation technology, and automation showcase"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

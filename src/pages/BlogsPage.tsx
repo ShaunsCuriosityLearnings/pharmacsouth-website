@@ -107,7 +107,7 @@ const BlogsPage: React.FC = () => {
                 className="group relative flex-1 min-h-[175px] overflow-hidden bg-pharma-deep rounded-sm p-5 flex flex-col justify-end text-left"
               >
                 <img
-                  src={topDarkCard.image || '/assets/images/pavilion-05.jpg'}
+                  src={topDarkCard.image || '/assets/images/pharma-automation.jpg'}
                   alt={topDarkCard.title}
                   className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700"
                 />
